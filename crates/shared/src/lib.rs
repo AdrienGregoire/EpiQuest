@@ -5,6 +5,8 @@
  ** lib file
  */
 
+use std::str::FromStr;
+
 use chrono::DateTime;
 use serde::{Deserialize, Serialize};
 use uuid::Uuid;
@@ -75,9 +77,44 @@ pub struct MemberResponse {
     pub joined_at: DateTime<chrono::Utc>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum RollVisibility {
+    #[default]
+    Public,
+    Private,
+    Hidden,
+}
+
+impl RollVisibility {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            RollVisibility::Public => "public",
+            RollVisibility::Private => "private",
+            RollVisibility::Hidden => "hidden",
+        }
+    }
+}
+
+impl FromStr for RollVisibility {
+    type Err = String;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        match value {
+            "public" => Ok(RollVisibility::Public),
+            "private" => Ok(RollVisibility::Private),
+            "hidden" => Ok(RollVisibility::Hidden),
+            other => Err(format!("Unknown roll visibility: {other}")),
+        }
+    }
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct RollRequest {
     pub notation: String,
+    #[serde(default)]
+    pub visibility: RollVisibility,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -85,8 +122,63 @@ pub struct RollResponse {
     pub id: Uuid,
     pub campaign_id: Uuid,
     pub user_id: Uuid,
-    pub notation: String,
-    pub result: serde_json::Value,
-    pub total: i64,
+    pub username: String,
+    pub visibility: RollVisibility,
+    pub notation: Option<String>,
+    pub result: Option<serde_json::Value>,
+    pub total: Option<i64>,
     pub created_at: DateTime<chrono::Utc>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct RollHistoryQuery {
+    pub limit: Option<i64>,
+    pub before: Option<Uuid>,
+}
+
+// Unit Tests
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_visibility_defaults_to_public() {
+        assert_eq!(RollVisibility::default(), RollVisibility::Public);
+    }
+
+    #[test]
+    fn test_visibility_is_written_in_lowercase() {
+        let json = serde_json::to_string(&RollVisibility::Hidden).unwrap();
+
+        assert_eq!(json, "\"hidden\"");
+        let parsed: RollVisibility = serde_json::from_str("\"private\"").unwrap();
+        assert_eq!(parsed, RollVisibility::Private);
+    }
+
+    #[test]
+    fn test_visibility_rejects_unknown_values() {
+        assert!(serde_json::from_str::<RollVisibility>("\"secret\"").is_err());
+        assert!("secret".parse::<RollVisibility>().is_err());
+    }
+
+    #[test]
+    fn test_visibility_round_trips_through_the_database_value() {
+        for visibility in [
+            RollVisibility::Public,
+            RollVisibility::Private,
+            RollVisibility::Hidden,
+        ] {
+            assert_eq!(
+                visibility.as_str().parse::<RollVisibility>(),
+                Ok(visibility)
+            );
+        }
+    }
+
+    #[test]
+    fn test_request_without_visibility_is_public() {
+        let request: RollRequest = serde_json::from_str(r#"{"notation":"1d20"}"#).unwrap();
+
+        assert_eq!(request.visibility, RollVisibility::Public);
+    }
 }

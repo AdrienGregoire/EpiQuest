@@ -243,7 +243,7 @@ Index: `encounters_campaign_id_idx`
 | data | JSONB | NOT NULL DEFAULT '{}' | Initiative order, state |
 Indexes: `combats_campaign_id_idx`, `combats_encounter_id_idx`
 
-### `rolls` `0009`
+### `rolls` `0009`, `0010`
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -254,10 +254,10 @@ Indexes: `combats_campaign_id_idx`, `combats_encounter_id_idx`
 | formula | TEXT | NOT NULL | e.g. `1d20+5` |
 | total | INTEGER | NOT NULL | Final result |
 | roll_type | VARCHAR(50) | NOT NULL | attack, save, check, damage, custom |
-| is_private | BOOLEAN | NOT NULL DEFAULT false | GM-only roll |
+| visibility | VARCHAR(10) | NOT NULL DEFAULT 'public', CHECK IN ('public', 'private', 'hidden') | public: everyone, private: roller + GM, hidden: GM only (blind roll) |
 | data | JSONB | NOT NULL DEFAULT '{}' | Dice breakdown |
 | created_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Roll time |
-Indexes: `rolls_campaign_id_idx`, `rolls_combat_id_idx`
+Indexes: `rolls_campaign_id_idx`, `rolls_combat_id_idx`, `rolls_campaign_history_idx` (campaign_id, created_at DESC, id DESC)
 ---
 
 ## Ticket entity → table mapping

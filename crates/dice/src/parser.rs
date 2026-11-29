@@ -8,6 +8,7 @@
 use crate::ast::{DiceModifier, Expr, ExprTerm, Operator};
 use crate::error::{DiceError, Span, SyntaxError};
 use crate::lexer::{SpannedToken, Token};
+use crate::limits::{MAX_CONSTANT, MAX_DICE_PER_GROUP, MAX_SIDES};
 
 struct Parser {
     tokens: Vec<SpannedToken>,
@@ -114,6 +115,15 @@ impl Parser {
                 |tok| format!("'{tok}' can only follow dice, not a plain number"),
                 "Example: 4d6kh3",
             )?;
+            if num > MAX_CONSTANT {
+                return Err(DiceError::Syntax(
+                    SyntaxError::new(
+                        format!("Number {num} is too large (maximum {MAX_CONSTANT})"),
+                        num_span,
+                    )
+                    .with_hint("Use a smaller bonus, e.g. 1d20+5"),
+                ));
+            }
             return Ok(ExprTerm::Constant(i64::from(num)));
         }
         self.advance();
@@ -133,6 +143,26 @@ impl Parser {
             return Err(DiceError::Syntax(
                 SyntaxError::new("You must roll at least 1 die", num_span)
                     .with_hint("Example: 1d6"),
+            ));
+        }
+        if num > MAX_DICE_PER_GROUP {
+            return Err(DiceError::Syntax(
+                SyntaxError::new(
+                    format!("Cannot roll {num} dice at once (maximum {MAX_DICE_PER_GROUP})"),
+                    num_span,
+                )
+                .with_hint(format!(
+                    "Roll at most {MAX_DICE_PER_GROUP} dice at once, e.g. {MAX_DICE_PER_GROUP}d6"
+                )),
+            ));
+        }
+        if sides > MAX_SIDES {
+            return Err(DiceError::Syntax(
+                SyntaxError::new(
+                    format!("A die cannot have {sides} sides (maximum {MAX_SIDES})"),
+                    sides_span,
+                )
+                .with_hint(format!("Use at most {MAX_SIDES} sides, e.g. 1d{MAX_SIDES}")),
             ));
         }
 
