@@ -314,3 +314,26 @@ async fn test_strangers_cannot_roll_or_read_history() {
     assert_eq!(post.status(), StatusCode::FORBIDDEN);
     assert_eq!(get.status(), StatusCode::FORBIDDEN);
 }
+
+#[tokio::test]
+async fn test_huge_rolls_are_refused_with_a_clear_message() {
+    let t = table().await;
+    let uri = format!("/campaigns/{}/rolls", t.campaign_id);
+
+    for notation in ["4000000000d6", "1d4000000000", "1d6+4000000000"] {
+        let body = Some(json!({ "notation": notation }));
+        let response = call(&t.app, "POST", &uri, body, Some(&t.alice)).await;
+
+        assert_eq!(
+            response.status(),
+            StatusCode::UNPROCESSABLE_ENTITY,
+            "{notation}"
+        );
+        let error = json_body(response).await["error"]
+            .as_str()
+            .unwrap()
+            .to_string();
+        assert!(error.contains("maximum"), "{notation}: {error}");
+    }
+    assert!(history(&t, &t.gm, "").await.is_empty());
+}
