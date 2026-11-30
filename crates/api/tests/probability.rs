@@ -17,7 +17,14 @@ async fn test_probability_of_2d6_plus_3() {
     let app = create_app(setup_test_pool().await);
     let token = register_and_login(&app).await;
     let payload = json!({ "notation": "2d6+3" });
-    let response = call(&app, "POST", "/dice/probability", Some(payload), Some(&token)).await;
+    let response = call(
+        &app,
+        "POST",
+        "/dice/probability",
+        Some(payload),
+        Some(&token),
+    )
+    .await;
 
     assert_eq!(response.status(), StatusCode::OK);
     let body = json_body(response).await;
@@ -34,7 +41,14 @@ async fn test_probability_of_exploding_die_has_no_max() {
     let app = create_app(setup_test_pool().await);
     let token = register_and_login(&app).await;
     let payload = json!({ "notation": "1d6!" });
-    let response = call(&app, "POST", "/dice/probability", Some(payload), Some(&token)).await;
+    let response = call(
+        &app,
+        "POST",
+        "/dice/probability",
+        Some(payload),
+        Some(&token),
+    )
+    .await;
 
     assert_eq!(response.status(), StatusCode::OK);
     let body = json_body(response).await;
@@ -50,7 +64,14 @@ async fn test_probability_rejects_bad_notations() {
 
     for notation in ["", "xyz", "100d1000", &"1d6+".repeat(40)] {
         let payload = json!({ "notation": notation });
-        let response = call(&app, "POST", "/dice/probability", Some(payload), Some(&token)).await;
+        let response = call(
+            &app,
+            "POST",
+            "/dice/probability",
+            Some(payload),
+            Some(&token),
+        )
+        .await;
 
         assert_eq!(
             response.status(),
