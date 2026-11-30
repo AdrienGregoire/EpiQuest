@@ -1,7 +1,7 @@
 # Field dictionary EpiQuest
 
 PostgreSQL schema documentation.
-Migrations: `crates/api/migrations/0001` → `0010`.
+Migrations: `crates/api/migrations/0001` → `0011`.
 
 ## Conventions
 | Rule | Detail |
@@ -121,7 +121,7 @@ Index: `items_item_type_idx (item_type)`
 | id | UUID | PK | Identifier |
 | slug | VARCHAR(150) | UNIQUE NOT NULL | Stable SRD key |
 | name | VARCHAR(150) | NOT NULL | Monster name |
-| challenge_rating | NUMERIC(5,3) | NOT NULL | CR (`0.125` = 1/8, widened in `0010`) |
+| challenge_rating | NUMERIC(5,3) | NOT NULL | CR (`0.125` = 1/8, widened in `0011`) |
 | size | VARCHAR(20) | NOT NULL | Size |
 | monster_type | VARCHAR(50) | NOT NULL | beast, undead… |
 | data | JSONB | NOT NULL DEFAULT '{}' | Full stat block |
@@ -260,9 +260,9 @@ Indexes: `combats_campaign_id_idx`, `combats_encounter_id_idx`
 Indexes: `rolls_campaign_id_idx`, `rolls_combat_id_idx`
 ---
 
-## SRD import `0010`
+## SRD import `0011`
 
-### `srd_imports` `0010`
+### `srd_imports` `0011`
 One row per successful import (see `docs/srd/IMPORTER.md`).
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
@@ -275,7 +275,7 @@ One row per successful import (see `docs/srd/IMPORTER.md`).
 | imported_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Import time |
 Index: `srd_imports_document_idx (document, imported_at DESC)`
 
-### Columns added to `classes`, `species`, `spells`, `items`, `monsters` `0010`
+### Columns added to `classes`, `species`, `spells`, `items`, `monsters` `0011`
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | source_document | VARCHAR(50) | NULL | SRD document that produced the row (NULL = not imported) |
