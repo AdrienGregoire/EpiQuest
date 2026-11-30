@@ -207,7 +207,8 @@ fn top_sum_pmf(count: u32, sides: u32, keep: u32, budget: &mut Budget) -> Result
                     continue;
                 }
                 for c in 0..=remaining {
-                    let weight = binom[remaining][c] * p.powi(c as i32) * q.powi((remaining - c) as i32);
+                    let weight =
+                        binom[remaining][c] * p.powi(c as i32) * q.powi((remaining - c) as i32);
 
                     if weight == 0.0 {
                         continue;
