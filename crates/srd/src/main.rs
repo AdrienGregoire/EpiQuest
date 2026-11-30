@@ -1,9 +1,9 @@
 /*
-** EPITECH PROJECT, 2026
-** EpiQuest
-** File description:
-** main.rs
-*/
+ ** EPITECH PROJECT, 2026
+ ** EpiQuest
+ ** File description:
+ ** main.rs
+ */
 
 use sqlx::postgres::PgPoolOptions;
 use srd::open5e::{DEFAULT_BASE_URL, Open5eClient};

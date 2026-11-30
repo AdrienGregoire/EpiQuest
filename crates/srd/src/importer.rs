@@ -1,9 +1,9 @@
 /*
-** EPITECH PROJECT, 2026
-** EpiQuest
-** File description:
-** importer.rs
-*/
+ ** EPITECH PROJECT, 2026
+ ** EpiQuest
+ ** File description:
+ ** importer.rs
+ */
 
 use crate::error::Result;
 use crate::model::{Class, Item, Monster, Snapshot, Species, Spell};

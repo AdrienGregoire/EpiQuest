@@ -1,9 +1,9 @@
 /*
-** EPITECH PROJECT, 2026
-** EpiQuest
-** File description:
-** lib.rs
-*/
+ ** EPITECH PROJECT, 2026
+ ** EpiQuest
+ ** File description:
+ ** lib.rs
+ */
 
 pub mod error;
 pub mod importer;

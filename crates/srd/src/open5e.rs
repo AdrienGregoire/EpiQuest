@@ -1,9 +1,9 @@
 /*
-** EPITECH PROJECT, 2026
-** EpiQuest
-** File description:
-** open5e.rs
-*/
+ ** EPITECH PROJECT, 2026
+ ** EpiQuest
+ ** File description:
+ ** open5e.rs
+ */
 
 use crate::error::{Result, SrdError};
 use crate::model::{FORMAT_VERSION, Manifest, Snapshot};

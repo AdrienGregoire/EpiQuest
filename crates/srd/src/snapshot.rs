@@ -1,9 +1,9 @@
 /*
-** EPITECH PROJECT, 2026
-** EpiQuest
-** File description:
-** snapshot.rs
-*/
+ ** EPITECH PROJECT, 2026
+ ** EpiQuest
+ ** File description:
+ ** snapshot.rs
+ */
 
 use crate::error::{Result, SrdError};
 use crate::model::{FORMAT_VERSION, FileEntry, Manifest, Snapshot};

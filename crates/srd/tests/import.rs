@@ -1,9 +1,9 @@
 /*
-** EPITECH PROJECT, 2026
-** EpiQuest
-** File description:
-** import.rs
-*/
+ ** EPITECH PROJECT, 2026
+ ** EpiQuest
+ ** File description:
+ ** import.rs
+ */
 
 use serde_json::json;
 use sqlx::{PgPool, postgres::PgPoolOptions};
