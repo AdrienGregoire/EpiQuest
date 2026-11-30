@@ -7,8 +7,12 @@
 
 use serde_json::json;
 use sqlx::{PgPool, postgres::PgPoolOptions};
-use srd::model::{Class, Item, Monster, Species, Spell};
-use srd::{FORMAT_VERSION, ImportOptions, ImportOutcome, Manifest, Snapshot, snapshot};
+use srd::model::{
+    Background, BackgroundData, Class, ClassData, ClassLevel, EquipmentEntry, EquipmentOption,
+    Feature, Item, LevelFeature, Monster, SkillChoice, Species, SpeciesData, Spell, Subclass,
+    SubclassData,
+};
+use srd::{FORMAT_VERSION, ImportOptions, ImportOutcome, MAX_LEVEL, Manifest, Snapshot, snapshot};
 use std::collections::BTreeMap;
 
 async fn setup_pool() -> PgPool {
@@ -26,6 +30,46 @@ async fn setup_pool() -> PgPool {
         .await
         .expect("Failed to run migrations");
     pool
+}
+
+fn feature(name: &str) -> Feature {
+    Feature {
+        name: name.into(),
+        desc: format!("{name} description"),
+        detail: None,
+    }
+}
+
+fn levels() -> Vec<ClassLevel> {
+    (1..=MAX_LEVEL)
+        .map(|level| ClassLevel {
+            level,
+            proficiency_bonus: 2 + (level - 1) / 4,
+            spell_slots: vec![0; 9],
+            columns: BTreeMap::from([("second-wind".to_string(), "2".to_string())]),
+            features: vec![feature(&format!("Feature {level}"))],
+        })
+        .collect()
+}
+
+fn equipment(rope: &str) -> Vec<EquipmentOption> {
+    vec![
+        EquipmentOption {
+            label: "A".into(),
+            items: vec![EquipmentEntry {
+                name: "Rope".into(),
+                quantity: 1,
+                item_slug: Some(rope.to_string()),
+                choices: Vec::new(),
+            }],
+            gold: 4,
+        },
+        EquipmentOption {
+            label: "B".into(),
+            items: Vec::new(),
+            gold: 50,
+        },
+    ]
 }
 
 fn fixture() -> Snapshot {
@@ -48,14 +92,58 @@ fn fixture() -> Snapshot {
             slug: s("fighter"),
             name: "Fighter".into(),
             hit_die: 10,
-            data: json!({"subclasses": []}),
+            levels: levels(),
+            data: ClassData {
+                caster_type: None,
+                primary_ability: "Strength".into(),
+                saving_throws: vec!["Strength".into(), "Constitution".into()],
+                skills: SkillChoice {
+                    count: 2,
+                    from: vec!["Athletics".into(), "History".into(), "Survival".into()],
+                },
+                weapon_proficiencies: "Simple and Martial weapons".into(),
+                armor_training: "All armor and Shields".into(),
+                tool_proficiencies: None,
+                hit_points_at_1st_level: "10 + CON".into(),
+                hit_points_at_higher_levels: "1d10 + CON".into(),
+                starting_equipment: equipment(&s("rope")),
+                feature_options: Vec::new(),
+            },
+        }],
+        subclasses: vec![Subclass {
+            slug: s("champion"),
+            name: "Champion".into(),
+            class_slug: s("fighter"),
+            data: SubclassData {
+                desc: String::new(),
+                features: vec![LevelFeature {
+                    level: 3,
+                    feature: feature("Improved Critical"),
+                }],
+            },
+        }],
+        backgrounds: vec![Background {
+            slug: s("soldier"),
+            name: "Soldier".into(),
+            data: BackgroundData {
+                desc: String::new(),
+                ability_scores: vec!["Strength".into(), "Dexterity".into(), "Constitution".into()],
+                skills: vec!["Athletics".into(), "Intimidation".into()],
+                tool_proficiency: None,
+                feat: Some("Savage Attacker".into()),
+                starting_equipment: equipment(&s("rope")),
+            },
         }],
         species: vec![Species {
             slug: s("human"),
             name: "Human".into(),
             speed: 30,
             size: "Medium".into(),
-            data: json!({}),
+            data: SpeciesData {
+                desc: String::new(),
+                sizes: vec!["Medium".into(), "Small".into()],
+                traits: vec![feature("Resourceful")],
+            },
         }],
         spells: vec![Spell {
             slug: s("fireball"),
@@ -216,7 +304,7 @@ async fn removed_entry_is_reported_stale() {
     srd::import(&pool, &snap, ImportOptions::default())
         .await
         .unwrap();
-    snap.items.clear();
+    snap.monsters.clear();
     let snap = round_trip(&snap);
     let r = reports(
         srd::import(&pool, &snap, ImportOptions::default())
@@ -224,5 +312,101 @@ async fn removed_entry_is_reported_stale() {
             .unwrap(),
     );
 
-    assert_eq!(r["items"].stale, 1);
+    assert_eq!(r["monsters"].stale, 1);
+}
+
+async fn level_rows(pool: &PgPool, class_slug: &str) -> Vec<(i16, i16, String)> {
+    sqlx::query_as(
+        r#"
+        SELECT l.level, l.proficiency_bonus, l.features->0->>'name'
+        FROM class_levels l JOIN classes c ON c.id = l.class_id
+        WHERE c.slug = $1 ORDER BY l.level
+        "#,
+    )
+    .bind(class_slug)
+    .fetch_all(pool)
+    .await
+    .unwrap()
+}
+
+#[tokio::test]
+async fn class_levels_subclasses_and_backgrounds_are_imported() {
+    let pool = setup_pool().await;
+    let snap = round_trip(&fixture());
+
+    srd::import(&pool, &snap, ImportOptions::default())
+        .await
+        .unwrap();
+    let rows = level_rows(&pool, &snap.classes[0].slug).await;
+    assert_eq!(rows.len(), MAX_LEVEL as usize);
+    assert_eq!(rows[4], (5, 3, "Feature 5".to_string()));
+
+    let parent: String = sqlx::query_scalar(
+        "SELECT c.slug FROM subclasses s JOIN classes c ON c.id = s.class_id WHERE s.slug = $1",
+    )
+    .bind(&snap.subclasses[0].slug)
+    .fetch_one(&pool)
+    .await
+    .unwrap();
+    assert_eq!(parent, snap.classes[0].slug);
+
+    let (feat, gold): (String, i32) = sqlx::query_as(
+        r#"
+        SELECT data->>'feat', (data->'starting_equipment'->1->>'gold')::int
+        FROM backgrounds WHERE slug = $1
+        "#,
+    )
+    .bind(&snap.backgrounds[0].slug)
+    .fetch_one(&pool)
+    .await
+    .unwrap();
+    assert_eq!((feat.as_str(), gold), ("Savage Attacker", 50));
+
+    let sizes: serde_json::Value =
+        sqlx::query_scalar("SELECT data->'sizes' FROM species WHERE slug = $1")
+            .bind(&snap.species[0].slug)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+    assert_eq!(sizes, json!(["Medium", "Small"]));
+}
+
+#[tokio::test]
+async fn changed_class_level_is_rewritten() {
+    let pool = setup_pool().await;
+    let mut snap = round_trip(&fixture());
+
+    srd::import(&pool, &snap, ImportOptions::default())
+        .await
+        .unwrap();
+    snap.classes[0].levels[2].features = vec![feature("Fighter Subclass")];
+    let snap = round_trip(&snap);
+    let r = reports(
+        srd::import(&pool, &snap, ImportOptions::default())
+            .await
+            .unwrap(),
+    );
+
+    assert_eq!(r["classes"].updated, 1);
+    assert_eq!(r["subclasses"].unchanged, 1);
+    let rows = level_rows(&pool, &snap.classes[0].slug).await;
+    assert_eq!(rows.len(), MAX_LEVEL as usize);
+    assert_eq!(rows[2].2, "Fighter Subclass");
+}
+
+#[test]
+fn unknown_equipment_item_is_rejected() {
+    let mut snap = fixture();
+
+    snap.backgrounds[0].data.starting_equipment[0].items[0].item_slug = Some("nope".into());
+    let errors = snap.validate().unwrap_err();
+    assert!(errors.iter().any(|e| e.contains("unknown item 'nope'")));
+}
+
+#[test]
+fn subclass_with_unknown_class_is_rejected() {
+    let mut snap = fixture();
+
+    snap.subclasses[0].class_slug = "nope".into();
+    assert!(snap.validate().is_err());
 }
