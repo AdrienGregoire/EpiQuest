@@ -1,0 +1,247 @@
+[
+  {
+    "slug": "acolyte",
+    "name": "Acolyte",
+    "data": {
+      "desc": "",
+      "ability_scores": [
+        "Intelligence",
+        "Wisdom",
+        "Charisma"
+      ],
+      "skills": [
+        "Insight",
+        "Religion"
+      ],
+      "tool_proficiency": "Calligrapher's Supplies",
+      "feat": "Magic Initiate (Cleric)",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Calligrapher's Supplies (10 GP)",
+              "quantity": 1,
+              "item_slug": "calligraphers-supplies"
+            },
+            {
+              "name": "Book",
+              "quantity": 1,
+              "item_slug": "book"
+            },
+            {
+              "name": "Holy Symbol",
+              "quantity": 1,
+              "item_slug": null,
+              "choices": [
+                "holy-symbol-amulet",
+                "holy-symbol-emblem",
+                "holy-symbol-reliquary"
+              ]
+            },
+            {
+              "name": "Parchment",
+              "quantity": 10,
+              "item_slug": "parchment"
+            },
+            {
+              "name": "Robe",
+              "quantity": 1,
+              "item_slug": "robe"
+            }
+          ],
+          "gold": 8
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 50
+        }
+      ]
+    }
+  },
+  {
+    "slug": "criminal",
+    "name": "Criminal",
+    "data": {
+      "desc": "",
+      "ability_scores": [
+        "Dexterity",
+        "Constitution",
+        "Intelligence"
+      ],
+      "skills": [
+        "Sleight of Hand",
+        "Stealth"
+      ],
+      "tool_proficiency": "Thieves' Tools",
+      "feat": "Alert",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Dagger",
+              "quantity": 2,
+              "item_slug": "dagger"
+            },
+            {
+              "name": "Thieves' Tools",
+              "quantity": 1,
+              "item_slug": "thieves-tools"
+            },
+            {
+              "name": "Crowbar",
+              "quantity": 1,
+              "item_slug": "crowbar"
+            },
+            {
+              "name": "Pouch",
+              "quantity": 2,
+              "item_slug": "pouch"
+            },
+            {
+              "name": "Clothes, Traveler's",
+              "quantity": 1,
+              "item_slug": "clothes-travelers"
+            }
+          ],
+          "gold": 16
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 50
+        }
+      ]
+    }
+  },
+  {
+    "slug": "sage",
+    "name": "Sage",
+    "data": {
+      "desc": "",
+      "ability_scores": [
+        "Constitution",
+        "Intelligence",
+        "Wisdom"
+      ],
+      "skills": [
+        "Arcana",
+        "History"
+      ],
+      "tool_proficiency": "Calligrapher's Supplies",
+      "feat": "Magic Initiate (Wizard)",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Quarterstaff",
+              "quantity": 1,
+              "item_slug": "quarterstaff"
+            },
+            {
+              "name": "Calligrapher's Supplies (10 GP)",
+              "quantity": 1,
+              "item_slug": "calligraphers-supplies"
+            },
+            {
+              "name": "Book",
+              "quantity": 1,
+              "item_slug": "book"
+            },
+            {
+              "name": "Parchment",
+              "quantity": 8,
+              "item_slug": "parchment"
+            },
+            {
+              "name": "Robe",
+              "quantity": 1,
+              "item_slug": "robe"
+            }
+          ],
+          "gold": 8
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 50
+        }
+      ]
+    }
+  },
+  {
+    "slug": "soldier",
+    "name": "Soldier",
+    "data": {
+      "desc": "",
+      "ability_scores": [
+        "Strength",
+        "Dexterity",
+        "Constitution"
+      ],
+      "skills": [
+        "Athletics",
+        "Intimidation"
+      ],
+      "tool_proficiency": "Choose one kind of Gaming Set",
+      "feat": "Savage Attacker",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Spear",
+              "quantity": 1,
+              "item_slug": "spear"
+            },
+            {
+              "name": "Shortbow",
+              "quantity": 1,
+              "item_slug": "shortbow"
+            },
+            {
+              "name": "Arrows (20)",
+              "quantity": 1,
+              "item_slug": "arrows-20"
+            },
+            {
+              "name": "Gaming Set (same as above)",
+              "quantity": 1,
+              "item_slug": null,
+              "choices": [
+                "gaming-set-dice",
+                "gaming-set-dragonchess",
+                "gaming-set-playing-cards",
+                "gaming-set-three-dragon-ante"
+              ]
+            },
+            {
+              "name": "Healer's Kit",
+              "quantity": 1,
+              "item_slug": "healers-kit"
+            },
+            {
+              "name": "Quiver",
+              "quantity": 1,
+              "item_slug": "quiver"
+            },
+            {
+              "name": "Clothes, Traveler's",
+              "quantity": 1,
+              "item_slug": "clothes-travelers"
+            }
+          ],
+          "gold": 14
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 50
+        }
+      ]
+    }
+  }
+]
