@@ -6,9 +6,10 @@
  */
 
 use crate::error::Result;
-use crate::model::{Class, Item, Monster, Snapshot, Species, Spell};
+use crate::model::{Background, Class, Item, Monster, Snapshot, Species, Spell, Subclass};
 use crate::snapshot::sha256_hex;
 use serde::Serialize;
+use serde_json::Value;
 use sqlx::{PgPool, Postgres, Transaction};
 use std::collections::BTreeMap;
 
@@ -68,10 +69,42 @@ async fn stale(
         .await?)
 }
 
+fn json<T: Serialize>(value: &T) -> Value {
+    serde_json::to_value(value).expect("SRD entries are always serializable")
+}
+
+async fn sync_class_levels(tx: &mut Transaction<'_, Postgres>, class: &Class) -> Result<()> {
+    sqlx::query(
+        "DELETE FROM class_levels WHERE class_id = (SELECT id FROM classes WHERE slug = $1)",
+    )
+    .bind(&class.slug)
+    .execute(&mut **tx)
+    .await?;
+    for level in &class.levels {
+        sqlx::query(
+            r#"
+            INSERT INTO class_levels (class_id, level, proficiency_bonus, spell_slots,
+                                      columns, features)
+            SELECT id, $2, $3, $4, $5, $6 FROM classes WHERE slug = $1
+            "#,
+        )
+        .bind(&class.slug)
+        .bind(level.level)
+        .bind(level.proficiency_bonus)
+        .bind(&level.spell_slots)
+        .bind(json(&level.columns))
+        .bind(json(&level.features))
+        .execute(&mut **tx)
+        .await?;
+    }
+    Ok(())
+}
+
 async fn upsert_classes(
     tx: &mut Transaction<'_, Postgres>,
     doc: &str,
     rows: &[Class],
+    force: bool,
 ) -> Result<KindReport> {
     let mut report = KindReport::default();
 
@@ -91,11 +124,14 @@ async fn upsert_classes(
         .bind(&row.slug)
         .bind(&row.name)
         .bind(row.hit_die)
-        .bind(&row.data)
+        .bind(json(&row.data))
         .bind(doc)
         .bind(row_hash(row))
         .fetch_optional(&mut **tx)
         .await?;
+        if outcome.is_some() || force {
+            sync_class_levels(tx, row).await?;
+        }
         count(&mut report, outcome);
     }
     report.stale = stale(
@@ -132,7 +168,7 @@ async fn upsert_species(
         .bind(&row.name)
         .bind(row.speed)
         .bind(&row.size)
-        .bind(&row.data)
+        .bind(json(&row.data))
         .bind(doc)
         .bind(row_hash(row))
         .fetch_optional(&mut **tx)
@@ -142,6 +178,86 @@ async fn upsert_species(
     report.stale = stale(
         tx,
         "SELECT COUNT(*) FROM species WHERE source_document = $1 AND slug <> ALL($2)",
+        doc,
+        rows.iter().map(|r| r.slug.clone()).collect(),
+    )
+    .await?;
+    Ok(report)
+}
+
+/// Must run after `upsert_classes`: the parent class is looked up by slug.
+async fn upsert_subclasses(
+    tx: &mut Transaction<'_, Postgres>,
+    doc: &str,
+    rows: &[Subclass],
+) -> Result<KindReport> {
+    let mut report = KindReport::default();
+
+    for row in rows {
+        let outcome: Option<bool> = sqlx::query_scalar(
+            r#"
+            INSERT INTO subclasses (class_id, slug, name, data, source_document, content_hash)
+            VALUES ((SELECT id FROM classes WHERE slug = $1), $2, $3, $4, $5, $6)
+            ON CONFLICT (slug) DO UPDATE SET
+                class_id = EXCLUDED.class_id, name = EXCLUDED.name, data = EXCLUDED.data,
+                source_document = EXCLUDED.source_document,
+                content_hash = EXCLUDED.content_hash, updated_at = NOW()
+            WHERE subclasses.content_hash IS DISTINCT FROM EXCLUDED.content_hash
+            RETURNING (xmax = 0)
+            "#,
+        )
+        .bind(&row.class_slug)
+        .bind(&row.slug)
+        .bind(&row.name)
+        .bind(json(&row.data))
+        .bind(doc)
+        .bind(row_hash(row))
+        .fetch_optional(&mut **tx)
+        .await?;
+        count(&mut report, outcome);
+    }
+    report.stale = stale(
+        tx,
+        "SELECT COUNT(*) FROM subclasses WHERE source_document = $1 AND slug <> ALL($2)",
+        doc,
+        rows.iter().map(|r| r.slug.clone()).collect(),
+    )
+    .await?;
+    Ok(report)
+}
+
+async fn upsert_backgrounds(
+    tx: &mut Transaction<'_, Postgres>,
+    doc: &str,
+    rows: &[Background],
+) -> Result<KindReport> {
+    let mut report = KindReport::default();
+
+    for row in rows {
+        let outcome: Option<bool> = sqlx::query_scalar(
+            r#"
+            INSERT INTO backgrounds (slug, name, data, source_document, content_hash)
+            VALUES ($1, $2, $3, $4, $5)
+            ON CONFLICT (slug) DO UPDATE SET
+                name = EXCLUDED.name, data = EXCLUDED.data,
+                source_document = EXCLUDED.source_document,
+                content_hash = EXCLUDED.content_hash, updated_at = NOW()
+            WHERE backgrounds.content_hash IS DISTINCT FROM EXCLUDED.content_hash
+            RETURNING (xmax = 0)
+            "#,
+        )
+        .bind(&row.slug)
+        .bind(&row.name)
+        .bind(json(&row.data))
+        .bind(doc)
+        .bind(row_hash(row))
+        .fetch_optional(&mut **tx)
+        .await?;
+        count(&mut report, outcome);
+    }
+    report.stale = stale(
+        tx,
+        "SELECT COUNT(*) FROM backgrounds WHERE source_document = $1 AND slug <> ALL($2)",
         doc,
         rows.iter().map(|r| r.slug.clone()).collect(),
     )
@@ -322,7 +438,15 @@ pub async fn import(
 
     reports.insert(
         "classes".into(),
-        upsert_classes(&mut tx, doc, &snapshot.classes).await?,
+        upsert_classes(&mut tx, doc, &snapshot.classes, options.force).await?,
+    );
+    reports.insert(
+        "subclasses".into(),
+        upsert_subclasses(&mut tx, doc, &snapshot.subclasses).await?,
+    );
+    reports.insert(
+        "backgrounds".into(),
+        upsert_backgrounds(&mut tx, doc, &snapshot.backgrounds).await?,
     );
     reports.insert(
         "species".into(),

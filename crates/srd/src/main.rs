@@ -107,7 +107,14 @@ async fn run(args: Args) -> Result<(), Box<dyn std::error::Error>> {
             let manifest = snapshot::write(&fetched, &args.dir)?;
             println!("snapshot {} -> {}", manifest.checksum, args.dir.display());
             for (kind, file) in &manifest.files {
-                println!("  {kind:<10} {:>5} entries", file.count);
+                println!("  {kind:<12} {:>5} entries", file.count);
+            }
+            let unresolved = fetched.unresolved_equipment();
+            if !unresolved.is_empty() {
+                println!("equipment not linked to an item ({}):", unresolved.len());
+                for line in unresolved {
+                    println!("  - {line}");
+                }
             }
         }
         "verify" => {
