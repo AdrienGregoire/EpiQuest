@@ -136,6 +136,74 @@ pub struct RollHistoryQuery {
     pub before: Option<Uuid>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+pub struct MapCell {
+    #[serde(default)]
+    pub terrain: u16,
+    #[serde(default)]
+    pub blocks_movement: bool,
+    #[serde(default)]
+    pub blocks_sight: bool,
+}
+
+impl MapCell {
+    #[must_use]
+    pub fn is_default(&self) -> bool {
+        *self == MapCell::default()
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MapCellEntry {
+    pub x: i32,
+    pub y: i32,
+    #[serde(flatten)]
+    pub cell: MapCell,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CreateMapRequest {
+    pub name: String,
+    pub width: i32,
+    pub height: i32,
+    pub grid_size: Option<i32>,
+    pub background_url: Option<String>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct UpdateMapRequest {
+    pub name: Option<String>,
+    pub background_url: Option<String>,
+    pub cells: Option<Vec<MapCellEntry>>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MapSummary {
+    pub id: Uuid,
+    pub campaign_id: Uuid,
+    pub name: String,
+    pub width: i32,
+    pub height: i32,
+    pub grid_size: i32,
+    pub background_url: Option<String>,
+    pub created_at: DateTime<chrono::Utc>,
+    pub updated_at: DateTime<chrono::Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MapResponse {
+    pub id: Uuid,
+    pub campaign_id: Uuid,
+    pub name: String,
+    pub width: i32,
+    pub height: i32,
+    pub grid_size: i32,
+    pub background_url: Option<String>,
+    pub cells: Vec<MapCellEntry>,
+    pub created_at: DateTime<chrono::Utc>,
+    pub updated_at: DateTime<chrono::Utc>,
+}
+
 // Unit Tests
 #[cfg(test)]
 mod tests {
@@ -180,5 +248,27 @@ mod tests {
         let request: RollRequest = serde_json::from_str(r#"{"notation":"1d20"}"#).unwrap();
 
         assert_eq!(request.visibility, RollVisibility::Public);
+    }
+
+    #[test]
+    fn test_map_cell_defaults_to_empty_floor() {
+        assert!(MapCell::default().is_default());
+        assert!(
+            !MapCell {
+                blocks_sight: true,
+                ..MapCell::default()
+            }
+            .is_default()
+        );
+    }
+
+    #[test]
+    fn test_map_cell_entry_is_flat_in_json() {
+        let json = r#"{"x":2,"y":3,"terrain":4,"blocks_movement":true}"#;
+        let entry: MapCellEntry = serde_json::from_str(json).unwrap();
+
+        assert_eq!((entry.x, entry.y, entry.cell.terrain), (2, 3, 4));
+        assert!(entry.cell.blocks_movement);
+        assert!(!entry.cell.blocks_sight);
     }
 }
