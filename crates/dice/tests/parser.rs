@@ -89,6 +89,15 @@ fn test_parse_builds_the_expected_tree() {
             "1d6!",
             vec![(Add, group(1, 6, Some(DiceModifier::Exploding)))],
         ),
+        ("d20", vec![(Add, group(1, 20, None))]),
+        (
+            "D6!",
+            vec![(Add, group(1, 6, Some(DiceModifier::Exploding)))],
+        ),
+        (
+            "d20+d4",
+            vec![(Add, group(1, 20, None)), (Add, group(1, 4, None))],
+        ),
     ];
 
     for (input, terms) in cases {
@@ -121,17 +130,14 @@ fn test_keep_and_drop_boundaries() {
     );
 }
 
-// Documents the current behaviour: keeping or dropping zero dice is accepted.
 #[test]
-fn test_keep_and_drop_zero_are_accepted() {
-    assert_eq!(
-        first_group_modifier("4d6kh0"),
-        Some(DiceModifier::KeepHighest(0))
-    );
-    assert_eq!(
-        first_group_modifier("4d6dh0"),
-        Some(DiceModifier::DropHighest(0))
-    );
+fn test_keep_and_drop_zero_are_refused() {
+    for input in ["4d6kh0", "4d6kl0", "4d6dh0", "4d6dl0"] {
+        assert!(
+            matches!(parse(input), Err(DiceError::Syntax(_))),
+            "{input:?} should be refused"
+        );
+    }
 }
 
 #[test]
@@ -191,10 +197,10 @@ fn check_invariants(input: &str, expr: &Expr) {
                 assert!((1..=MAX_SIDES).contains(sides), "sides of {input:?}");
                 match modifier {
                     Some(DiceModifier::KeepHighest(n) | DiceModifier::KeepLowest(n)) => {
-                        assert!(n <= count, "keep of {input:?}");
+                        assert!((1..=*count).contains(n), "keep of {input:?}");
                     }
                     Some(DiceModifier::DropHighest(n) | DiceModifier::DropLowest(n)) => {
-                        assert!(n < count, "drop of {input:?}");
+                        assert!((1..*count).contains(n), "drop of {input:?}");
                     }
                     Some(DiceModifier::Exploding) => {
                         assert!(*sides >= 2, "exploding of {input:?}");
