@@ -86,6 +86,9 @@ pub enum DiceError {
         "Exploding dice limit reached (a 1-sided die always rolls its maximum and would explode forever)"
     )]
     ExplosionLimit,
+
+    #[error("Expression too complex to analyse exactly (use fewer dice or fewer sides)")]
+    TooComplex,
 }
 
 impl DiceError {
