@@ -1,7 +1,8 @@
 # SRD importer
 
-Fills the global catalog (`classes`, `species`, `spells`, `items`, `monsters`)
-from the SRD 5.2 (CC-BY-4.0, see `docs/ATTRIBUTION.md`).
+Fills the global catalog (`classes`, `class_levels`, `subclasses`, `backgrounds`,
+`species`, `spells`, `items`, `monsters`) from the SRD 5.2 (CC-BY-4.0, see
+`docs/ATTRIBUTION.md`).
 
 ## Principle: two separate phases
 
@@ -10,6 +11,8 @@ from the SRD 5.2 (CC-BY-4.0, see `docs/ATTRIBUTION.md`).
 Open5e v2 ──── srd-import fetch ────▶ data/srd/srd-2024/ ──── srd-import import ────▶ PostgreSQL
                                       ├── manifest.json        (upsert by slug,
                                       ├── classes.json          one transaction)
+                                      ├── subclasses.json
+                                      ├── backgrounds.json
                                       ├── species.json
                                       ├── spells.json
                                       ├── items.json
@@ -80,11 +83,45 @@ Any edit made without `rehash` is rejected by `verify` / `import` (checksum mism
 - Filter `document__key__in=<document>` **plus** a client-side filter on
   `document.key`: `magicitems` ignores `document__key` and returns SRD 5.1 entries.
 - Slug = Open5e key without the `<document>_` prefix (`srd-2024_fireball` → `fireball`).
-- Subclasses → `classes.data.subclasses`, subspecies → `species.data.subspecies`.
-- Species `speed` / `size` are parsed from the `SPEED` / `SIZE` traits.
-- `data` keeps the full Open5e entry, minus `key`, `document`, `crossreferences`.
+- Endpoints for character creation: `classes` (classes + subclasses), `backgrounds`, `species`.
+- Spells, items, monsters: `data` keeps the full Open5e entry, minus `key`, `document`, `crossreferences`.
+- Classes, subclasses, backgrounds, species: `data` is **our typed format**
+  (`ClassData`, `SubclassData`, `BackgroundData`, `SpeciesData`), not the raw entry.
+- Species `speed` / `sizes` are parsed from the `SPEED` / `SIZE` traits.
+
+## Character creation data (levels 1 → 5)
+
+`MAX_LEVEL` (`crates/srd/src/model.rs`) sets how many levels are imported (5).
+
+| Data | Source in Open5e | Result |
+|------|------------------|--------|
+| Proficiencies, saves, skills, starting equipment | `CORE_TRAITS_TABLE` (markdown table) | `classes.data` |
+| Features per level | `CLASS_LEVEL_FEATURE` + `gained_at` | `class_levels.features` |
+| Proficiency bonus | `PROFICIENCY_BONUS` | `class_levels.proficiency_bonus` |
+| Spell slots | `SPELL_SLOTS` (`1st`…`9th`), Warlock: `Spell Slots` + `Slot Level` | `class_levels.spell_slots` |
+| Rages, cantrips, sneak attack… | `CLASS_TABLE_DATA` | `class_levels.columns` |
+| Subclass features (level 3) | subclass entries (`subclass_of`) | `subclasses.data.features` |
+| Ability scores, skills, tool, feat, equipment | background `benefits` | `backgrounds.data` |
+
+Parsing lives in `crates/srd/src/creation.rs`:
+
+- **Canonical comparison**: the SRD text comes from a PDF extraction
+  (`Leather Ar mor`, `Na ture`), so names are compared lowercase without spaces
+  or punctuation.
+- **Saving throws** come from the core table: Open5e's `saving_throws` field is
+  wrong for some classes (Fighter).
+- **Starting equipment** `"(A) Chain Mail, 8 Javelins, and 4 GP; or (B) 155 GP"`
+  → options `A`/`B` with gold, and each line linked to `items.slug`
+  (plural, `"X, Y"` ↔ `"Y X"` and bundle forms handled: `20 Arrows` = 1 × `Arrows (20)`).
+  Generic lines (`Holy Symbol`, `Musical Instrument of your choice`) get `choices`.
+- `srd-import fetch` lists the lines that could not be linked. With SRD 5.2 there
+  are 5, all missing from the Open5e catalog (`Spellbook`, `Arcane Focus (orb)`…).
 
 ## Known limits
+
+- Open5e gaps are imported as is: no `Bard Subclass` feature at level 3, typo
+  `Unarmoed Movement` (Monk), no Arcane Focus / Spellbook items. Fix them by
+  hand in the JSON files + `rehash` if needed.
 
 - `slug` is globally unique: importing `srd-2014` **and** `srd-2024` would make
   their common slugs (`fireball`...) overwrite each other. A multi-document
