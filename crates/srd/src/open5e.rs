@@ -5,6 +5,7 @@
  ** open5e.rs
  */
 
+use crate::creation::ItemIndex;
 use crate::error::{Result, SrdError};
 use crate::model::{FORMAT_VERSION, Manifest, Snapshot};
 use crate::normalize;
@@ -105,11 +106,15 @@ impl Open5eClient {
 
     pub async fn fetch_snapshot(&self, document: &str) -> Result<Snapshot> {
         let classes = self.fetch_all("classes", document).await?;
+        let backgrounds = self.fetch_all("backgrounds", document).await?;
         let species = self.fetch_all("species", document).await?;
         let spells = self.fetch_all("spells", document).await?;
         let items = self.fetch_all("items", document).await?;
         let magic_items = self.fetch_all("magicitems", document).await?;
         let monsters = self.fetch_all("creatures", document).await?;
+        let items = normalize::items(&items, &magic_items, document)?;
+        let index = ItemIndex::new(&items);
+        let (classes, subclasses) = normalize::classes(&classes, document, &index)?;
 
         Ok(Snapshot {
             manifest: Manifest {
@@ -123,10 +128,12 @@ impl Open5eClient {
                 files: BTreeMap::new(),
                 checksum: String::new(),
             },
-            classes: normalize::classes(&classes, document)?,
+            classes,
+            subclasses,
+            backgrounds: normalize::backgrounds(&backgrounds, document, &index)?,
             species: normalize::species(&species, document)?,
             spells: normalize::spells(&spells, document)?,
-            items: normalize::items(&items, &magic_items, document)?,
+            items,
             monsters: normalize::monsters(&monsters, document)?,
         })
     }

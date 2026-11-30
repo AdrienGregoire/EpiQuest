@@ -15,7 +15,15 @@ use std::fs;
 use std::path::Path;
 
 pub const MANIFEST_FILE: &str = "manifest.json";
-pub const KINDS: [&str; 5] = ["classes", "species", "spells", "items", "monsters"];
+pub const KINDS: [&str; 7] = [
+    "classes",
+    "subclasses",
+    "backgrounds",
+    "species",
+    "spells",
+    "items",
+    "monsters",
+];
 
 pub fn to_hex(bytes: &[u8]) -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
@@ -58,6 +66,16 @@ fn encode<T: Serialize>(value: &T) -> Vec<u8> {
 fn encoded_files(snapshot: &Snapshot) -> Vec<(&'static str, usize, Vec<u8>)> {
     vec![
         ("classes", snapshot.classes.len(), encode(&snapshot.classes)),
+        (
+            "subclasses",
+            snapshot.subclasses.len(),
+            encode(&snapshot.subclasses),
+        ),
+        (
+            "backgrounds",
+            snapshot.backgrounds.len(),
+            encode(&snapshot.backgrounds),
+        ),
         ("species", snapshot.species.len(), encode(&snapshot.species)),
         ("spells", snapshot.spells.len(), encode(&snapshot.spells)),
         ("items", snapshot.items.len(), encode(&snapshot.items)),
@@ -153,6 +171,8 @@ pub fn read(dir: &Path) -> Result<Snapshot> {
     }
     let snapshot = Snapshot {
         classes: read_kind(dir, "classes", &manifest)?,
+        subclasses: read_kind(dir, "subclasses", &manifest)?,
+        backgrounds: read_kind(dir, "backgrounds", &manifest)?,
         species: read_kind(dir, "species", &manifest)?,
         spells: read_kind(dir, "spells", &manifest)?,
         items: read_kind(dir, "items", &manifest)?,
