@@ -25,7 +25,6 @@ CREATE TABLE feats (
 
 CREATE INDEX feats_feat_type_idx ON feats(feat_type);
 
--- Rules glossary: one row per section, grouped by chapter.
 CREATE TABLE rules (
     id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
     slug VARCHAR(150) NOT NULL UNIQUE,
@@ -42,7 +41,6 @@ CREATE TABLE rules (
 
 CREATE INDEX rules_chapter_idx ON rules(chapter_slug, position);
 
--- Spell lists: which class can learn which spell.
 CREATE TABLE class_spells (
     class_id UUID NOT NULL REFERENCES classes(id) ON DELETE CASCADE,
     spell_id UUID NOT NULL REFERENCES spells(id) ON DELETE CASCADE,

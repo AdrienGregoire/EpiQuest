@@ -9,7 +9,8 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, HashSet};
 
-pub const FORMAT_VERSION: u32 = 2;
+/// v3: conditions, feats, rules, spell lists and typed monster/item/spell columns.
+pub const FORMAT_VERSION: u32 = 3;
 
 pub const MAX_LEVEL: i16 = 5;
 
@@ -53,6 +54,10 @@ pub struct Spell {
     pub range: String,
     pub duration: String,
     pub components: String,
+    pub concentration: bool,
+    pub ritual: bool,
+    /// Class slugs whose spell list contains this spell.
+    pub classes: Vec<String>,
     pub data: Value,
 }
 
@@ -62,6 +67,8 @@ pub struct Item {
     pub name: String,
     pub item_type: String,
     pub rarity: Option<String>,
+    pub is_magic: bool,
+    pub requires_attunement: bool,
     pub data: Value,
 }
 
@@ -72,6 +79,10 @@ pub struct Monster {
     pub challenge_rating: f64,
     pub size: String,
     pub monster_type: String,
+    pub armor_class: i32,
+    pub hit_points: i32,
+    pub hit_dice: String,
+    pub experience_points: i32,
     pub data: Value,
 }
 
@@ -166,6 +177,8 @@ pub struct BackgroundData {
     pub skills: Vec<String>,
     pub tool_proficiency: Option<String>,
     pub feat: Option<String>,
+    /// Feat of the catalog: "Magic Initiate (Cleric)" -> "magic-initiate".
+    pub feat_slug: Option<String>,
     pub starting_equipment: Vec<EquipmentOption>,
 }
 
@@ -190,6 +203,43 @@ pub struct Species {
     pub speed: i32,
     pub size: String,
     pub data: SpeciesData,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Condition {
+    pub slug: String,
+    pub name: String,
+    pub description: String,
+    pub data: Value,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct FeatData {
+    pub desc: String,
+    pub benefits: Vec<String>,
+    /// "You can take this feat more than once."
+    pub repeatable: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Feat {
+    pub slug: String,
+    pub name: String,
+    /// `Origin`, `General`, `Fighting Style` or `Epic Boon`.
+    pub feat_type: String,
+    pub prerequisite: Option<String>,
+    pub data: FeatData,
+}
+
+/// One section of the rules glossary. Position 0 is the chapter introduction.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct Rule {
+    pub slug: String,
+    pub chapter_slug: String,
+    pub chapter: String,
+    pub position: i16,
+    pub name: String,
+    pub description: String,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -221,6 +271,9 @@ pub struct Snapshot {
     pub spells: Vec<Spell>,
     pub items: Vec<Item>,
     pub monsters: Vec<Monster>,
+    pub conditions: Vec<Condition>,
+    pub feats: Vec<Feat>,
+    pub rules: Vec<Rule>,
 }
 
 fn check_slugs<'a>(
@@ -312,8 +365,16 @@ impl Snapshot {
     }
 
     fn validate_origins(&self, items: &HashSet<&str>, errors: &mut Vec<String>) {
+        let feats: HashSet<&str> = self.feats.iter().map(|f| f.slug.as_str()).collect();
+
         for b in &self.backgrounds {
             let owner = format!("background '{}'", b.slug);
+
+            if let Some(feat) = &b.data.feat_slug
+                && !feats.contains(feat.as_str())
+            {
+                errors.push(format!("{owner}: unknown feat '{feat}'"));
+            }
 
             check_skills(&owner, &b.data.skills, errors);
             check_equipment(&owner, &b.data.starting_equipment, items, errors);
@@ -390,16 +451,57 @@ impl Snapshot {
             150,
             &mut errors,
         );
+        check_slugs(
+            "condition",
+            self.conditions
+                .iter()
+                .map(|c| (c.slug.as_str(), c.name.as_str())),
+            100,
+            &mut errors,
+        );
+        check_slugs(
+            "feat",
+            self.feats
+                .iter()
+                .map(|f| (f.slug.as_str(), f.name.as_str())),
+            100,
+            &mut errors,
+        );
+        check_slugs(
+            "rule",
+            self.rules
+                .iter()
+                .map(|r| (r.slug.as_str(), r.name.as_str())),
+            150,
+            &mut errors,
+        );
         self.validate_classes(&items, &mut errors);
         self.validate_origins(&items, &mut errors);
+        self.validate_catalog(&mut errors);
+        if errors.is_empty() {
+            Ok(())
+        } else {
+            Err(errors)
+        }
+    }
+
+    fn validate_catalog(&self, errors: &mut Vec<String>) {
+        let classes: HashSet<&str> = self.classes.iter().map(|c| c.slug.as_str()).collect();
+
         for s in &self.spells {
             if !(0..=9).contains(&s.level) || s.school.is_empty() || s.school.len() > 50 {
                 errors.push(format!("spell '{}': invalid level/school", s.slug));
+            }
+            for class in s.classes.iter().filter(|c| !classes.contains(c.as_str())) {
+                errors.push(format!("spell '{}': unknown class '{class}'", s.slug));
             }
         }
         for i in &self.items {
             if i.item_type.is_empty() || i.item_type.len() > 50 {
                 errors.push(format!("item '{}': invalid item_type", i.slug));
+            }
+            if i.requires_attunement && !i.is_magic {
+                errors.push(format!("item '{}': attunement on a mundane item", i.slug));
             }
         }
         for m in &self.monsters {
@@ -409,11 +511,19 @@ impl Snapshot {
             if m.size.is_empty() || m.size.len() > 20 || m.monster_type.len() > 50 {
                 errors.push(format!("monster '{}': invalid size/type", m.slug));
             }
+            if m.armor_class <= 0 || m.hit_points <= 0 || m.experience_points < 0 {
+                errors.push(format!("monster '{}': invalid AC/HP/XP", m.slug));
+            }
         }
-        if errors.is_empty() {
-            Ok(())
-        } else {
-            Err(errors)
+        for f in &self.feats {
+            if f.feat_type.is_empty() || f.feat_type.len() > 30 {
+                errors.push(format!("feat '{}': invalid feat_type", f.slug));
+            }
+        }
+        for r in &self.rules {
+            if r.chapter_slug.is_empty() || r.chapter.len() > 100 || r.position < 0 {
+                errors.push(format!("rule '{}': invalid chapter/position", r.slug));
+            }
         }
     }
 
