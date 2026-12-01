@@ -9,7 +9,6 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, HashSet};
 
-/// v3: conditions, feats, rules, spell lists and typed monster/item/spell columns.
 pub const FORMAT_VERSION: u32 = 3;
 
 pub const MAX_LEVEL: i16 = 5;
@@ -56,7 +55,6 @@ pub struct Spell {
     pub components: String,
     pub concentration: bool,
     pub ritual: bool,
-    /// Class slugs whose spell list contains this spell.
     pub classes: Vec<String>,
     pub data: Value,
 }
@@ -177,7 +175,6 @@ pub struct BackgroundData {
     pub skills: Vec<String>,
     pub tool_proficiency: Option<String>,
     pub feat: Option<String>,
-    /// Feat of the catalog: "Magic Initiate (Cleric)" -> "magic-initiate".
     pub feat_slug: Option<String>,
     pub starting_equipment: Vec<EquipmentOption>,
 }
@@ -217,7 +214,6 @@ pub struct Condition {
 pub struct FeatData {
     pub desc: String,
     pub benefits: Vec<String>,
-    /// "You can take this feat more than once."
     pub repeatable: bool,
 }
 
@@ -225,13 +221,11 @@ pub struct FeatData {
 pub struct Feat {
     pub slug: String,
     pub name: String,
-    /// `Origin`, `General`, `Fighting Style` or `Epic Boon`.
     pub feat_type: String,
     pub prerequisite: Option<String>,
     pub data: FeatData,
 }
 
-/// One section of the rules glossary. Position 0 is the chapter introduction.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct Rule {
     pub slug: String,
