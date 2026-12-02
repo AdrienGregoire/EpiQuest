@@ -202,6 +202,24 @@ pub struct MapResponse {
     pub cells: Vec<MapCellEntry>,
     pub created_at: DateTime<chrono::Utc>,
     pub updated_at: DateTime<chrono::Utc>,
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ProbabilityRequest {
+    pub notation: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ProbabilityPoint {
+    pub value: i64,
+    pub probability: f64,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct ProbabilityResponse {
+    pub notation: String,
+    pub min: Option<i64>,
+    pub max: Option<i64>,
+    pub mean: f64,
+    pub distribution: Vec<ProbabilityPoint>,
 }
 
 // Unit Tests

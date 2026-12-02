@@ -1,0 +1,40 @@
+{
+  "format_version": 2,
+  "document": "srd-2024",
+  "document_name": "System Reference Document 5.2",
+  "source": "open5e",
+  "source_url": "https://api.open5e.com/v2",
+  "license": "CC-BY-4.0",
+  "generated_at": "2026-11-30T18:35:29.994296879+00:00",
+  "files": {
+    "backgrounds": {
+      "count": 4,
+      "sha256": "43efcf0144512821648a6a9aab9d6c7dedb3ccb887474534c2405276a49df4a7"
+    },
+    "classes": {
+      "count": 12,
+      "sha256": "9f32b2445b11abf98ba4eced7093aca6bfb56b69bdf315f5f73a405344383f90"
+    },
+    "items": {
+      "count": 963,
+      "sha256": "641db4746b171236bf67bc43d0c47f2598140d0ae910b6c85f99a3370943322f"
+    },
+    "monsters": {
+      "count": 331,
+      "sha256": "c2e0decfe019bae01474020f2ceb02b491c8fcae3db569eccf72cdd838132807"
+    },
+    "species": {
+      "count": 9,
+      "sha256": "44dd79254e912fe2ce43583508c48f49b9410428cddd24009943e65595cdc76a"
+    },
+    "spells": {
+      "count": 339,
+      "sha256": "e38335bb2f5379d488f223bb33cec3e6e4f252c728779f6e13a60824955d3b97"
+    },
+    "subclasses": {
+      "count": 12,
+      "sha256": "5fd9b6d171b0217b671a308728423a2c378ad2c4908bde62cff7335a9ffc99a5"
+    }
+  },
+  "checksum": "a465cc7bea274570e037ed764fa147a0706c2a1e66e518559b86c78c635063b6"
+}

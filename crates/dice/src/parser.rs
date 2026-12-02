@@ -98,17 +98,20 @@ impl Parser {
     }
 
     fn parse_term(&mut self) -> Result<ExprTerm, DiceError> {
-        if self.peek_token() == Some(&Token::D) {
-            return Err(self.error_here(
-                "Missing number of dice before 'd'",
-                "Write 1d20 instead of d20",
-            ));
-        }
-
-        let (num, num_span) = self.expect_number(
-            "a number or a dice roll",
-            "Write a number (3) or dice (1d6), e.g. 2d6+3",
-        )?;
+        let implicit_span = match self.peek() {
+            Some(SpannedToken {
+                token: Token::D,
+                span,
+            }) => Some(*span),
+            _ => None,
+        };
+        let (num, num_span) = match implicit_span {
+            Some(span) => (1, span),
+            None => self.expect_number(
+                "a number or a dice roll",
+                "Write a number (3) or dice (1d6), e.g. 2d6+3",
+            )?,
+        };
 
         if self.peek_token() != Some(&Token::D) {
             self.reject_modifier(
@@ -242,6 +245,12 @@ impl Parser {
 
     fn keep_count(&mut self, token: &Token, dice_count: u32) -> Result<u32, DiceError> {
         let (n, n_span) = self.number_after(token)?;
+        if n == 0 {
+            return Err(DiceError::Syntax(
+                SyntaxError::new("You must keep at least 1 die", n_span)
+                    .with_hint("Example: 4d6kh3 keeps the 3 highest dice"),
+            ));
+        }
         if n > dice_count {
             return Err(DiceError::Syntax(
                 SyntaxError::new(
@@ -256,6 +265,12 @@ impl Parser {
 
     fn drop_count(&mut self, token: &Token, dice_count: u32) -> Result<u32, DiceError> {
         let (n, n_span) = self.number_after(token)?;
+        if n == 0 {
+            return Err(DiceError::Syntax(
+                SyntaxError::new("You must drop at least 1 die", n_span)
+                    .with_hint("Example: 4d6dl1 drops the lowest die"),
+            ));
+        }
         if n >= dice_count {
             return Err(DiceError::Syntax(
                 SyntaxError::new(

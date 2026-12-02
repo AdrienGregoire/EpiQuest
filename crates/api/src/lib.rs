@@ -37,6 +37,10 @@ pub fn create_app(pool: PgPool) -> Router {
             "/campaigns/joined",
             get(routes::campaigns::list_joined_campaigns),
         )
+        .route(
+            "/dice/probability",
+            post(routes::probability::get_probability),
+        )
         .route_layer(from_fn_with_state(pool.clone(), require_auth));
     let members = Router::new()
         .route("/campaigns/{id}", get(routes::campaigns::get_campaign))

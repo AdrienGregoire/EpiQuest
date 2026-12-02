@@ -1,7 +1,7 @@
 # Field dictionary EpiQuest
 
 PostgreSQL schema documentation.
-Migrations: `crates/api/migrations/0001` → `0009`.
+Migrations: `crates/api/migrations/0001` → `0012`.
 
 ## Conventions
 | Rule | Detail |
@@ -25,7 +25,10 @@ Migrations: `crates/api/migrations/0001` → `0009`.
            ├── encounters → combats
            └── rolls → combats? / characters?
     Global catalog:
-      classes, species, spells, items, monsters
+      classes
+       ├── class_levels (1 → 5)
+       └── subclasses
+      backgrounds, species, spells, items, monsters
 
 ---
 
@@ -121,7 +124,7 @@ Index: `items_item_type_idx (item_type)`
 | id | UUID | PK | Identifier |
 | slug | VARCHAR(150) | UNIQUE NOT NULL | Stable SRD key |
 | name | VARCHAR(150) | NOT NULL | Monster name |
-| challenge_rating | NUMERIC(4,2) | NOT NULL | CR |
+| challenge_rating | NUMERIC(5,3) | NOT NULL | CR (`0.125` = 1/8, widened in `0011`) |
 | size | VARCHAR(20) | NOT NULL | Size |
 | monster_type | VARCHAR(50) | NOT NULL | beast, undead… |
 | data | JSONB | NOT NULL DEFAULT '{}' | Full stat block |
@@ -260,12 +263,87 @@ Indexes: `combats_campaign_id_idx`, `combats_encounter_id_idx`
 Indexes: `rolls_campaign_id_idx`, `rolls_combat_id_idx`, `rolls_campaign_history_idx` (campaign_id, created_at DESC, id DESC)
 ---
 
+## SRD import `0011`
+
+### `srd_imports` `0011`
+One row per successful import (see `docs/srd/IMPORTER.md`).
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID | PK | Identifier |
+| document | VARCHAR(50) | NOT NULL | SRD document key (`srd-2024`) |
+| format_version | INTEGER | NOT NULL | Snapshot format version |
+| checksum | VARCHAR(64) | NOT NULL | Snapshot checksum (sha256) |
+| source | TEXT | NOT NULL | `open5e` or `manual` |
+| counts | JSONB | NOT NULL DEFAULT '{}' | inserted / updated / unchanged / stale per table |
+| imported_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Import time |
+Index: `srd_imports_document_idx (document, imported_at DESC)`
+
+### Columns added to `classes`, `species`, `spells`, `items`, `monsters` `0011`
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| source_document | VARCHAR(50) | NULL | SRD document that produced the row (NULL = not imported) |
+| content_hash | VARCHAR(64) | NULL | sha256 of the normalized entry, used to skip unchanged rows |
+| updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Last change by the importer |
+
+---
+
+## Character creation data `0012`
+Filled by the SRD importer (see `docs/srd/IMPORTER.md`), levels 1 → 5.
+JSON shapes are the structs of `crates/srd/src/model.rs`.
+
+### `backgrounds` `0012`
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID | PK | Identifier |
+| slug | VARCHAR(100) | UNIQUE NOT NULL | Stable SRD key (`acolyte`) |
+| name | VARCHAR(100) | NOT NULL | Display name |
+| data | JSONB | NOT NULL DEFAULT '{}' | `BackgroundData`: ability_scores, skills, tool_proficiency, feat, starting_equipment |
+| source_document | VARCHAR(50) | NULL | SRD document |
+| content_hash | VARCHAR(64) | NULL | Importer hash |
+| created_at / updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Timestamps |
+
+### `subclasses` `0012`
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID | PK | Identifier |
+| class_id | UUID | FK → classes CASCADE | Parent class |
+| slug | VARCHAR(100) | UNIQUE NOT NULL | Stable SRD key (`champion`) |
+| name | VARCHAR(100) | NOT NULL | Display name |
+| data | JSONB | NOT NULL DEFAULT '{}' | `SubclassData`: desc, features `[{level, name, desc}]` (level ≤ 5) |
+| source_document | VARCHAR(50) | NULL | SRD document |
+| content_hash | VARCHAR(64) | NULL | Importer hash |
+| created_at / updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Timestamps |
+Index: `subclasses_class_id_idx (class_id)`
+
+### `class_levels` `0012`
+Class progression table, PK (`class_id`, `level`).
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| class_id | UUID | FK → classes CASCADE | Class |
+| level | SMALLINT | NOT NULL, 1-20 | Character level (imported: 1 → 5) |
+| proficiency_bonus | SMALLINT | NOT NULL | +2 … +3 |
+| spell_slots | SMALLINT[] | NOT NULL DEFAULT '{}' | 9 values: slots of spell level 1 … 9 (Pact Magic included) |
+| columns | JSONB | NOT NULL DEFAULT '{}' | Class columns: `rages`, `cantrips`, `prepared-spells`, `sneak-attack`… |
+| features | JSONB | NOT NULL DEFAULT '[]' | Features gained at this level `[{name, desc, detail?}]` |
+
+### `classes.data` / `species.data` since `0012`
+- `classes.data` = `ClassData`: caster_type, primary_ability, saving_throws,
+  skills `{count, from}`, weapon_proficiencies, armor_training, tool_proficiencies,
+  hit points text, starting_equipment, feature_options.
+- `species.data` = `SpeciesData`: sizes (`["Medium", "Small"]`), traits `[{name, desc}]`.
+- `starting_equipment` = `[{label: "A", gold: 4, items: [{name, quantity, item_slug, choices?}]}]`;
+  `item_slug` → `items.slug`, `choices` = items to pick from ("Holy Symbol").
+
+---
+
 ## Ticket entity → table mapping
 | Entity | Table |
 |--------|-------|
 | campaign | `campaigns` |
 | character | `characters` |
-| class | `classes` |
+| class | `classes`, `class_levels` |
+| subclass | `subclasses` |
+| background | `backgrounds` |
 | species | `species` |
 | spell | `spells` |
 | item | `items` |
