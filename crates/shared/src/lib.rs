@@ -202,6 +202,8 @@ pub struct MapResponse {
     pub cells: Vec<MapCellEntry>,
     pub created_at: DateTime<chrono::Utc>,
     pub updated_at: DateTime<chrono::Utc>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ProbabilityRequest {
     pub notation: String,
