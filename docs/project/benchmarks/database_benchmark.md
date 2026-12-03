@@ -1,6 +1,6 @@
 # Benchmark: Database Selection
 
-Which database technology should be selected for EpiQuest at the start of the project? This document compares the available options to handle both highly structured relational data (users, campaigns, character sheets) and heterogeneous 5e SRD content (spells, monsters, features).
+Which database technology should be selected for this project at the start of the project? This document compares the available options to handle both highly structured relational data (users, campaigns, character sheets) and heterogeneous 5e SRD content (spells, monsters, features).
 
 **In short:** **PostgreSQL** is selected. Its native `JSONB` support provides the flexibility required to import and query the SRD without sacrificing the relational integrity needed for users, campaigns, and combat action history.
 
@@ -8,7 +8,7 @@ Which database technology should be selected for EpiQuest at the start of the pr
 
 ### Database Choice: Why PostgreSQL?
 
-EpiQuest requires linking highly structured relational entities (users, campaigns) with complex, highly variable game data (5e SRD monsters, spells, and magic items).
+This project requires linking highly structured relational entities (users, campaigns) with complex, highly variable game data (5e SRD monsters, spells, and magic items).
 
 | Criterion | PostgreSQL | MongoDB (NoSQL) | SQLite |
 | :--- | :--- | :--- | :--- |

@@ -2,7 +2,7 @@
 
 Fills the global catalog (`classes`, `class_levels`, `subclasses`, `backgrounds`,
 `species`, `spells`, `items`, `monsters`) from the SRD 5.2 (CC-BY-4.0, see
-`docs/ATTRIBUTION.md`).
+`docs/project/ATTRIBUTION.md`).
 
 ## Principle: two separate phases
 
