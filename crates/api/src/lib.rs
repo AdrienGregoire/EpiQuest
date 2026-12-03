@@ -7,6 +7,7 @@
 
 pub mod auth;
 pub mod error;
+pub mod grid;
 pub mod models;
 pub mod routes;
 
@@ -36,6 +37,10 @@ pub fn create_app(pool: PgPool) -> Router {
             "/campaigns/joined",
             get(routes::campaigns::list_joined_campaigns),
         )
+        .route(
+            "/dice/probability",
+            post(routes::probability::get_probability),
+        )
         .route_layer(from_fn_with_state(pool.clone(), require_auth));
     let members = Router::new()
         .route("/campaigns/{id}", get(routes::campaigns::get_campaign))
@@ -47,6 +52,8 @@ pub fn create_app(pool: PgPool) -> Router {
             "/campaigns/{id}/rolls",
             post(routes::rolls::roll_dice).get(routes::rolls::get_rolls),
         )
+        .route("/campaigns/{id}/maps", get(routes::maps::list_maps))
+        .route("/campaigns/{id}/maps/{map_id}", get(routes::maps::get_map))
         .route_layer(from_fn_with_state(pool.clone(), require_member));
     let game_master = Router::new()
         .route(
@@ -60,6 +67,11 @@ pub fn create_app(pool: PgPool) -> Router {
         .route(
             "/campaigns/{id}/invites/{invite_id}",
             delete(routes::invites::revoke_invite),
+        )
+        .route("/campaigns/{id}/maps", post(routes::maps::create_map))
+        .route(
+            "/campaigns/{id}/maps/{map_id}",
+            patch(routes::maps::update_map).delete(routes::maps::delete_map),
         )
         .route_layer(from_fn_with_state(pool.clone(), require_gm));
 

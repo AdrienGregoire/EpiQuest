@@ -34,7 +34,6 @@ const CASES: &[(&str, &str, usize, usize)] = &[
         4,
         5,
     ),
-    ("d20", "Missing number of dice before 'd'", 0, 1),
     (
         "2d",
         "Expected the number of sides after 'd', but the expression ends here",
@@ -46,6 +45,12 @@ const CASES: &[(&str, &str, usize, usize)] = &[
         "Expected the number of sides after 'd', found '+'",
         2,
         3,
+    ),
+    (
+        "d",
+        "Expected the number of sides after 'd', but the expression ends here",
+        1,
+        1,
     ),
     (
         "4d6kh",
@@ -62,6 +67,10 @@ const CASES: &[(&str, &str, usize, usize)] = &[
     // Values that make no sense
     ("1d0", "A die needs at least 1 side", 2, 3),
     ("0d6", "You must roll at least 1 die", 0, 1),
+    ("4d6kh0", "You must keep at least 1 die", 5, 6),
+    ("4d6kl0", "You must keep at least 1 die", 5, 6),
+    ("4d6dh0", "You must drop at least 1 die", 5, 6),
+    ("4d6dl0", "You must drop at least 1 die", 5, 6),
     ("2d6kh5", "Cannot keep 5 dice when only rolling 2", 5, 6),
     ("2d6dl2", "Cannot drop 2 dice when only rolling 2", 5, 6),
     ("1d1!", "Exploding dice need at least 2 sides", 3, 4),
