@@ -1,0 +1,64 @@
+site_name: Pro Project
+site_description: Documentation for this virtual tabletop project
+site_url: https://adriengregoire.github.io/EpiQuest/
+docs_dir: .
+site_dir: ../site
+exclude_docs: |
+  requirements.txt
+  mkdocs.yml
+
+theme:
+  name: material
+  language: en
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      toggle:
+        icon: material/weather-night
+        name: Switch to the dark theme
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to the light theme
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+
+nav:
+  - Introduction: index.md
+  - Project:
+    - Introduction: project/introduction.md
+    - Architecture: project/architecture.md
+    - Backend API: project/api.md
+    - Maps and vision: project/maps.md
+    - Rules engine: project/rules.md
+    - Database Schema: project/database/Schema.md
+    - Importer SRD: project/srd/IMPORTER.md
+    - Benchmarks:
+      - Backend: project/benchmarks/backend_benchmark.md
+      - Database: project/benchmarks/database_benchmark.md
+  - Project Information:
+    - Attribution: project/ATTRIBUTION.md
+    - Contributing: developer/CONTRIBUTING.md
+    - Code of Conduct: developer/CODE_OF_CONDUCT.md
+    - Changelog: developer/CHANGELOG.md
+  - Developer:
+    - Introduction: developer/introduction.md
+    - Setup: developer/setup.md
+    - Operations and CI/CD: developer/operations.md
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.highlight
+  - pymdownx.details
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
