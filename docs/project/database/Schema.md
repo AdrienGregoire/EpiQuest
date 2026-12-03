@@ -202,7 +202,7 @@ Indexes: `characters_campaign_id_idx`, `characters_owner_id_idx`
 | updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Updated at |
 Index: `maps_campaign_id_idx`
 
-`maps.data` currently holds `{"cells": [{"x", "y", "terrain", "blocks_movement", "blocks_sight"}]}`, listing only the cells that differ from the default. `{}` is a valid empty map. See [Maps and vision](../maps.md) for the map-cell model and current map API behaviour.
+`maps.data` currently holds `{"cells": [{"x", "y", "terrain", "blocks_movement", "blocks_sight"}]}`, listing only the cells that differ from the default. `{}` is a valid empty map.
 
 ### `map_layers` `0008`
 
