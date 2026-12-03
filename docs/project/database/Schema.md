@@ -266,7 +266,7 @@ Indexes: `rolls_campaign_id_idx`, `rolls_combat_id_idx`, `rolls_campaign_history
 ## SRD import `0011`
 
 ### `srd_imports` `0011`
-One row per successful import (see `docs/srd/IMPORTER.md`).
+One row per successful import (see `docs/project/srd/IMPORTER.md`).
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -288,7 +288,7 @@ Index: `srd_imports_document_idx (document, imported_at DESC)`
 ---
 
 ## Character creation data `0012`
-Filled by the SRD importer (see `docs/srd/IMPORTER.md`), levels 1 → 5.
+Filled by the SRD importer (see `docs/project/srd/IMPORTER.md`), levels 1 → 5.
 JSON shapes are the structs of `crates/srd/src/model.rs`.
 
 ### `backgrounds` `0012`
