@@ -29,13 +29,7 @@ theme:
     - content.code.copy
 
 nav:
-  - Introduction: index.md
   - Project:
-    - Introduction: project/introduction.md
-    - Architecture: project/architecture.md
-    - Backend API: project/api.md
-    - Maps and vision: project/maps.md
-    - Rules engine: project/rules.md
     - Database Schema: project/database/Schema.md
     - Importer SRD: project/srd/IMPORTER.md
     - Benchmarks:
@@ -43,13 +37,9 @@ nav:
       - Database: project/benchmarks/database_benchmark.md
   - Project Information:
     - Attribution: project/ATTRIBUTION.md
-    - Contributing: developer/CONTRIBUTING.md
-    - Code of Conduct: developer/CODE_OF_CONDUCT.md
     - Changelog: developer/CHANGELOG.md
-  - Developer:
-    - Introduction: developer/introduction.md
-    - Setup: developer/setup.md
-    - Operations and CI/CD: developer/operations.md
+    - Code of Conduct: developer/CODE_OF_CONDUCT.md
+    - Contributing: developer/CONTRIBUTING.md
 
 markdown_extensions:
   - admonition
