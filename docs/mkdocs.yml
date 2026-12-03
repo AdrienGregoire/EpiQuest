@@ -29,6 +29,7 @@ theme:
     - content.code.copy
 
 nav:
+  - Introduction: index.md
   - Project:
     - Database Schema: project/database/Schema.md
     - Importer SRD: project/srd/IMPORTER.md
