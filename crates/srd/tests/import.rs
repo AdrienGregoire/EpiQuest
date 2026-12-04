@@ -8,9 +8,9 @@
 use serde_json::json;
 use sqlx::{PgPool, postgres::PgPoolOptions};
 use srd::model::{
-    Background, BackgroundData, Class, ClassData, ClassLevel, EquipmentEntry, EquipmentOption,
-    Feature, Item, LevelFeature, Monster, SkillChoice, Species, SpeciesData, Spell, Subclass,
-    SubclassData,
+    Background, BackgroundData, Class, ClassData, ClassLevel, Condition, EquipmentEntry,
+    EquipmentOption, Feat, FeatData, Feature, Item, LevelFeature, Monster, Rule, SkillChoice,
+    Species, SpeciesData, Spell, Subclass, SubclassData,
 };
 use srd::{FORMAT_VERSION, ImportOptions, ImportOutcome, MAX_LEVEL, Manifest, Snapshot, snapshot};
 use std::collections::BTreeMap;
@@ -131,6 +131,7 @@ fn fixture() -> Snapshot {
                 skills: vec!["Athletics".into(), "Intimidation".into()],
                 tool_proficiency: None,
                 feat: Some("Savage Attacker".into()),
+                feat_slug: Some(s("savage-attacker")),
                 starting_equipment: equipment(&s("rope")),
             },
         }],
@@ -154,6 +155,9 @@ fn fixture() -> Snapshot {
             range: "150 feet".into(),
             duration: "instantaneous".into(),
             components: "V, S, M".into(),
+            concentration: false,
+            ritual: false,
+            classes: vec![s("fighter")],
             data: json!({"damage_roll": "8d6"}),
         }],
         items: vec![Item {
@@ -161,6 +165,8 @@ fn fixture() -> Snapshot {
             name: "Rope".into(),
             item_type: "Adventuring Gear".into(),
             rarity: None,
+            is_magic: false,
+            requires_attunement: false,
             data: json!({"magic": false}),
         }],
         monsters: vec![Monster {
@@ -169,7 +175,36 @@ fn fixture() -> Snapshot {
             challenge_rating: 0.125,
             size: "Tiny".into(),
             monster_type: "Beast".into(),
+            armor_class: 10,
+            hit_points: 1,
+            hit_dice: "1d4 - 1".into(),
+            experience_points: 25,
             data: json!({}),
+        }],
+        conditions: vec![Condition {
+            slug: s("grappled"),
+            name: "Grappled".into(),
+            description: "Speed 0.".into(),
+            data: json!({}),
+        }],
+        feats: vec![Feat {
+            slug: s("savage-attacker"),
+            name: "Savage Attacker".into(),
+            feat_type: "Origin".into(),
+            prerequisite: None,
+            data: FeatData {
+                desc: String::new(),
+                benefits: vec!["Roll damage twice.".into()],
+                repeatable: false,
+            },
+        }],
+        rules: vec![Rule {
+            slug: s("combat_the-order-of-combat"),
+            chapter_slug: s("combat"),
+            chapter: "Combat".into(),
+            position: 1,
+            name: "The Order of Combat".into(),
+            description: "Initiative.".into(),
         }],
     }
 }
@@ -409,4 +444,135 @@ fn subclass_with_unknown_class_is_rejected() {
 
     snap.subclasses[0].class_slug = "nope".into();
     assert!(snap.validate().is_err());
+}
+
+#[tokio::test]
+async fn conditions_feats_and_rules_are_imported() {
+    let pool = setup_pool().await;
+    let snap = round_trip(&fixture());
+    let r = reports(
+        srd::import(&pool, &snap, ImportOptions::default())
+            .await
+            .unwrap(),
+    );
+
+    for kind in ["conditions", "feats", "rules"] {
+        assert_eq!(r[kind].inserted, 1, "{kind}");
+    }
+    let description: String =
+        sqlx::query_scalar("SELECT description FROM conditions WHERE slug = $1")
+            .bind(&snap.conditions[0].slug)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+    assert_eq!(description, "Speed 0.");
+
+    let (feat_type, prerequisite): (String, Option<String>) =
+        sqlx::query_as("SELECT feat_type, prerequisite FROM feats WHERE slug = $1")
+            .bind(&snap.feats[0].slug)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+    assert_eq!((feat_type.as_str(), prerequisite), ("Origin", None));
+
+    let (chapter, position): (String, i16) =
+        sqlx::query_as("SELECT chapter, position FROM rules WHERE slug = $1")
+            .bind(&snap.rules[0].slug)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+    assert_eq!((chapter.as_str(), position), ("Combat", 1));
+}
+
+#[tokio::test]
+async fn monster_and_item_columns_are_filled() {
+    let pool = setup_pool().await;
+    let snap = round_trip(&fixture());
+
+    srd::import(&pool, &snap, ImportOptions::default())
+        .await
+        .unwrap();
+    let stats: (i32, i32, String, i32) = sqlx::query_as(
+        "SELECT armor_class, hit_points, hit_dice, experience_points FROM monsters WHERE slug = $1",
+    )
+    .bind(&snap.monsters[0].slug)
+    .fetch_one(&pool)
+    .await
+    .unwrap();
+    assert_eq!(stats, (10, 1, "1d4 - 1".to_string(), 25));
+
+    let magic: (bool, bool) =
+        sqlx::query_as("SELECT is_magic, requires_attunement FROM items WHERE slug = $1")
+            .bind(&snap.items[0].slug)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+    assert_eq!(magic, (false, false));
+}
+
+async fn spell_classes(pool: &PgPool, spell_slug: &str) -> Vec<String> {
+    sqlx::query_scalar(
+        r#"
+        SELECT c.slug FROM class_spells cs
+        JOIN classes c ON c.id = cs.class_id
+        JOIN spells s ON s.id = cs.spell_id
+        WHERE s.slug = $1 ORDER BY c.slug
+        "#,
+    )
+    .bind(spell_slug)
+    .fetch_all(pool)
+    .await
+    .unwrap()
+}
+
+#[tokio::test]
+async fn spell_lists_follow_snapshot_changes() {
+    let pool = setup_pool().await;
+    let mut snap = round_trip(&fixture());
+    let spell = snap.spells[0].slug.clone();
+
+    srd::import(&pool, &snap, ImportOptions::default())
+        .await
+        .unwrap();
+    assert_eq!(
+        spell_classes(&pool, &spell).await,
+        [snap.classes[0].slug.clone()]
+    );
+
+    snap.spells[0].classes.clear();
+    snap.spells[0].concentration = true;
+    let snap = round_trip(&snap);
+    let r = reports(
+        srd::import(&pool, &snap, ImportOptions::default())
+            .await
+            .unwrap(),
+    );
+
+    assert_eq!(r["spells"].updated, 1);
+    assert!(spell_classes(&pool, &spell).await.is_empty());
+    let concentration: bool =
+        sqlx::query_scalar("SELECT concentration FROM spells WHERE slug = $1")
+            .bind(&spell)
+            .fetch_one(&pool)
+            .await
+            .unwrap();
+    assert!(concentration);
+}
+
+#[test]
+fn spell_with_unknown_class_is_rejected() {
+    let mut snap = fixture();
+
+    snap.spells[0].classes = vec!["nope".into()];
+    let errors = snap.validate().unwrap_err();
+    assert!(errors.iter().any(|e| e.contains("unknown class 'nope'")));
+}
+
+#[test]
+fn background_with_unknown_feat_is_rejected() {
+    let mut snap = fixture();
+
+    snap.backgrounds[0].data.feat_slug = Some("nope".into());
+    let errors = snap.validate().unwrap_err();
+    assert!(errors.iter().any(|e| e.contains("unknown feat 'nope'")));
 }
