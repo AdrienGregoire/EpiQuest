@@ -8,8 +8,8 @@ This site documents the **current state of the project**, not only its target vi
 
 - [Project overview](project/introduction.md)
 - [Architecture](project/architecture.md)
-- [Backend API](project/api.md)
-- [Maps and vision](project/maps.md)
+- [Backend API](developer/api.md)
+- [Maps and vision](developer/maps.md)
 - [Rules engine status](project/rules.md)
 - [Database schema](project/database/Schema.md)
 - [SRD data importer](project/srd/IMPORTER.md)

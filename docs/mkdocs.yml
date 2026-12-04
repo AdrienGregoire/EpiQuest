@@ -33,8 +33,8 @@ nav:
   - Project:
     - Overview: project/introduction.md
     - Architecture: project/architecture.md
-    - Backend API: project/api.md
-    - Maps and vision: project/maps.md
+    - Backend API: developer/api.md
+    - Maps and vision: developer/maps.md
     - Rules engine: project/rules.md
     - Database Schema: project/database/Schema.md
     - SRD importer: project/srd/IMPORTER.md

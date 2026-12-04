@@ -28,7 +28,7 @@ The project brief requires the server to validate game actions and calculate the
 
 The player-facing response must be filtered before it leaves the server: hidden map data, game-master-only notes, unrevealed areas, hidden rolls, and other private state must not be sent to a player's client.
 
-**Current limitation:** a player can receive a redacted history entry for their own hidden dice roll, including its id, author, visibility, and timestamp. The roll's notation and result are hidden, but the record itself is still disclosed. This does not satisfy the stricter requirement above; see the [API guide](api.md).
+**Current limitation:** a player can receive a redacted history entry for their own hidden dice roll, including its id, author, visibility, and timestamp. The roll's notation and result are hidden, but the record itself is still disclosed. This does not satisfy the stricter requirement above; see the [API guide](../developer/api.md).
 
 ## Required gameplay scope
 
@@ -65,7 +65,7 @@ Consequently, character choice validation, derived-stat calculation, level-up pr
 These components have different responsibilities:
 
 1. **SRD importer:** brings versioned reference data into the local database. The application can use a committed snapshot without calling the upstream data source at runtime. See the [SRD importer guide](srd/IMPORTER.md).
-2. **Dice engine:** parses and evaluates supported dice expressions and computes their probability distributions. The API persists campaign rolls and applies visibility controls, though hidden-roll record filtering is incomplete; see the [backend API](api.md).
+2. **Dice engine:** parses and evaluates supported dice expressions and computes their probability distributions. The API persists campaign rolls and applies visibility controls, though hidden-roll record filtering is incomplete; see the [backend API](../developer/api.md).
 3. **Rules engine:** still to be implemented. It must validate choices and interpret structured game mechanics using the imported data.
 
 Importing a spell entry is not the same as implementing that spell's effects; rolling its damage dice is not the same as resolving an attack, applying resistance, consuming a resource, or updating combat state.

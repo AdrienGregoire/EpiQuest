@@ -1,6 +1,6 @@
 # Maps and vision
 
-This page describes how maps are modelled and served by the backend today, and what is planned next. For the routes themselves, see the [Backend API](api.md); for the table columns, see the [database schema](database/Schema.md).
+This page describes how maps are modelled and served by the backend today, and what is planned next. For the routes themselves, see the [Backend API](api.md); for the table columns, see the [database schema](../project/database/Schema.md).
 
 ## Model
 
