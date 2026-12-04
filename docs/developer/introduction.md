@@ -30,7 +30,7 @@ Keep authorization decisions on the server. Hiding a button in a client is not a
 
 ## Recommended first steps
 
-1. Follow [Local setup](setup.md) and start PostgreSQL plus the API.
+1. Follow the [development workflow](build.md) to start PostgreSQL and the API and run the checks.
 2. Read the [project overview](../project/introduction.md) to understand the implemented scope and what remains planned.
 3. For an API feature, inspect the matching route, model, migration, and integration test under `crates/api/`.
 4. For dice behaviour, inspect `crates/dice/` and its focused tests.
@@ -39,8 +39,7 @@ Keep authorization decisions on the server. Hiding a button in a client is not a
 
 ## Development resources
 
-- [Local setup and test commands](setup.md)
-- [Operations, CI, and repository mirroring](operations.md)
+- [Development workflow and operations](build.md)
 - [Contribution guidelines](../CONTRIBUTING.md)
 - [Code of Conduct](../CODE_OF_CONDUCT.md)
 - [Changelog](../CHANGELOG.md)

@@ -9,7 +9,7 @@ The project is organized as a client-server application. The React and TypeScrip
 The backend is a Cargo workspace under `crates/`:
 
 | Crate | Responsibility |
-|---|---|
+|-------|----------------|
 | `api` | Axum HTTP API, authentication, campaign and map routes, persistence models, and database migrations. |
 | `shared` | Request and response types shared by backend crates. |
 | `dice` | Dice notation and rolling logic used by the game. |

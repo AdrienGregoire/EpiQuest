@@ -26,5 +26,4 @@ This site documents the **current state of the project**, not only its target vi
 ## Developer guide
 
 - [Developer introduction and repository map](developer/introduction.md)
-- [Local setup and tests](developer/setup.md)
-- [Operations and CI/CD](developer/operations.md)
+- [Development workflow and operations](developer/build.md)

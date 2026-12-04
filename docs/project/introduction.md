@@ -31,5 +31,5 @@ The [backend](benchmarks/backend_benchmark.md) and [database](benchmarks/databas
 
 - **Evaluating the current backend:** start with the [architecture](architecture.md), then the [API overview](api.md).
 - **Understanding the data model:** read the [database schema](database/Schema.md) and [SRD importer guide](srd/IMPORTER.md).
-- **Working on the repository:** follow the [developer introduction](../developer/introduction.md) and [local setup](../developer/setup.md).
+- **Working on the repository:** follow the [developer introduction](../developer/introduction.md) and [local setup](../developer/build.md).
 - **Understanding scope and limitations:** review the status sections in the architecture, rules, and benchmark pages before assuming a product feature is available.

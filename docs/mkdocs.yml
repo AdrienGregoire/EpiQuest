@@ -43,8 +43,7 @@ nav:
       - Database: project/benchmarks/database_benchmark.md
   - Developer:
     - Introduction: developer/introduction.md
-    - Setup: developer/setup.md
-    - Operations and CI/CD: developer/operations.md
+    - Build and run: developer/build.md
   - Project Information:
     - Attribution: ATTRIBUTION.md
     - Changelog: CHANGELOG.md
