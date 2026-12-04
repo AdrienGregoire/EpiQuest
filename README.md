@@ -24,22 +24,6 @@ There are two complementary experiences:
 | Rules data | Versioned SRD snapshot import and storage; character validation and automated combat rules are not implemented yet. |
 | Live play and clients | An HTTP API for clients; the frontend source, mobile app, and real-time synchronization are maintained elsewhere or remain to be built. |
 
-## Architecture
-
-| Component | Responsibility |
-|-----------|----------------|
-| **Web client** | Interactive campaign and tabletop experience for game masters and players, built with React and TypeScript. Communicates with the server over HTTP/JSON; its source is maintained separately. |
-| **Mobile client** | Mobile experience for the wider product. Its specific capabilities and framework are not defined in this repository. |
-| **Application server (`crates/api`)** | Axum HTTP API for accounts, sessions, campaigns, invites, maps, and dice operations. Enforces permissions, persists data, and applies database migrations at startup. |
-| **Shared types (`crates/shared`)** | Request and response types shared across backend crates. |
-| **Dice engine (`crates/dice`)** | Parses and rolls dice expressions and analyzes probability distributions. |
-| **Rules engine (`crates/rules`)** | Intended to validate characters and resolve game rules and combat. |
-| **SRD importer (`crates/srd`, `data/srd`)** | Fetches, normalizes, verifies, and imports versioned SRD reference data into PostgreSQL. |
-| **Database (PostgreSQL)** | Stores users, campaigns, memberships, maps, dice history, and imported reference data. Flexible game data uses JSONB where appropriate. |
-| **Live synchronization** | Keeps connected clients up to date during a session; clients currently communicate with the server over HTTP/JSON. |
-| **Local infrastructure (`docker-compose.yml`, `docker/`)** | Runs the API and PostgreSQL for local development; PostgreSQL data is persisted in a named volume. |
-| **Documentation (`docs/`)** | Project, API, architecture, and developer documentation, built with MkDocs Material and published through GitHub Pages. |
-
 ## Tech Stack
 
 - **Backend:** Rust 2024, using Axum and Tokio.
@@ -65,6 +49,22 @@ docker compose up --build
 ```
 
 The API is available at `http://127.0.0.1:8080` with the default settings.
+
+## Architecture
+
+| Component | Responsibility |
+|-----------|----------------|
+| **Web client** | Interactive campaign and tabletop experience for game masters and players, built with React and TypeScript. Communicates with the server over HTTP/JSON; its source is maintained separately. |
+| **Mobile client** | Mobile experience for the wider product. Its specific capabilities and framework are not defined in this repository. |
+| **Application server (`crates/api`)** | Axum HTTP API for accounts, sessions, campaigns, invites, maps, and dice operations. Enforces permissions, persists data, and applies database migrations at startup. |
+| **Shared types (`crates/shared`)** | Request and response types shared across backend crates. |
+| **Dice engine (`crates/dice`)** | Parses and rolls dice expressions and analyzes probability distributions. |
+| **Rules engine (`crates/rules`)** | Intended to validate characters and resolve game rules and combat. |
+| **SRD importer (`crates/srd`, `data/srd`)** | Fetches, normalizes, verifies, and imports versioned SRD reference data into PostgreSQL. |
+| **Database (PostgreSQL)** | Stores users, campaigns, memberships, maps, dice history, and imported reference data. Flexible game data uses JSONB where appropriate. |
+| **Live synchronization** | Keeps connected clients up to date during a session; clients currently communicate with the server over HTTP/JSON. |
+| **Local infrastructure (`docker-compose.yml`, `docker/`)** | Runs the API and PostgreSQL for local development; PostgreSQL data is persisted in a named volume. |
+| **Documentation (`docs/`)** | Project, API, architecture, and developer documentation, built with MkDocs Material and published through GitHub Pages. |
 
 ## Documentation
 
