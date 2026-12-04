@@ -6,6 +6,11 @@ This site documents the **current state of the project**, not only its target vi
 
 ## Project
 
+- [Project overview](project/introduction.md)
+- [Architecture](project/architecture.md)
+- [Backend API](project/api.md)
+- [Maps and vision](project/maps.md)
+- [Rules engine status](project/rules.md)
 - [Database schema](project/database/Schema.md)
 - [SRD data importer](project/srd/IMPORTER.md)
 - [Backend technology comparison](project/benchmarks/backend_benchmark.md)
@@ -13,7 +18,13 @@ This site documents the **current state of the project**, not only its target vi
 
 ## Project Information
 
-- [Attribution](project/ATTRIBUTION.md)
-- [Contributing](developer/CONTRIBUTING.md)
-- [Code of Conduct](developer/CODE_OF_CONDUCT.md)
-- [Changelog](developer/CHANGELOG.md)
+- [Attribution](ATTRIBUTION.md)
+- [Contributing](CONTRIBUTING.md)
+- [Code of Conduct](CODE_OF_CONDUCT.md)
+- [Changelog](CHANGELOG.md)
+
+## Developer guide
+
+- [Developer introduction and repository map](developer/introduction.md)
+- [Local setup and tests](developer/setup.md)
+- [Operations and CI/CD](developer/operations.md)
