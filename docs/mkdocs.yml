@@ -31,16 +31,24 @@ theme:
 nav:
   - Introduction: index.md
   - Project:
+    - Overview: project/introduction.md
+    - Architecture: project/architecture.md
+    - Backend API: developer/api.md
+    - Maps and vision: developer/maps.md
+    - Rules engine: project/rules.md
     - Database Schema: project/database/Schema.md
-    - Importer SRD: project/srd/IMPORTER.md
+    - SRD importer: project/srd/IMPORTER.md
     - Benchmarks:
       - Backend: project/benchmarks/backend_benchmark.md
       - Database: project/benchmarks/database_benchmark.md
+  - Developer:
+    - Introduction: developer/introduction.md
+    - Build and run: developer/build.md
   - Project Information:
-    - Attribution: project/ATTRIBUTION.md
-    - Changelog: developer/CHANGELOG.md
-    - Code of Conduct: developer/CODE_OF_CONDUCT.md
-    - Contributing: developer/CONTRIBUTING.md
+    - Attribution: ATTRIBUTION.md
+    - Changelog: CHANGELOG.md
+    - Code of Conduct: CODE_OF_CONDUCT.md
+    - Contributing: CONTRIBUTING.md
 
 markdown_extensions:
   - admonition
