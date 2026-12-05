@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** theme.ts
+** File description:
+** theme state hook
+*/
+
 import { useCallback, useState } from "react";
 
 export type Theme = "light" | "dark";

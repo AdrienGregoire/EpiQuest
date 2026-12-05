@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** campaigns.tsx
+** File description:
+** campaigns page
+*/
+
 export function CampaignsPage() {
   return (
     <>

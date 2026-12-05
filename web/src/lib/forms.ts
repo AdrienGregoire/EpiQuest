@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** forms.ts
+** File description:
+** form state and field helpers
+*/
+
 export type FieldErrors<Name extends string> = Partial<Record<Name, string>>;
 
 export function readField(data: FormData, name: string): string {
@@ -6,7 +13,6 @@ export function readField(data: FormData, name: string): string {
   return typeof value === "string" ? value : "";
 }
 
-/** Moves the focus to the first field (in the given order) that has an error. */
 export function focusFirstInvalid<Name extends string>(
   form: HTMLFormElement,
   order: readonly Name[],

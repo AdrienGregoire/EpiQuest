@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** design-system.tsx
+** File description:
+** design system showcase page
+*/
+
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 import { Dialog } from "@/components/ui/dialog";

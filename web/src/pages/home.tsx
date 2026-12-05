@@ -1,5 +1,11 @@
-import { Link } from "react-router";
+/*
+** EPITECH PROJECT, 2026
+** home.tsx
+** File description:
+** home page
+*/
 
+import { Link } from "react-router";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
 
 export function HomePage() {

@@ -1,5 +1,11 @@
-import { Route, Routes } from "react-router";
+/*
+** EPITECH PROJECT, 2026
+** App.tsx
+** File description:
+** root application router
+*/
 
+import { Route, Routes } from "react-router";
 import { AppShell } from "@/components/layout/app-shell";
 import { CampaignsPage } from "@/pages/campaigns";
 import { DesignSystemPage } from "@/pages/design-system";

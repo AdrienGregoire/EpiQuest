@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** not-found.tsx
+** File description:
+** 404 not found page
+*/
+
 import { Link } from "react-router";
 
 export function NotFoundPage() {
