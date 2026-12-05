@@ -1,6 +1,12 @@
+/*
+** EPITECH PROJECT, 2026
+** dialog.tsx
+** File description:
+** dialog UI component
+*/
+
 import { Dialog as BaseDialog } from "@base-ui/react/dialog";
 import type { ReactElement, ReactNode } from "react";
-
 import { Button } from "@/components/ui/button";
 
 type DialogProps = {

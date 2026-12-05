@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** vite.config.ts
+** File description:
+** vite configuration
+*/
+
 import path from "node:path";
 
 import tailwindcss from "@tailwindcss/vite";

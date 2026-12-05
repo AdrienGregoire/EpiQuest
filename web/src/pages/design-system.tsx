@@ -1,6 +1,18 @@
+/*
+** EPITECH PROJECT, 2026
+** design-system.tsx
+** File description:
+** design system showcase page
+*/
+
+import { PageTitle } from "@/components/layout/page-title";
+import { Alert } from "@/components/ui/alert";
 import { Button } from "@/components/ui/button";
+import { ButtonLink } from "@/components/ui/button-link";
 import { Card, CardContent, CardTitle } from "@/components/ui/card";
+import { Checkbox } from "@/components/ui/checkbox";
 import { Dialog } from "@/components/ui/dialog";
+import { TextAreaField } from "@/components/ui/text-area-field";
 import { TextField } from "@/components/ui/text-field";
 
 const SWATCHES = [
@@ -15,7 +27,7 @@ const SWATCHES = [
 export function DesignSystemPage() {
   return (
     <>
-      <title>Design system · EpiQuest</title>
+      <PageTitle>Design system</PageTitle>
       <h1 className="text-3xl font-bold">Design system</h1>
 
       <section aria-labelledby="ds-colors" className="mt-8">
@@ -38,6 +50,9 @@ export function DesignSystemPage() {
           <Button variant="ghost">Ghost</Button>
           <Button variant="danger">Danger</Button>
           <Button disabled>Disabled</Button>
+          <ButtonLink to="/campaigns" variant="secondary">
+            Link styled as a button
+          </ButtonLink>
         </div>
       </section>
 
@@ -46,6 +61,9 @@ export function DesignSystemPage() {
         <div className="mt-3 grid max-w-md gap-4">
           <TextField label="Character name" description="How your character is known at the table." />
           <TextField label="Email" type="email" defaultValue="not-an-email" error="Enter a valid email address." />
+          <TextAreaField label="Description" description="Optional. A few words to set the scene." />
+          <Checkbox label="Stay signed in" defaultChecked />
+          <Alert>Invalid email or password</Alert>
         </div>
       </section>
 

@@ -12,6 +12,7 @@ use axum::http::StatusCode;
 use common::{
     PASSWORD, call, extract_token, json_body, login, register, set_cookie_header, setup_test_pool,
 };
+use serde_json::json;
 
 #[tokio::test]
 async fn test_login_success_sets_hardened_cookie() {
@@ -102,4 +103,33 @@ async fn test_expired_session_is_rejected() {
 
     let response = call(&app, "GET", "/auth/me", None, Some(&token)).await;
     assert_eq!(response.status(), StatusCode::UNAUTHORIZED);
+}
+
+#[tokio::test]
+async fn test_login_without_remember_sets_a_session_cookie() {
+    let app = create_app(setup_test_pool().await);
+    let email = register(&app).await;
+    let payload = json!({ "email": email, "password": PASSWORD, "remember": false });
+    let response = call(&app, "POST", "/auth/login", Some(payload), None).await;
+
+    assert_eq!(response.status(), StatusCode::OK);
+    let cookie = set_cookie_header(&response);
+
+    assert!(cookie.contains("HttpOnly"));
+    assert!(!cookie.contains("Max-Age="));
+    let token = extract_token(&response);
+    let me = call(&app, "GET", "/auth/me", None, Some(&token)).await;
+
+    assert_eq!(me.status(), StatusCode::OK);
+}
+
+#[tokio::test]
+async fn test_login_with_remember_sets_a_persistent_cookie() {
+    let app = create_app(setup_test_pool().await);
+    let email = register(&app).await;
+    let payload = json!({ "email": email, "password": PASSWORD, "remember": true });
+    let response = call(&app, "POST", "/auth/login", Some(payload), None).await;
+
+    assert_eq!(response.status(), StatusCode::OK);
+    assert!(set_cookie_header(&response).contains("Max-Age="));
 }

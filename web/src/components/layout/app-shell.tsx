@@ -1,23 +1,26 @@
-import { useEffect, useRef, useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router";
+/*
+** EPITECH PROJECT, 2026
+** app-shell.tsx
+** File description:
+** application shell layout
+*/
 
+import { useEffect, useRef, useState } from "react";
+import { Link, NavLink, Outlet, useLocation, useNavigate } from "react-router";
+import { useCurrentUser, useLogout } from "@/api/auth";
+import { PRODUCT_NAME } from "@/app/brand";
 import { NAV_ITEMS } from "@/app/nav";
+import { Logo } from "@/components/brand/logo";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/cn";
 
-function Logo() {
-  // TODO(charte): replace with the project logo.
-  return (
-    <svg aria-hidden="true" viewBox="0 0 24 24" className="size-7 text-primary" fill="currentColor">
-      <path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3Z" />
-    </svg>
-  );
-}
-
 export function AppShell() {
   const [menuOpen, setMenuOpen] = useState(false);
   const { pathname } = useLocation();
+  const navigate = useNavigate();
+  const { data: user } = useCurrentUser();
+  const logout = useLogout();
   const mainRef = useRef<HTMLElement>(null);
   const lastPath = useRef(pathname);
 
@@ -41,10 +44,18 @@ export function AppShell() {
         <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2">
           <Link to="/" className="flex items-center gap-2 rounded-control text-lg font-semibold">
             <Logo />
-            EpiQuest
+            {PRODUCT_NAME}
           </Link>
           <div className="flex items-center gap-1">
+            {user && <span className="hidden px-2 text-sm sm:inline">{user.username}</span>}
             <ThemeToggle />
+            <Button
+              variant="ghost"
+              disabled={logout.isPending}
+              onClick={() => logout.mutate(undefined, { onSuccess: () => navigate("/login", { replace: true }) })}
+            >
+              Sign out
+            </Button>
             <Button
               variant="secondary"
               className="md:hidden"
