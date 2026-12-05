@@ -22,6 +22,12 @@ pub struct RegisterRequest {
 pub struct LoginRequest {
     pub email: String,
     pub password: String,
+    #[serde(default = "default_remember")]
+    pub remember: bool,
+}
+
+fn default_remember() -> bool {
+    true
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
