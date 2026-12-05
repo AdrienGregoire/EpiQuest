@@ -1,11 +1,16 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+/*
+** EPITECH PROJECT, 2026
+** auth.ts
+** File description:
+** authentication API hooks
+*/
 
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api, ApiError } from "@/api/client";
 import type { LoginInput, RegisterInput, User } from "@/api/types";
 
 export const authKeys = { me: ["auth", "me"] as const };
 
-/** The signed-in user, or null when nobody is signed in. */
 export function useCurrentUser() {
   return useQuery({
     queryKey: authKeys.me,
@@ -30,7 +35,6 @@ export function useLogin() {
   });
 }
 
-/** Creates the account, then signs in with a browser-session cookie. */
 export function useRegister() {
   const queryClient = useQueryClient();
 

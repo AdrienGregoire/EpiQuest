@@ -1,8 +1,14 @@
+/*
+** EPITECH PROJECT, 2026
+** app-shell.test.tsx
+** File description:
+** app shell component tests
+*/
+
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router";
 import { describe, expect, it } from "vitest";
-
 import { App } from "@/App";
 import { NAV_ITEMS } from "@/app/nav";
 import { a11yViolations } from "@/test/axe";

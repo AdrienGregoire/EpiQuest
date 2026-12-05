@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** theme-toggle.tsx
+** File description:
+** theme toggle button component
+*/
+
 import { Button } from "@/components/ui/button";
 import { useTheme } from "@/lib/theme";
 

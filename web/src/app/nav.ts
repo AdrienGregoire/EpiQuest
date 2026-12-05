@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** nav.ts
+** File description:
+** navigation items configuration
+*/
+
 export type NavItem = {
   to: string;
   label: string;

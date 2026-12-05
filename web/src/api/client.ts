@@ -1,5 +1,10 @@
-// The API is reached through the same origin under /api (Vite proxy in dev):
-// its session cookie is SameSite=Lax and it has no CORS layer.
+/*
+** EPITECH PROJECT, 2026
+** client.ts
+** File description:
+** HTTP API client
+*/
+
 const API_BASE = "/api";
 
 export class ApiError extends Error {

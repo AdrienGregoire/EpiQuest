@@ -1,5 +1,11 @@
-import type { ComponentProps } from "react";
+/*
+** EPITECH PROJECT, 2026
+** card.tsx
+** File description:
+** card UI component
+*/
 
+import type { ComponentProps } from "react";
 import { cn } from "@/lib/cn";
 
 export function Card({ className, ...props }: ComponentProps<"div">) {

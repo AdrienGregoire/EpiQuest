@@ -1,6 +1,12 @@
+/*
+** EPITECH PROJECT, 2026
+** app-shell.tsx
+** File description:
+** application shell layout
+*/
+
 import { useEffect, useRef, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
-
 import { NAV_ITEMS } from "@/app/nav";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { Button } from "@/components/ui/button";

@@ -1,5 +1,11 @@
-import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+/*
+** EPITECH PROJECT, 2026
+** campaigns.ts
+** File description:
+** campaigns API hooks
+*/
 
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "@/api/client";
 import type { Campaign, CampaignInput, Invite, Member } from "@/api/types";
 
@@ -11,12 +17,10 @@ export const campaignKeys = {
   invites: (id: string) => ["campaigns", id, "invites"] as const,
 };
 
-/** Campaigns the user runs as game master. */
 export function useGmCampaigns() {
   return useQuery({ queryKey: campaignKeys.gm, queryFn: () => api<Campaign[]>("/campaigns") });
 }
 
-/** Campaigns the user plays in. */
 export function useJoinedCampaigns() {
   return useQuery({ queryKey: campaignKeys.joined, queryFn: () => api<Campaign[]>("/campaigns/joined") });
 }
@@ -29,7 +33,6 @@ export function useMembers(id: string) {
   return useQuery({ queryKey: campaignKeys.members(id), queryFn: () => api<Member[]>(`/campaigns/${id}/members`) });
 }
 
-/** Only the game master may list invites: pass enabled=false for players. */
 export function useInvites(id: string, enabled: boolean) {
   return useQuery({
     queryKey: campaignKeys.invites(id),

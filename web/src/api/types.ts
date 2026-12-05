@@ -1,3 +1,10 @@
+/*
+** EPITECH PROJECT, 2026
+** types.ts
+** File description:
+** API DTO TypeScript types
+*/
+
 // Mirrors the DTOs of the Rust `shared` crate (JSON as sent by the API).
 
 export type User = {

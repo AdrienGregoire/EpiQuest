@@ -1,7 +1,13 @@
+/*
+** EPITECH PROJECT, 2026
+** dialog.test.tsx
+** File description:
+** dialog component tests
+*/
+
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
-
 import { Button } from "@/components/ui/button";
 import { Dialog } from "@/components/ui/dialog";
 import { a11yViolations } from "@/test/axe";

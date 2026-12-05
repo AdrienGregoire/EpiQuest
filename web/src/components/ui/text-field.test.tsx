@@ -1,6 +1,12 @@
+/*
+** EPITECH PROJECT, 2026
+** text-field.test.tsx
+** File description:
+** text field component tests
+*/
+
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-
 import { TextField } from "@/components/ui/text-field";
 import { a11yViolations } from "@/test/axe";
 
