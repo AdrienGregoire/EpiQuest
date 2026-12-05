@@ -5,25 +5,42 @@
 ** app shell component tests
 */
 
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { MemoryRouter } from "react-router";
-import { describe, expect, it } from "vitest";
-import { App } from "@/App";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { PRODUCT_NAME } from "@/app/brand";
 import { NAV_ITEMS } from "@/app/nav";
 import { a11yViolations } from "@/test/axe";
+import { CAMPAIGN, mockApi, USER } from "@/test/mock-api";
+import { renderApp } from "@/test/render";
 
-function renderApp(path = "/") {
-  return render(
-    <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
-  );
+function signedInApi() {
+  return mockApi({
+    "GET /auth/me": { body: USER },
+    "GET /campaigns": { body: [CAMPAIGN] },
+    "GET /campaigns/joined": { body: [] },
+    "POST /auth/logout": { status: 204 },
+  });
 }
 
+async function renderShell(path = "/campaigns") {
+  const view = renderApp(path);
+
+  await screen.findByRole("main");
+  return view;
+}
+
+beforeEach(() => {
+  signedInApi();
+});
+
+afterEach(() => {
+  vi.unstubAllGlobals();
+});
+
 describe("AppShell", () => {
-  it("exposes the page landmarks", () => {
-    renderApp();
+  it("exposes the page landmarks", async () => {
+    await renderShell();
 
     expect(screen.getByRole("banner")).toBeInTheDocument();
     expect(screen.getByRole("navigation", { name: "Main" })).toBeInTheDocument();
@@ -31,7 +48,7 @@ describe("AppShell", () => {
   });
 
   it("starts the tab order with a skip link that targets the main content", async () => {
-    renderApp();
+    await renderShell();
     await userEvent.tab();
 
     const skipLink = screen.getByRole("link", { name: "Skip to main content" });
@@ -41,8 +58,8 @@ describe("AppShell", () => {
     expect(screen.getByRole("main")).toHaveAttribute("id", "main");
   });
 
-  it("lists every navigation item as a link", () => {
-    renderApp();
+  it("lists every navigation item as a link", async () => {
+    await renderShell();
     const nav = screen.getByRole("navigation", { name: "Main" });
 
     for (const item of NAV_ITEMS) {
@@ -50,30 +67,32 @@ describe("AppShell", () => {
     }
   });
 
-  it("marks the current page in the navigation", () => {
-    renderApp("/campaigns");
+  it("marks the current page in the navigation", async () => {
+    await renderShell("/campaigns");
     const nav = screen.getByRole("navigation", { name: "Main" });
 
     expect(within(nav).getByRole("link", { name: "Campaigns" })).toHaveAttribute("aria-current", "page");
-    expect(within(nav).getByRole("link", { name: "Home" })).not.toHaveAttribute("aria-current");
+    expect(within(nav).getByRole("link", { name: "Design system" })).not.toHaveAttribute("aria-current");
   });
 
   it("moves the focus to the content after a navigation", async () => {
-    renderApp();
-    await userEvent.click(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Campaigns" }));
+    await renderShell();
+    await userEvent.click(
+      within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Design system" }),
+    );
 
-    expect(screen.getByRole("heading", { level: 1, name: "Campaigns" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Design system" })).toBeInTheDocument();
     await waitFor(() => expect(screen.getByRole("main")).toHaveFocus());
   });
 
   it("sets the document title of each page", async () => {
-    renderApp("/campaigns");
+    await renderShell("/campaigns");
 
-    await waitFor(() => expect(document.title).toBe("Campaigns · EpiQuest"));
+    await waitFor(() => expect(document.title).toBe(`Campaigns · ${PRODUCT_NAME}`));
   });
 
-  it("shows a not found page for unknown routes", () => {
-    renderApp("/nope");
+  it("shows a not found page for unknown routes", async () => {
+    await renderShell("/nope");
 
     expect(screen.getByRole("heading", { level: 1, name: "Page not found" })).toBeInTheDocument();
   });
@@ -81,7 +100,7 @@ describe("AppShell", () => {
   it("opens and closes the menu on small screens", async () => {
     const user = userEvent.setup();
 
-    renderApp();
+    await renderShell();
     const menu = screen.getByRole("button", { name: "Menu" });
 
     expect(menu).toHaveAttribute("aria-expanded", "false");
@@ -90,12 +109,14 @@ describe("AppShell", () => {
     await user.click(menu);
     expect(menu).toHaveAttribute("aria-expanded", "true");
 
-    await user.click(within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Campaigns" }));
+    await user.click(
+      within(screen.getByRole("navigation", { name: "Main" })).getByRole("link", { name: "Design system" }),
+    );
     expect(menu).toHaveAttribute("aria-expanded", "false");
   });
 
   it("switches and remembers the theme", async () => {
-    renderApp();
+    await renderShell();
     const toggle = screen.getByRole("button", { name: "Dark theme" });
 
     expect(toggle).toHaveAttribute("aria-pressed", "false");
@@ -109,10 +130,23 @@ describe("AppShell", () => {
     expect(document.documentElement.dataset.theme).toBe("light");
   });
 
-  it.each(NAV_ITEMS.map((item) => item.to).concat("/nope"))("has one h1 and no a11y violation on %s", async (path) => {
-    const { container } = renderApp(path);
+  it("shows who is signed in and signs out", async () => {
+    await renderShell();
+    expect(screen.getByText(USER.username)).toBeInTheDocument();
 
-    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
-    expect(await a11yViolations(container)).toEqual([]);
+    await userEvent.click(screen.getByRole("button", { name: "Sign out" }));
+
+    expect(await screen.findByRole("heading", { level: 1, name: "Sign in" })).toBeInTheDocument();
   });
+
+  it.each(NAV_ITEMS.map((item) => item.to).concat("/nope"))(
+    "has one h1 and no a11y violation on %s",
+    async (path) => {
+      const { container } = await renderShell(path);
+
+      await waitFor(() => expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1));
+      await waitFor(() => expect(screen.queryByText(/Loading/)).not.toBeInTheDocument());
+      expect(await a11yViolations(container)).toEqual([]);
+    },
+  );
 });

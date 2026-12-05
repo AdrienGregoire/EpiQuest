@@ -5,4 +5,4 @@
 ** brand constants
 */
 
-export const PRODUCT_NAME = "EpiQuest";
+export const PRODUCT_NAME = "Iron & Spells";
