@@ -1,0 +1,42 @@
+/*
+** EPITECH PROJECT, 2026
+** App.tsx
+** File description:
+** root application router
+*/
+
+import { Navigate, Route, Routes } from "react-router";
+import { AppShell } from "@/components/layout/app-shell";
+import { AuthLayout } from "@/components/layout/auth-layout";
+import { GuestOnly, RequireAuth } from "@/components/layout/route-guards";
+import { CampaignDetailPage } from "@/pages/campaign-detail";
+import { CampaignsPage } from "@/pages/campaigns";
+import { DesignSystemPage } from "@/pages/design-system";
+import { LoginPage } from "@/pages/login";
+import { NewCampaignPage } from "@/pages/new-campaign";
+import { NotFoundPage } from "@/pages/not-found";
+import { RegisterPage } from "@/pages/register";
+
+export function App() {
+  return (
+    <Routes>
+      <Route element={<GuestOnly />}>
+        <Route element={<AuthLayout />}>
+          <Route path="login" element={<LoginPage />} />
+          <Route path="register" element={<RegisterPage />} />
+        </Route>
+      </Route>
+
+      <Route element={<RequireAuth />}>
+        <Route element={<AppShell />}>
+          <Route index element={<Navigate to="/campaigns" replace />} />
+          <Route path="campaigns" element={<CampaignsPage />} />
+          <Route path="campaigns/new" element={<NewCampaignPage />} />
+          <Route path="campaigns/:id" element={<CampaignDetailPage />} />
+          <Route path="design-system" element={<DesignSystemPage />} />
+          <Route path="*" element={<NotFoundPage />} />
+        </Route>
+      </Route>
+    </Routes>
+  );
+}

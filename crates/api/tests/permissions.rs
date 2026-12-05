@@ -21,6 +21,13 @@ enum Min {
 const CAMPAIGN_ROUTES: &[(&str, &str, Min)] = &[
     ("GET", "/campaigns/{id}", Min::Member),
     ("GET", "/campaigns/{id}/members", Min::Member),
+    ("POST", "/campaigns/{id}/rolls", Min::Member),
+    ("GET", "/campaigns/{id}/rolls", Min::Member),
+    ("GET", "/campaigns/{id}/maps", Min::Member),
+    ("GET", "/campaigns/{id}/maps/{map_id}", Min::Member),
+    ("POST", "/campaigns/{id}/maps", Min::Gm),
+    ("PATCH", "/campaigns/{id}/maps/{map_id}", Min::Gm),
+    ("DELETE", "/campaigns/{id}/maps/{map_id}", Min::Gm),
     ("PATCH", "/campaigns/{id}", Min::Gm),
     ("POST", "/campaigns/{id}/invites", Min::Gm),
     ("GET", "/campaigns/{id}/invites", Min::Gm),
@@ -49,6 +56,7 @@ fn fill(template: &str, campaign_id: &str) -> String {
     template
         .replace("{id}", campaign_id)
         .replace("{invite_id}", &uuid::Uuid::new_v4().to_string())
+        .replace("{map_id}", &uuid::Uuid::new_v4().to_string())
 }
 
 async fn status(app: &Router, method: &str, uri: &str, token: Option<&str>) -> StatusCode {

@@ -25,14 +25,20 @@ static DUMMY_HASH: LazyLock<String> = LazyLock::new(|| {
     crate::auth::password::hash_password("dummy-password").expect("failed to hash dummy password")
 });
 
-fn session_cookie(token: String) -> Cookie<'static> {
-    Cookie::build((SESSION_COOKIE, token))
+fn session_cookie(token: String, remember: bool) -> Cookie<'static> {
+    let cookie = Cookie::build((SESSION_COOKIE, token))
         .http_only(true)
         .secure(cookie_secure())
         .same_site(SameSite::Lax)
-        .path("/")
-        .max_age(time::Duration::seconds(SESSION_TTL_SECS))
-        .build()
+        .path("/");
+
+    if remember {
+        cookie
+            .max_age(time::Duration::seconds(SESSION_TTL_SECS))
+            .build()
+    } else {
+        cookie.build()
+    }
 }
 
 fn removal_cookie() -> Cookie<'static> {
@@ -83,6 +89,7 @@ pub async fn login(
     jar: CookieJar,
     Json(payload): Json<LoginRequest>,
 ) -> Result<(CookieJar, Json<UserResponse>), AppError> {
+    let remember = payload.remember;
     let email = payload.email.trim().to_lowercase();
     let user = User::find_by_email(&pool, &email).await?;
     let hash = user
@@ -103,7 +110,7 @@ pub async fn login(
     };
     let token = generate_token();
     Session::create(&pool, user.id, &hash_token(&token), SESSION_TTL_SECS).await?;
-    Ok((jar.add(session_cookie(token)), Json(user.into())))
+    Ok((jar.add(session_cookie(token, remember)), Json(user.into())))
 }
 
 pub async fn logout(

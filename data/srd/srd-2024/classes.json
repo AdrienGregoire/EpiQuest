@@ -1,0 +1,2636 @@
+[
+  {
+    "slug": "barbarian",
+    "name": "Barbarian",
+    "hit_die": 12,
+    "levels": [
+      {
+        "level": 1,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "rage-damage": "+2",
+          "rages": "2",
+          "weapon-mastery": "2"
+        },
+        "features": [
+          {
+            "name": "Rage",
+            "desc": "You can imbue yourself with a primal power called Rage, a force that grants you extraordinary might and resilience. You can enter it as a Bonus Action if you aren't wearing Heavy armor.\n\nYou can enter your Rage the number of times shown for your Barbarian level in the Rages column of the Barbarian Features table. You regain one expended use when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest.\n\nWhile active, your Rage follows the rules below. *Damage Resistance.* You have Resistance to Bludgeoning, Piercing, and Slashing damage.\n\n**Rage Damage.** When you make an attack using Strength—with either a weapon or an Unarmed Strike—and deal damage to the target, you gain a bonus to the damage that increases as you gain levels as a Barbarian, as shown in the Rage Damage column of the Barbarian Features table.\n\n**Strength Advantage.** You have Advantage on Strength checks and Strength saving throws.\n\n**No Concentration or Spells.** You can't maintain Concentration, and you can't cast spells.\n\n**Duration.** The Rage lasts until the end of your next turn, and it ends early if you don Heavy armor or have the Incapacitated condition. If your Rage is still active on your next turn, you can extend the Rage for another round by doing one of the following:\n- Make an attack roll against an enemy.\n- Force an enemy to make a saving throw.\n- Take a Bonus Action to extend your Rage.\n\nEach time the Rage is extended, it lasts until the end of your next turn. You can maintain a Rage for up to 10 minutes."
+          },
+          {
+            "name": "Unarmored Defense",
+            "desc": "While you aren't wearing any armor, your base Armor Class equals 10 plus your Dexterity and Constitution modifiers. You can use a Shield and still gain this benefit."
+          },
+          {
+            "name": "Weapon Mastery",
+            "desc": "Your training with weapons allows you to use the mastery properties of two kinds of Simple or Martial Melee weapons of your choice, such as Greataxes and Handaxes. Whenever you finish a Long Rest, you can practice weapon drills and change one of those weapon choices.\n\nWhen you reach certain Barbarian levels, you gain the ability to use the mastery properties of more kinds of weapons, as shown in the Weapon Mastery column of the Barbarian Features table."
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "rage-damage": "+2",
+          "rages": "2",
+          "weapon-mastery": "2"
+        },
+        "features": [
+          {
+            "name": "Danger Sense",
+            "desc": "You gain an uncanny sense of when things aren't as they should be, giving you an edge when you dodge perils. You have Advantage on Dexterity saving throws unless you have the Incapacitated condition."
+          },
+          {
+            "name": "Reckless Attack",
+            "desc": "You can throw aside all concern for defense to attack with increased ferocity. When you make your first attack roll on your turn, you can decide to attack recklessly. Doing so gives you Advantage on attack rolls using Strength until the start of your next turn, but attack rolls against you have Advantage during that time."
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "rage-damage": "+2",
+          "rages": "3",
+          "weapon-mastery": "2"
+        },
+        "features": [
+          {
+            "name": "Barbarian Subclass",
+            "desc": "You gain a Barbarian subclass of your choice. The Path of the Berserker subclass is detailed after this class's description. A subclass is a specialization that grants you features at certain Barbarian levels. For the rest of your career, you gain each of your subclass's features that are of your Barbarian level or lower."
+          },
+          {
+            "name": "Primal Knowledge",
+            "desc": "You gain proficiency in another skill of your choice from the skill list available to Barbarians at level 1.\n\nIn addition, while your Rage is active, you can channel primal power when you attempt certain tasks; whenever you make an ability check using one of the following skills, you can make it as a Strength check even if it normally uses a different ability: Acrobatics, Intimidation, Perception, Stealth, or Survival. When you use this ability, your Strength represents primal power coursing through you, honing your agility, bearing, and senses."
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "rage-damage": "+2",
+          "rages": "3",
+          "weapon-mastery": "3"
+        },
+        "features": [
+          {
+            "name": "Ability Score Improvement",
+            "desc": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Barbarian levels 8, 12, and 16."
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "proficiency_bonus": 3,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "rage-damage": "+2",
+          "rages": "3",
+          "weapon-mastery": "3"
+        },
+        "features": [
+          {
+            "name": "Extra Attack",
+            "desc": "You can attack twice instead of once whenever you take the Attack action on your turn."
+          },
+          {
+            "name": "Fast Movement",
+            "desc": "Your speed increases by 10 feet while you aren't wearing Heavy armor."
+          }
+        ]
+      }
+    ],
+    "data": {
+      "caster_type": null,
+      "primary_ability": "Strength",
+      "saving_throws": [
+        "Strength",
+        "Constitution"
+      ],
+      "skills": {
+        "count": 2,
+        "from": [
+          "Animal Handling",
+          "Athletics",
+          "Intimidation",
+          "Nature",
+          "Perception",
+          "Survival"
+        ]
+      },
+      "weapon_proficiencies": "Simple and Martial weapons",
+      "armor_training": "Light and Medium armor and Shields",
+      "tool_proficiencies": null,
+      "hit_points_at_1st_level": "12 + your Constitution modifier",
+      "hit_points_at_higher_levels": "1D12 (or 7) + your Constitution modifier per barbarian level after 1st",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Greataxe",
+              "quantity": 1,
+              "item_slug": "greataxe"
+            },
+            {
+              "name": "Handaxe",
+              "quantity": 4,
+              "item_slug": "handaxe"
+            },
+            {
+              "name": "Explorer's Pack",
+              "quantity": 1,
+              "item_slug": "explorers-pack"
+            }
+          ],
+          "gold": 15
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 75
+        }
+      ],
+      "feature_options": []
+    }
+  },
+  {
+    "slug": "bard",
+    "name": "Bard",
+    "hit_die": 8,
+    "levels": [
+      {
+        "level": 1,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "bardic-die": "D6",
+          "cantrips": "2",
+          "prepared-spells": "4"
+        },
+        "features": [
+          {
+            "name": "Bardic Inspiration",
+            "desc": "You can supernaturally inspire others through words, music, or dance. This inspiration is represented by your Bardic Inspiration die, which is a d6.\n\n**Using Bardic Inspiration.** As a Bonus Action, you can inspire another creature within 60 feet of yourself who can see or hear you. That creature gains one of your Bardic Inspiration dice. A creature can have only one Bardic Inspiration die at a time.\n\nOnce within the next hour when the creature fails a D20 Test, the creature can roll the Bardic Inspiration die and add the number rolled to the d20, potentially turning the failure into a success. A Bardic Inspiration die is expended when it's rolled.\n\n**Number of Uses.** You can confer a Bardic Inspiration die a number of times equal to your Charisma modifier (minimum of once), and you regain all expended uses when you finish a Long Rest.\n\n**At Higher Levels.** Your Bardic Inspiration die changes when you reach certain Bard levels, as shown in the Bardic Die column of the Bard Features table. The die becomes a d8 at level 5, a d10 at level 10, and a d12 at level 15."
+          },
+          {
+            "name": "Spellcasting",
+            "desc": "You have learned to cast spells through your bardic arts. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Bard spells, which appear in the Bard spell list later in the class's description.\n\n**Cantrips.** You know two cantrips of your choice from the Bard spell list. *Dancing Lights* and *Vicious Mockery* are recommended.\n\nWhenever you gain a Bard level, you can replace one of your cantrips with another cantrip of your choice from the Bard spell list.\n\nWhen you reach Bard levels 4 and 10, you learn another cantrip of your choice from the Bard spell list, as shown in the Cantrips column of the Bard Features table.\n\n**Spell Slots.** The Bard Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n**Prepared Spells of Level 1+.** You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose four level 1 spells from the Bard spell list. *Charm Person*, *Color Spray*, *Dissonant Whispers*, and *Healing Word* are recommended.\n\nThe number of spells on your list increases as you gain Bard levels, as shown in the Prepared Spells column of the Bard Features table. Whenever that number increases, choose additional spells from the Bard spell list until the number of spells on your list matches the number on the table. The chosen spells must be of a level for which you have spell slots. For example, if you're a level 3 Bard, your list of prepared spells can include six spells of levels 1 and 2 in any combination.\n\nIf another Bard feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Bard spells for you.\n\n**Changing Your Prepared Spells.** Whenever you gain a Bard level, you can replace one spell on your list with another Bard spell for which you have spell slots.\n\n**Spellcasting Ability.** Charisma is your spellcasting ability for your Bard spells.\n\n**Spellcasting Focus.** You can use a Musical Instrument as a Spellcasting Focus for your Bard spells."
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "bardic-die": "D6",
+          "cantrips": "2",
+          "prepared-spells": "5"
+        },
+        "features": [
+          {
+            "name": "Expertise",
+            "desc": "You gain Expertise (see \"Rules Glossary\") in two of your skill proficiencies of your choice. Performance and Persuasion are recommended if you have proficiency in them.\n\nAt Bard level 9, you gain Expertise in two more of your skill proficiencies of your choice."
+          },
+          {
+            "name": "Jack of All Trades",
+            "desc": "You can add half your Proficiency Bonus (round down) to any ability check you make that uses a skill proficiency you lack and that doesn't otherwise use your Proficiency Bonus.\n\nFor example, if you make a Strength (Athletics) check and lack Athletics proficiency, you can add half your Proficiency Bonus to the check."
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "bardic-die": "D6",
+          "cantrips": "2",
+          "prepared-spells": "6"
+        },
+        "features": []
+      },
+      {
+        "level": 4,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "bardic-die": "D6",
+          "cantrips": "3",
+          "prepared-spells": "7"
+        },
+        "features": [
+          {
+            "name": "Ability Score Improvement",
+            "desc": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Bard levels 8, 12, and 16."
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "proficiency_bonus": 3,
+        "spell_slots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "bardic-die": "D8",
+          "cantrips": "3",
+          "prepared-spells": "9"
+        },
+        "features": [
+          {
+            "name": "Font of Inspiration",
+            "desc": "You now regain all your expended uses of Bardic Inspiration when you finish a Short or Long Rest.\n\nIn addition, you can expend a spell slot (no action required) to regain one expended use of Bardic Inspiration."
+          }
+        ]
+      }
+    ],
+    "data": {
+      "caster_type": "full",
+      "primary_ability": "Charisma",
+      "saving_throws": [
+        "Dexterity",
+        "Charisma"
+      ],
+      "skills": {
+        "count": 3,
+        "from": [
+          "Acrobatics",
+          "Animal Handling",
+          "Arcana",
+          "Athletics",
+          "Deception",
+          "History",
+          "Insight",
+          "Intimidation",
+          "Investigation",
+          "Medicine",
+          "Nature",
+          "Perception",
+          "Performance",
+          "Persuasion",
+          "Religion",
+          "Sleight of Hand",
+          "Stealth",
+          "Survival"
+        ]
+      },
+      "weapon_proficiencies": "Simple weapons",
+      "armor_training": "Light armor",
+      "tool_proficiencies": "Choose 3 Musical Instruments",
+      "hit_points_at_1st_level": "8 + your Constitution modifier",
+      "hit_points_at_higher_levels": "1D8 (or 5) + your Constitution modifier per bard level after 1st",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Leather Armor",
+              "quantity": 1,
+              "item_slug": "leather-armor"
+            },
+            {
+              "name": "Dagger",
+              "quantity": 2,
+              "item_slug": "dagger"
+            },
+            {
+              "name": "Musical Instrument of your choice",
+              "quantity": 1,
+              "item_slug": null,
+              "choices": [
+                "musical-instrument-bagpipes",
+                "musical-instrument-drum",
+                "musical-instrument-dulcimer",
+                "musical-instrument-flute",
+                "musical-instrument-horn",
+                "musical-instrument-lute",
+                "musical-instrument-lyre",
+                "musical-instrument-pan-flute",
+                "musical-instrument-shawm",
+                "musical-instrument-viol"
+              ]
+            },
+            {
+              "name": "Entertainer's Pack",
+              "quantity": 1,
+              "item_slug": "entertainers-pack"
+            }
+          ],
+          "gold": 19
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 90
+        }
+      ],
+      "feature_options": []
+    }
+  },
+  {
+    "slug": "cleric",
+    "name": "Cleric",
+    "hit_die": 8,
+    "levels": [
+      {
+        "level": 1,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "3",
+          "prepared-spells": "4"
+        },
+        "features": [
+          {
+            "name": "Divine Order",
+            "desc": "You have dedicated yourself to one of the following sacred roles of your choice.\n\n**Protector.** Trained for battle, you gain proficiency with Martial weapons and training with Heavy armor.\n\n**Thaumaturge.** You know one extra cantrip from the Cleric spell list. In addition, your mystical connection to the divine gives you a bonus to your Intelligence (Arcana or Religion) checks. The bonus equals your Wisdom modifier (minimum of +1)."
+          },
+          {
+            "name": "Spellcasting",
+            "desc": "You have learned to cast spells through prayer and meditation. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Cleric spells, which appear on the Cleric spell list later in the class's description.\n\n**Cantrips.** You know three cantrips of your choice from the Cleric spell list. *Guidance*, *Sacred Flame*, and *Thaumaturgy* are recommended.\n\nWhenever you gain a Cleric level, you can replace one of your cantrips with another cantrip of your choice from the Cleric spell list.\n\nWhen you reach Cleric levels 4 and 10, you learn another cantrip of your choice from the Cleric spell list, as shown in the Cantrips column of the Cleric Features table.\n\n**Spell Slots.** The Cleric Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n**Prepared Spells of Level 1+.** You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose four level 1 spells from the Cleric spell list. *Bless*, *Cure Wounds*, *Guiding Bolt*, and *Shield of Faith* are recommended.\n\nThe number of spells on your list increases as you gain Cleric levels, as shown in the Prepared Spells column of the Cleric Features table. Whenever that number increases, choose additional spells from the Cleric spell list until the number of spells on your list matches the number on the table. The chosen spells must be of a level for which you have spell slots. For example, if you're a level 3 Cleric, your list of prepared spells can include six spells of levels 1 and 2 in any combination.\n\nIf another Cleric feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Cleric spells for you.\n\n**Changing Your Prepared Spells.** Whenever you finish a Long Rest, you can change your list of prepared spells, replacing any of the spells there with other Cleric spells for which you have spell slots.\n\n**Spellcasting Ability.** Wisdom is your spellcasting ability for your Cleric spells.\n\n**Spellcasting Focus.** You can use a Holy Symbol as a Spellcasting Focus for your Cleric spells."
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "3",
+          "channel-divinity": "2",
+          "prepared-spells": "5"
+        },
+        "features": [
+          {
+            "name": "Channel Divinity",
+            "desc": "You can channel divine energy directly from the Outer Planes to fuel magical effects. You start with two such effects: Divine Spark and Turn Undead, each of which is described below. Each time you use this class's Channel Divinity, choose which Channel Divinity effect from this class to create. You gain additional effect options at higher Cleric levels.\n\nYou can use this class's Channel Divinity twice. You regain one of its expended uses when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest. You gain additional uses when you reach certain Cleric levels, as shown in the Channel Divinity column of the Cleric Features table.\n\nIf a Channel Divinity effect requires a saving throw, the DC equals the spell save DC from this class's Spellcasting feature.\n\n**Divine Spark.** As a Magic action, you point your Holy Symbol at another creature you can see within 30 feet of yourself and focus divine energy at it. Roll 1d8 and add your Wisdom modifier. You either restore Hit Points to the creature equal to that total or force the creature to make a Constitution saving throw. On a failed save, the creature takes Necrotic or Radiant damage (your choice) equal to that total. On a successful save, the creature takes half as much damage (round down).\n\nYou roll an additional d8 when you reach Cleric levels 7 (2d8), 13 (3d8), and 18 (4d8).\n\n**Turn Undead.** As a Magic action, you present your Holy Symbol and censure Undead creatures. Each Undead of your choice within 30 feet of you must make a Wisdom saving throw. If the creature fails its save, it has the Frightened and Incapacitated conditions for 1 minute. For that duration, it tries to move as far from you as it can on its turns. This effect ends early on the creature if it takes any damage, if you have the Incapacitated condition, or if you die."
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "3",
+          "channel-divinity": "2",
+          "prepared-spells": "6"
+        },
+        "features": [
+          {
+            "name": "Cleric Subclasses",
+            "desc": "You gain a Cleric subclass of your choice. The Life Domain subclass is detailed after this class's description. A subclass is a specialization that grants you features at certain Cleric levels. For the rest of your career, you gain each of your subclass's features that are of your Cleric level or lower."
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "4",
+          "channel-divinity": "2",
+          "prepared-spells": "7"
+        },
+        "features": [
+          {
+            "name": "Ability Score Improvement",
+            "desc": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Cleric levels 8, 12, and 16."
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "proficiency_bonus": 3,
+        "spell_slots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "4",
+          "channel-divinity": "2",
+          "prepared-spells": "9"
+        },
+        "features": [
+          {
+            "name": "Sear Undead",
+            "desc": "Whenever you use Turn Undead, you can roll a number of d8s equal to your Wisdom modifier (minimum of 1d8) and add the rolls together. Each Undead that fails its saving throw against that use of Turn Undead takes Radiant damage equal to the roll's total. This damage doesn't end the turn effect."
+          }
+        ]
+      }
+    ],
+    "data": {
+      "caster_type": "full",
+      "primary_ability": "Wisdom",
+      "saving_throws": [
+        "Wisdom",
+        "Charisma"
+      ],
+      "skills": {
+        "count": 2,
+        "from": [
+          "History",
+          "Insight",
+          "Medicine",
+          "Persuasion",
+          "Religion"
+        ]
+      },
+      "weapon_proficiencies": "Simple weapons",
+      "armor_training": "Light and Medium armor and Shields",
+      "tool_proficiencies": null,
+      "hit_points_at_1st_level": "8 + your Constitution modifier",
+      "hit_points_at_higher_levels": "1D8 (or 5) + your Constitution modifier per cleric level after 1st",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Chain Shirt",
+              "quantity": 1,
+              "item_slug": "chain-shirt"
+            },
+            {
+              "name": "Shield",
+              "quantity": 1,
+              "item_slug": "shield"
+            },
+            {
+              "name": "Mace",
+              "quantity": 1,
+              "item_slug": "mace"
+            },
+            {
+              "name": "Holy Symbol",
+              "quantity": 1,
+              "item_slug": null,
+              "choices": [
+                "holy-symbol-amulet",
+                "holy-symbol-emblem",
+                "holy-symbol-reliquary"
+              ]
+            },
+            {
+              "name": "Priest's Pack",
+              "quantity": 1,
+              "item_slug": "priests-pack"
+            }
+          ],
+          "gold": 7
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 110
+        }
+      ],
+      "feature_options": []
+    }
+  },
+  {
+    "slug": "druid",
+    "name": "Druid",
+    "hit_die": 8,
+    "levels": [
+      {
+        "level": 1,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "2",
+          "prepared-spells": "4"
+        },
+        "features": [
+          {
+            "name": "Druidic",
+            "desc": "You know Druidic, the secret language of Druids. While learning this ancient tongue, you also unlocked the magic of communicating with animals; you always have the *Speak with Animals* spell prepared.\n\nYou can use Druidic to leave hidden messages. You and others who know Druidic automatically spot such a message. Others spot the message's presence with a successful DC 15 Intelligence (Investigation) check but can't decipher it without magic."
+          },
+          {
+            "name": "Primal Order",
+            "desc": "You have dedicated yourself to one of the following sacred roles of your choice.\n\n**Magician.** You know one extra cantrip from the Druid spell list. In addition, your mystical connection to nature gives you a bonus to your Intelligence (Arcana or Nature) checks. The bonus equals your Wisdom modifier (minimum bonus of +1).\n\n**Warden.** Trained for battle, you gain proficiency with Martial weapons and training with Medium armor."
+          },
+          {
+            "name": "Spellcasting",
+            "desc": "You have learned to cast spells through studying the mystical forces of nature. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Druid spells, which appear on the Druid spell list later in the class's description.\n\n**Cantrips.** You know two cantrips of your choice from the Druid spell list. *Druidcraft* and *Produce Flame* are recommended.\n\nWhenever you gain a Druid level, you can replace one of your cantrips with another cantrip of your choice from the Druid spell list.\n\nWhen you reach Druid levels 4 and 10, you learn another cantrip of your choice from the Druid spell list, as shown in the Cantrips column of the Druid Features table.\n\n**Spell Slots.** The Druid Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n**Prepared Spells of Level 1+.** You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose four level 1 spells from the Druid spell list. *Animal Friendship*, *Cure Wounds*, *Faerie Fire*, and *Thunderwave* are recommended.\n\nThe number of spells on your list increases as you gain Druid levels, as shown in the Prepared Spells column of the Druid Features table. Whenever that number increases, choose additional spells from the Druid spell list until the number of spells on your list matches the number on the table. The chosen spells must be of a level for which you have spell slots. For example, if you're a level 3 Druid, your list of prepared spells can include six spells of levels 1 and 2 in any combination.\n\nIf another Druid feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Druid spells for you.\n\n**Changing Your Prepared Spells.** Whenever you finish a Long Rest, you can change your list of prepared spells, replacing any of the spells with other Druid spells for which you have spell slots.\n\n**Spellcasting Ability.** Wisdom is your spellcasting ability for your Druid spells.\n\n**Spellcasting Focus.** You can use a Druidic Focus as a Spellcasting Focus for your Druid spells."
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "2",
+          "prepared-spells": "5"
+        },
+        "features": [
+          {
+            "name": "Wild Companion",
+            "desc": "You can summon a nature spirit that assumes an animal form to aid you. As a Magic action, you can expend a spell slot or a use of Wild Shape to cast the *Find Familiar* spell without Material components.\n\nWhen you cast the spell in this way, the familiar is Fey and disappears when you finish a Long Rest."
+          },
+          {
+            "name": "Wild Shape",
+            "desc": "The power of nature allows you to assume the form of an animal. As a Bonus Action, you shape-shift into a Beast form that you have learned for this feature (see \"Known Forms\" below). You stay in that form for a number of hours equal to half your Druid level or until you use Wild Shape again, have the Incapacitated condition, or die. You can also leave the form early as a Bonus Action.\n\n**Number of Uses.** You can use Wild Shape twice. You regain one expended use when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest.\n\nYou gain additional uses when you reach certain Druid levels, as shown in the Wild Shape column of the Druid Features table.\n\n**Known Forms.** You know four Beast forms for this feature, chosen from among Beast stat blocks that have a maximum Challenge Rating of 1/4 and that lack a Fly Speed (see \"Animals\" in \"Monsters\" for stat block options). The **Rat**, **Riding Horse**, **Spider**, and **Wolf** are recommended. Whenever you finish a Long Rest, you can replace one of your known forms with another eligible form.\n\nWhen you reach certain Druid levels, your number of known forms and the maximum Challenge Rating for those forms increases, as shown in the Beast Shapes table. In addition, starting at level 8, you can adopt a form that has a Fly Speed.\n\nWhen choosing known forms, you may look in other sources for eligible Beasts if the Game Master permits you to do so.\n\nTable: Beast Shapes\n\n|Druid Level|Known Forms|Max CR|Fly Speed|\n|---|---|---|---|\n|2|4|1/4|No|\n|4|6|1/2|No|\n|8|8|1|Yes|\n\n**Rules While Shape-Shifted.** While in a form, you retain your personality, memories, and ability to speak, and the following rules apply:\n- **Temporary Hit Points.** When you assume a Wild Shape form, you gain a number of Temporary Hit Points equal to your Druid level.\n- **Game Statistics.** Your game statistics are replaced by the Beast's stat block, but you retain your creature type; Hit Points; Hit Point Dice; Intelligence, Wisdom, and Charisma scores; class features; languages; and feats. You also retain your skill and saving throw proficiencies and use your Proficiency Bonus for them, in addition to gaining the proficiencies of the creature. If a skill or saving throw modifier in the Beast's stat block is higher than yours, use the one in the stat block.\n- **No Spellcasting.** You can't cast spells, but shapeshifting doesn't break your Concentration or otherwise interfere with a spell you've already cast.\n- **Objects.** Your ability to handle objects is determined by the form's limbs rather than your own. In addition, you choose whether your equipment falls in your space, merges into your new form, or is worn by it. Worn equipment functions as normal, but the GM decides whether it's practical for the new form to wear a piece of equipment based on the creature's size and shape. Your equipment doesn't change size or shape to match the new form, and any equipment that the new form can't wear must either fall to the ground or merge with the form. Equipment that merges with the form has no effect while you're in that form."
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "2",
+          "prepared-spells": "6"
+        },
+        "features": [
+          {
+            "name": "Druid Subclass",
+            "desc": "You gain a Druid subclass of your choice. The Circle of the Land subclass is detailed after this class's description. A subclass is a specialization that grants you features at certain Druid levels. For the rest of your career, you gain each of your subclass's features that are of your Druid level or lower."
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "3",
+          "prepared-spells": "7"
+        },
+        "features": [
+          {
+            "name": "Ability Score Improvement",
+            "desc": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Druid levels 8, 12, and 16."
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "proficiency_bonus": 3,
+        "spell_slots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "3",
+          "prepared-spells": "9"
+        },
+        "features": [
+          {
+            "name": "Wild Resurgence",
+            "desc": "Once on each of your turns, if you have no uses of Wild Shape left, you can give yourself one use by expending a spell slot (no action required).\n\nIn addition, you can expend one use of Wild Shape (no action required) to give yourself a level 1 spell slot, but you can't do so again until you finish a Long Rest."
+          }
+        ]
+      }
+    ],
+    "data": {
+      "caster_type": "full",
+      "primary_ability": "Wisdom",
+      "saving_throws": [
+        "Intelligence",
+        "Wisdom"
+      ],
+      "skills": {
+        "count": 2,
+        "from": [
+          "Animal Handling",
+          "Arcana",
+          "Insight",
+          "Medicine",
+          "Nature",
+          "Perception",
+          "Religion",
+          "Survival"
+        ]
+      },
+      "weapon_proficiencies": "Simple weapons",
+      "armor_training": "Light armor and Shields",
+      "tool_proficiencies": "Herbalism Kit",
+      "hit_points_at_1st_level": "8 + your Constitution modifier",
+      "hit_points_at_higher_levels": "1D8 (or 5) + your Constitution modifier per druid level after 1st",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Leather Armor",
+              "quantity": 1,
+              "item_slug": "leather-armor"
+            },
+            {
+              "name": "Shield",
+              "quantity": 1,
+              "item_slug": "shield"
+            },
+            {
+              "name": "Sickle",
+              "quantity": 1,
+              "item_slug": "sickle"
+            },
+            {
+              "name": "Druidic Focus (Quarterstaff)",
+              "quantity": 1,
+              "item_slug": null,
+              "choices": [
+                "druidic-focus-sprig-of-mistletoe",
+                "druidic-focus-wooden-staff",
+                "druidic-focus-yew-wand"
+              ]
+            },
+            {
+              "name": "Explorer's Pack",
+              "quantity": 1,
+              "item_slug": "explorers-pack"
+            },
+            {
+              "name": "Herbalism Kit",
+              "quantity": 1,
+              "item_slug": "herbalism-kit"
+            }
+          ],
+          "gold": 9
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 50
+        }
+      ],
+      "feature_options": []
+    }
+  },
+  {
+    "slug": "fighter",
+    "name": "Fighter",
+    "hit_die": 10,
+    "levels": [
+      {
+        "level": 1,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "second-wind": "2",
+          "weapon-mastery": "3"
+        },
+        "features": [
+          {
+            "name": "Fighting Style",
+            "desc": "You have honed your martial prowess and gain a Fighting Style feat of your choice (see \"Feats\"). Defense is recommended.\n\nWhenever you gain a Fighter level, you can replace the feat you chose with a different Fighting Style feat."
+          },
+          {
+            "name": "Second Wind",
+            "desc": "You have a limited well of physical and mental stamina that you can draw on. As a Bonus Action, you can use it to regain Hit Points equal to 1d10 plus your Fighter level.\n\nYou can use this feature twice. You regain one expended use when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest.\n\nWhen you reach certain Fighter levels, you gain more uses of this feature, as shown in the Second Wind column of the Fighter Features table."
+          },
+          {
+            "name": "Weapon Mastery",
+            "desc": "Your training with weapons allows you to use the mastery properties of three kinds of Simple or Martial weapons of your choice. Whenever you finish a Long Rest, you can practice weapon drills and change one of those weapon choices.\n\nWhen you reach certain Fighter levels, you gain the ability to use the mastery properties of more kinds of weapons, as shown in the Weapon Mastery column of the Fighter Features table."
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "second-wind": "2",
+          "weapon-mastery": "3"
+        },
+        "features": [
+          {
+            "name": "Action Surge",
+            "desc": "You can push yourself beyond your normal limits for a moment. On your turn, you can take one additional action, except the Magic action.\n\nOnce you use this feature, you can't do so again until you finish a Short or Long Rest. Starting at level 17, you can use it twice before a rest but only once on a turn.",
+            "detail": "one use"
+          },
+          {
+            "name": "Tactical Mind",
+            "desc": "You have a mind for tactics on and off the battlefield. When you fail an ability check, you can expend a use of your Second Wind to push yourself toward success. Rather than regaining Hit Points, you roll 1d10 and add the number rolled to the ability check, potentially turning it into a success. If the check still fails, this use of Second Wind isn't expended."
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "second-wind": "2",
+          "weapon-mastery": "3"
+        },
+        "features": [
+          {
+            "name": "Fighter Subclass",
+            "desc": "You gain a Fighter subclass of your choice. The Champion subclass is detailed after this class's description. A subclass is a specialization that grants you features at certain Fighter levels. For the rest of your career, you gain each of your subclass's features that are of your Fighter level or lower."
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "second-wind": "3",
+          "weapon-mastery": "4"
+        },
+        "features": [
+          {
+            "name": "Ability Score Improvement",
+            "desc": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Fighter levels 6, 8, 12, 14, and 16."
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "proficiency_bonus": 3,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "second-wind": "3",
+          "weapon-mastery": "4"
+        },
+        "features": [
+          {
+            "name": "Extra Attack",
+            "desc": "You can attack twice instead of once whenever you take the Attack action on your turn."
+          },
+          {
+            "name": "Tactical Shift",
+            "desc": "Whenever you activate your Second Wind with a Bonus Action, you can move up to half your Speed without provoking Opportunity Attacks."
+          }
+        ]
+      }
+    ],
+    "data": {
+      "caster_type": null,
+      "primary_ability": "Strength or Dexterity",
+      "saving_throws": [
+        "Strength",
+        "Constitution"
+      ],
+      "skills": {
+        "count": 2,
+        "from": [
+          "Acrobatics",
+          "Animal Handling",
+          "Athletics",
+          "History",
+          "Insight",
+          "Intimidation",
+          "Persuasion",
+          "Perception",
+          "Survival"
+        ]
+      },
+      "weapon_proficiencies": "Simple and Martial weapons",
+      "armor_training": "Light, Medium, and Heavy armor and Shields",
+      "tool_proficiencies": null,
+      "hit_points_at_1st_level": "10 + your Constitution modifier",
+      "hit_points_at_higher_levels": "1D10 (or 6) + your Constitution modifier per fighter level after 1st",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Chain Mail",
+              "quantity": 1,
+              "item_slug": "chain-mail"
+            },
+            {
+              "name": "Greatsword",
+              "quantity": 1,
+              "item_slug": "greatsword"
+            },
+            {
+              "name": "Flail",
+              "quantity": 1,
+              "item_slug": "flail"
+            },
+            {
+              "name": "Javelin",
+              "quantity": 8,
+              "item_slug": "javelin"
+            },
+            {
+              "name": "Dungeoneer's Pack",
+              "quantity": 1,
+              "item_slug": "dungeoneers-pack"
+            }
+          ],
+          "gold": 4
+        },
+        {
+          "label": "B",
+          "items": [
+            {
+              "name": "Studded Leather Armor",
+              "quantity": 1,
+              "item_slug": "studded-leather-armor"
+            },
+            {
+              "name": "Scimitar",
+              "quantity": 1,
+              "item_slug": "scimitar"
+            },
+            {
+              "name": "Shortsword",
+              "quantity": 1,
+              "item_slug": "shortsword"
+            },
+            {
+              "name": "Longbow",
+              "quantity": 1,
+              "item_slug": "longbow"
+            },
+            {
+              "name": "Arrows (20)",
+              "quantity": 1,
+              "item_slug": "arrows-20"
+            },
+            {
+              "name": "Quiver",
+              "quantity": 1,
+              "item_slug": "quiver"
+            },
+            {
+              "name": "Dungeoneer's Pack",
+              "quantity": 1,
+              "item_slug": "dungeoneers-pack"
+            }
+          ],
+          "gold": 11
+        },
+        {
+          "label": "C",
+          "items": [],
+          "gold": 155
+        }
+      ],
+      "feature_options": []
+    }
+  },
+  {
+    "slug": "monk",
+    "name": "Monk",
+    "hit_die": 8,
+    "levels": [
+      {
+        "level": 1,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "martial-arts": "1d6"
+        },
+        "features": [
+          {
+            "name": "Martial Arts",
+            "desc": "Your practice of martial arts gives you mastery of combat styles that use your Unarmed Strike and Monk weapons, which are the following:\n\n- Simple Melee weapons\n- Martial Melee weapons that have the Light property\n\nYou gain the following benefits while you are unarmed or wielding only Monk weapons and you aren't wearing armor or wielding a Shield.\n\n**Bonus Unarmed Strike.** You can make an Unarmed Strike as a Bonus Action.\n\n**Martial Arts Die.** You can roll 1d6 in place of the normal damage of your Unarmed Strike or Monk weapons. This die changes as you gain Monk levels, as shown in the Martial Arts column of the Monk Features table.\n\n**Dexterous Attacks.** You can use your Dexterity modifier instead of your Strength modifier for the attack and damage rolls of your Unarmed Strikes and Monk weapons. In addition, when you use the Grapple or Shove option of your Unarmed Strike, you can use your Dexterity modifier instead of your Strength modifier to determine the save DC."
+          },
+          {
+            "name": "Unarmored Defense",
+            "desc": "While you aren't wearing armor or wielding a Shield, your base Armor Class equals 10 plus your Dexterity and Wisdom modifiers."
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "focus-points": "2",
+          "martial-arts": "1d6"
+        },
+        "features": [
+          {
+            "name": "Monk's Focus",
+            "desc": "Your focus and martial training allow you to harness a well of extraordinary energy within yourself. This energy is represented by Focus Points. Your Monk level determines the number of points you have, as shown in the Focus Points column of the Monk Features table.\n\nYou can expend these points to enhance or fuel certain Monk features. You start knowing three such features: Flurry of Blows, Patient Defense, and Step of the Wind, each of which is detailed below.\n\nWhen you expend a Focus Point, it is unavailable until you finish a Short or Long Rest, at the end of which you regain all your expended points.\n\nSome features that use Focus Points require your target to make a saving throw. The save DC equals 8 plus your Wisdom modifier and Proficiency Bonus.\n\n**Flurry of Blows.** You can expend 1 Focus Point to make two Unarmed Strikes as a Bonus Action.\n\n**Patient Defense.** You can take the Disengage action as a Bonus Action. Alternatively, you can expend 1 Focus Point to take both the Disengage and the Dodge actions as a Bonus Action.\n\n**Step of the Wind.** You can take the Dash action as a Bonus Action. Alternatively, you can expend 1 Focus Point to take both the Disengage and Dash actions as a Bonus Action, and your jump distance is doubled for the turn."
+          },
+          {
+            "name": "Unarmoed Movement",
+            "desc": "Your speed increases by 10 feet while you aren't wearing armor or wielding a Shield. This bonus increases when you reach certain Monk levels, as shown on the Monk Features table."
+          },
+          {
+            "name": "Uncanny Metabolism",
+            "desc": "When you roll Initiative, you can regain all expended Focus Points. When you do so, roll your Martial Arts die, and regain a number of Hit Points equal to your Monk level plus the number rolled.\n\nOnce you use this feature, you can't use it again until you finish a Long Rest."
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "focus-points": "3",
+          "martial-arts": "1d6"
+        },
+        "features": [
+          {
+            "name": "Monk Subclass",
+            "desc": "You gain a Monk subclass of your choice. The Warrior of the Open Hand subclass is detailed after this class's description. A subclass is a specialization that grants you features at certain Monk levels. For the rest of your career, you gain each of your subclass's features that are of your Monk level or lower."
+          },
+          {
+            "name": "Stunning Strike",
+            "desc": "Once per turn when you hit a creature with a Monk weapon or an Unarmed Strike, you can expend 1 Focus Point to attempt a stunning strike. The target must make a Constitution saving throw. On a failed save, the target has the Stunned condition until the start of your next turn. On a successful save, the target's Speed is halved until the start of your next turn, and the next attack roll made against the target before then has Advantage."
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "focus-points": "4",
+          "martial-arts": "1d6"
+        },
+        "features": [
+          {
+            "name": "Ability Score Improvement",
+            "desc": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Monk levels 8, 12, and 16."
+          },
+          {
+            "name": "Slow Fall",
+            "desc": "You can take a Reaction when you fall to reduce any damage you take from the fall by an amount equal to five times your Monk level."
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "proficiency_bonus": 3,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "focus-points": "5",
+          "martial-arts": "1d8"
+        },
+        "features": [
+          {
+            "name": "Extra Attack",
+            "desc": "You can attack twice instead of once whenever you take the Attack action on your turn."
+          },
+          {
+            "name": "Stunning Strike",
+            "desc": "Once per turn when you hit a creature with a Monk weapon or an Unarmed Strike, you can expend 1 Focus Point to attempt a stunning strike. The target must make a Constitution saving throw. On a failed save, the target has the Stunned condition until the start of your next turn. On a successful save, the target's Speed is halved until the start of your next turn, and the next attack roll made against the target before then has Advantage."
+          }
+        ]
+      }
+    ],
+    "data": {
+      "caster_type": null,
+      "primary_ability": "Dexterity and Wisdom",
+      "saving_throws": [
+        "Strength",
+        "Dexterity"
+      ],
+      "skills": {
+        "count": 2,
+        "from": [
+          "Acrobatics",
+          "Athletics",
+          "History",
+          "Insight",
+          "Religion",
+          "Stealth"
+        ]
+      },
+      "weapon_proficiencies": "Simple weapons and Martial weapons that have the Light property",
+      "armor_training": "None",
+      "tool_proficiencies": "Choose one type of Artisan's Tools or Musical Instrument",
+      "hit_points_at_1st_level": "8 + your Constitution modifier",
+      "hit_points_at_higher_levels": "1D8 (or 5) + your Constitution modifier per monk level after 1st",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Spear",
+              "quantity": 1,
+              "item_slug": "spear"
+            },
+            {
+              "name": "Dagger",
+              "quantity": 5,
+              "item_slug": "dagger"
+            },
+            {
+              "name": "Artisan's Tools or Musical Instrument chosen for the tool proficiency above",
+              "quantity": 1,
+              "item_slug": null
+            },
+            {
+              "name": "Explorer's Pack",
+              "quantity": 1,
+              "item_slug": "explorers-pack"
+            }
+          ],
+          "gold": 11
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 50
+        }
+      ],
+      "feature_options": []
+    }
+  },
+  {
+    "slug": "paladin",
+    "name": "Paladin",
+    "hit_die": 10,
+    "levels": [
+      {
+        "level": 1,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "prepared-spells": "2"
+        },
+        "features": [
+          {
+            "name": "Lay On Hands",
+            "desc": "Your blessed touch can heal wounds. You have a pool of healing power that replenishes when you finish a Long Rest. With that pool, you can restore a total number of Hit Points equal to five times your Paladin level.\n\nAs a Bonus Action, you can touch a creature (which could be yourself) and draw power from the pool of healing to restore a number of Hit Points to that creature, up to the maximum amount remaining in the pool.\n\nYou can also expend 5 Hit Points from the pool of healing power to remove the Poisoned condition from the creature; those points don't also restore Hit Points to the creature."
+          },
+          {
+            "name": "Spellcasting",
+            "desc": "You have learned to cast spells through prayer and meditation. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Paladin spells, which appear in the Paladin spell list later in the class's description.\n\n**Spell Slots.** The Paladin Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n**Prepared Spells of Level 1+**. You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose two level 1 Paladin spells. *Heroism* and *Searing Smite* are recommended.\n\nThe number of spells on your list increases as you gain Paladin levels, as shown in the Prepared Spells column of the Paladin Features table. Whenever that number increases, choose additional Paladin spells until the number of spells on your list matches the number in the Paladin Features table. The chosen spells must be of a level for which you have spell slots. For example, if you're a level 5 Paladin, your list of prepared spells can include six Paladin spells of level 1 or 2 in any combination.\n\nIf another Paladin feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Paladin spells for you.\n\n**Changing Your Prepared Spells.** Whenever you finish a Long Rest, you can replace one spell on your list with another Paladin spell for which you have spell slots.\n\n**Spellcasting Ability.** Charisma is your spellcasting ability for your Paladin spells.\n\n**Spellcasting Focus.** You can use a Holy Symbol as a Spellcasting Focus for your Paladin spells."
+          },
+          {
+            "name": "Weapon Mastery",
+            "desc": "Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Longswords and Javelins.\n\nWhenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Halberds and Flails."
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "prepared-spells": "3"
+        },
+        "features": [
+          {
+            "name": "Fighting Style",
+            "desc": "You gain a Fighting Style feat of your choice (see \"Feats\" for feats). Instead of choosing one of those feats, you can choose the option below.\n\n**Blessed Warrior.** You learn two Cleric cantrips of your choice (see the Cleric class's section for a list of Cleric spells). *Guidance* and *Sacred Flame* are recommended. The chosen cantrips count as Paladin spells for you, and Charisma is your spellcasting ability for them. Whenever you gain a Paladin level, you can replace one of these cantrips with another Cleric cantrip."
+          },
+          {
+            "name": "Paladin's Smite",
+            "desc": "You always have the *Divine Smite* spell prepared. In addition, you can cast it without expending a spell slot, but you must finish a Long Rest before you can cast it in this way again."
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "channel-divinity": "2",
+          "prepared-spells": "4"
+        },
+        "features": [
+          {
+            "name": "Channel Divinity",
+            "desc": "You can channel divine energy directly from the Outer Planes, using it to fuel magical effects. You start with one such effect: Divine Sense, which is described below. Other Paladin features give additional Channel Divinity effect options. Each time you use this class's Channel Divinity, you choose which effect from this class to create.\n\nYou can use this class's Channel Divinity twice. You regain one of its expended uses when you finish a Short Rest, and you regain all expended uses when you finish a Long Rest. You gain an additional use when you reach Paladin level 11.\n\nIf a Channel Divinity effect requires a saving throw, the DC equals the spell save DC from this class's Spellcasting feature.\n\n**Divine Sense.** As a Bonus Action, you can open your awareness to detect Celestials, Fiends, and Undead. For the next 10 minutes or until you have the Incapacitated condition, you know the location of any creature of those types within 60 feet of yourself, and you know its creature type. Within the same radius, you also detect the presence of any place or object that has been consecrated or desecrated, as with the *Hallow* spell."
+          },
+          {
+            "name": "Paladin Subclass",
+            "desc": "You gain a Paladin subclass of your choice. The Oath of Devotion subclass is detailed after this class's description. A subclass is a specialization that grants you features at certain Paladin levels. For the rest of your career, you gain each of your subclass's features that are of your Paladin level or lower."
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "channel-divinity": "2",
+          "prepared-spells": "5"
+        },
+        "features": [
+          {
+            "name": "Ability Score Improvement",
+            "desc": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Paladin levels 8, 12, and 16."
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "proficiency_bonus": 3,
+        "spell_slots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "channel-divinity": "2",
+          "prepared-spells": "6"
+        },
+        "features": [
+          {
+            "name": "Extra Attack",
+            "desc": "You can attack twice instead of once whenever you take the Attack action on your turn."
+          },
+          {
+            "name": "Faithful Steed",
+            "desc": "You can call on the aid of an otherworldly steed. You always have the *Find Steed* spell prepared.\n\nYou can also cast the spell once without expending a spell slot, and you regain the ability to do so when you finish a Long Rest."
+          }
+        ]
+      }
+    ],
+    "data": {
+      "caster_type": "half",
+      "primary_ability": "Strength and Charisma",
+      "saving_throws": [
+        "Wisdom",
+        "Charisma"
+      ],
+      "skills": {
+        "count": 2,
+        "from": [
+          "Athletics",
+          "Insight",
+          "Intimidation",
+          "Medicine",
+          "Persuasion",
+          "Religion"
+        ]
+      },
+      "weapon_proficiencies": "Simple and Martial weapons",
+      "armor_training": "Light, Medium, and Heavy armor and Shields",
+      "tool_proficiencies": null,
+      "hit_points_at_1st_level": "10 + your Constitution modifier",
+      "hit_points_at_higher_levels": "1D10 (or 6) + your Constitution modifier per paladin level after 1st",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Chain Mail",
+              "quantity": 1,
+              "item_slug": "chain-mail"
+            },
+            {
+              "name": "Shield",
+              "quantity": 1,
+              "item_slug": "shield"
+            },
+            {
+              "name": "Longsword",
+              "quantity": 1,
+              "item_slug": "longsword"
+            },
+            {
+              "name": "Javelin",
+              "quantity": 6,
+              "item_slug": "javelin"
+            },
+            {
+              "name": "Holy Symbol",
+              "quantity": 1,
+              "item_slug": null,
+              "choices": [
+                "holy-symbol-amulet",
+                "holy-symbol-emblem",
+                "holy-symbol-reliquary"
+              ]
+            },
+            {
+              "name": "Priest's Pack",
+              "quantity": 1,
+              "item_slug": "priests-pack"
+            }
+          ],
+          "gold": 9
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 150
+        }
+      ],
+      "feature_options": []
+    }
+  },
+  {
+    "slug": "ranger",
+    "name": "Ranger",
+    "hit_die": 10,
+    "levels": [
+      {
+        "level": 1,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "favored-enemy": "2",
+          "prepared-spells": "2"
+        },
+        "features": [
+          {
+            "name": "Favored Enemy",
+            "desc": "You always have the *Hunter's Mark* spell prepared. You can cast it twice without expending a spell slot, and you regain all expended uses of this ability when you finish a Long Rest.\n\nThe number of times you can cast the spell without a spell slot increases when you reach certain Ranger levels, as shown in the Favored Enemy column of the Ranger Features table."
+          },
+          {
+            "name": "Spellcasting",
+            "desc": "You have learned to channel the magical essence of nature to cast spells. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Ranger spells, which appear in the Ranger spell list later in the class's description.\n\n**Spell Slots.** The Ranger Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n**Prepared Spells of Level 1+**. You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose two level 1 Ranger spells. *Cure Wounds* and *Ensnaring Strike* are recommended.\n\nThe number of spells on your list increases as you gain Ranger levels, as shown in the Prepared Spells column of the Ranger Features table. Whenever that number increases, choose additional Ranger spells until the number of spells on your list matches the number in the Ranger Features table. The chosen spells must be of a level for which you have spell slots. For example, if you're a level 5 Ranger, your list of prepared spells can include six Ranger spells of level 1 or 2 in any combination.\n\nIf another Ranger feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Ranger spells for you.\n\n**Changing Your Prepared Spells.** Whenever you finish a Long Rest, you can replace one spell on your list with another Ranger spell for which you have spell slots.\n\n**Spellcasting Ability.** Wisdom is your spellcasting ability for your Ranger spells.\n\n**Spellcasting Focus.** You can use a Druidic Focus as a Spellcasting Focus for your Ranger spells."
+          },
+          {
+            "name": "Weapon Mastery",
+            "desc": "Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Longbows and Shortswords.\n\nWhenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Scimitars and Longswords."
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "favored-enemy": "2",
+          "prepared-spells": "3"
+        },
+        "features": [
+          {
+            "name": "Deft Explorer",
+            "desc": "Thanks to your travels, you gain the following benefits.\n\n**Expertise.** Choose one of your skill proficiencies with which you lack Expertise. You gain Expertise in that skill.\n\n**Languages.** You know two languages of your choice from the language tables in \"Character Creation.\""
+          },
+          {
+            "name": "Fighting Style",
+            "desc": "You gain a Fighting Style feat of your choice (see \"Feats\"). Instead of choosing one of those feats, you can choose the option below.\n\n**Druidic Warrior.** You learn two Druid cantrips of your choice (see the Druid class's section for a list of Druid spells). *Guidance* and *Starry Wisp* are recommended. The chosen cantrips count as Ranger spells for you, and Wisdom is your spellcasting ability for them. Whenever you gain a Ranger level, you can replace one of these cantrips with another Druid cantrip."
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "favored-enemy": "2",
+          "prepared-spells": "4"
+        },
+        "features": [
+          {
+            "name": "Ranger Subclass",
+            "desc": "You gain a Ranger subclass of your choice. The Hunter subclass is detailed after this class's description. A subclass is a specialization that grants you features at certain Ranger levels. For the rest of your career, you gain each of your subclass's features that are of your Ranger level or lower."
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "favored-enemy": "2",
+          "prepared-spells": "5"
+        },
+        "features": [
+          {
+            "name": "Ability Score Improvement",
+            "desc": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Ranger levels 8, 12, and 16."
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "proficiency_bonus": 3,
+        "spell_slots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "favored-enemy": "3",
+          "prepared-spells": "6"
+        },
+        "features": [
+          {
+            "name": "Extra Attack",
+            "desc": "You can attack twice instead of once whenever you take the Attack action on your turn."
+          }
+        ]
+      }
+    ],
+    "data": {
+      "caster_type": "half",
+      "primary_ability": "Dexterity and Wisdom",
+      "saving_throws": [
+        "Strength",
+        "Dexterity"
+      ],
+      "skills": {
+        "count": 3,
+        "from": [
+          "Animal Handling",
+          "Athletics",
+          "Insight",
+          "Investigation",
+          "Nature",
+          "Perception",
+          "Stealth",
+          "Survival"
+        ]
+      },
+      "weapon_proficiencies": "Simple and Martial weapons",
+      "armor_training": "Light and Medium armor and Shields",
+      "tool_proficiencies": null,
+      "hit_points_at_1st_level": "10 + your Constitution modifier",
+      "hit_points_at_higher_levels": "1D10 (or 6) + your Constitution modifier per ranger level after 1st",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Studded Leather Armor",
+              "quantity": 1,
+              "item_slug": "studded-leather-armor"
+            },
+            {
+              "name": "Scimitar",
+              "quantity": 1,
+              "item_slug": "scimitar"
+            },
+            {
+              "name": "Shortsword",
+              "quantity": 1,
+              "item_slug": "shortsword"
+            },
+            {
+              "name": "Longbow",
+              "quantity": 1,
+              "item_slug": "longbow"
+            },
+            {
+              "name": "Arrows (20)",
+              "quantity": 1,
+              "item_slug": "arrows-20"
+            },
+            {
+              "name": "Quiver",
+              "quantity": 1,
+              "item_slug": "quiver"
+            },
+            {
+              "name": "Druidic Focus, Sprig of Mistletoe",
+              "quantity": 1,
+              "item_slug": "druidic-focus-sprig-of-mistletoe"
+            },
+            {
+              "name": "Explorer's Pack",
+              "quantity": 1,
+              "item_slug": "explorers-pack"
+            }
+          ],
+          "gold": 7
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 150
+        }
+      ],
+      "feature_options": []
+    }
+  },
+  {
+    "slug": "rogue",
+    "name": "Rogue",
+    "hit_die": 8,
+    "levels": [
+      {
+        "level": 1,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "sneak-attack": "1d6"
+        },
+        "features": [
+          {
+            "name": "Expertise",
+            "desc": "You gain Expertise in two of your skill proficiencies of your choice. Sleight of Hand and Stealth are recommended if you have proficiency in them.\n\nAt Rogue level 6, you gain Expertise in two more of your skill proficiencies of your choice."
+          },
+          {
+            "name": "Sneak Attack",
+            "desc": "You know how to strike subtly and exploit a foe's distraction. Once per turn, you can deal an extra 1d6 damage to one creature you hit with an attack roll if you have Advantage on the roll and the attack uses a Finesse or a Ranged weapon. The extra damage's type is the same as the weapon's type.\n\nYou don't need Advantage on the attack roll if at least one of your allies is within 5 feet of the target, the ally doesn't have the Incapacitated condition, and you don't have Disadvantage on the attack roll.\n\nThe extra damage increases as you gain Rogue levels, as shown in the Sneak Attack column of the Rogue Features table."
+          },
+          {
+            "name": "Thieves' Cant",
+            "desc": "You picked up various languages in the communities where you plied your roguish talents. You know Thieves' Cant and one other language of your choice, which you choose from the language tables in \"Character Creation.\""
+          },
+          {
+            "name": "Weapon Mastery",
+            "desc": "Your training with weapons allows you to use the mastery properties of two kinds of weapons of your choice with which you have proficiency, such as Daggers and Shortbows.\n\nWhenever you finish a Long Rest, you can change the kinds of weapons you chose. For example, you could switch to using the mastery properties of Scimitars and Shortswords."
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "sneak-attack": "1d6"
+        },
+        "features": [
+          {
+            "name": "Cunning Action",
+            "desc": "Your quick thinking and agility allow you to move and act quickly. On your turn, you can take one of the following actions as a Bonus Action: Dash, Disengage, or Hide."
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "sneak-attack": "2d6"
+        },
+        "features": [
+          {
+            "name": "Rogue Subclass",
+            "desc": "You gain a Rogue subclass of your choice. The Thief subclass is detailed after this class's description. A subclass is a specialization that grants you features at certain Rogue levels. For the rest of your career, you gain each of your subclass's features that are of your Rogue level or lower."
+          },
+          {
+            "name": "Steady Aim",
+            "desc": "As a Bonus Action, you give yourself Advantage on your next attack roll on the current turn. You can use this feature only if you haven't moved during this turn, and after you use it, your Speed is 0 until the end of the current turn."
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "sneak-attack": "2d6"
+        },
+        "features": [
+          {
+            "name": "Ability Score Improvement",
+            "desc": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Rogue levels 8, 12, and 16."
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "proficiency_bonus": 3,
+        "spell_slots": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "sneak-attack": "3d6"
+        },
+        "features": [
+          {
+            "name": "Cunning Strike",
+            "desc": "You've developed cunning ways to use your Sneak Attack. When you deal Sneak Attack damage, you can add one of the following Cunning Strike effects. Each effect has a die cost, which is the number of Sneak Attack damage dice you must forgo to add the effect. You remove the die before rolling, and the effect occurs immediately after the attack's damage is dealt. For example, if you add the Poison effect, remove 1d6 from the Sneak Attack's damage before rolling.\n\nIf a Cunning Strike effect requires a saving throw, the DC equals 8 plus your Dexterity modifier and Proficiency Bonus.\n\n**Poison (Cost: 1d6).** You add a toxin to your strike, forcing the target to make a Constitution saving throw. On a failed save, the target has the Poisoned condition for 1 minute. At the end of each of its turns, the Poisoned target repeats the save, ending the effect on itself on a success.\n\nTo use this effect, you must have a Poisoner's Kit on your person.\n\n**Trip (Cost: 1d6).** If the target is Large or smaller, it must succeed on a Dexterity saving throw or have the Prone condition.\n\n**Withdraw (Cost: 1d6).** Immediately after the attack, you move up to half your Speed without provoking Opportunity Attacks."
+          },
+          {
+            "name": "Uncanny Dodge",
+            "desc": "When an attacker that you can see hits you with an attack roll, you can take a Reaction to halve the attack's damage against you (round down)."
+          }
+        ]
+      }
+    ],
+    "data": {
+      "caster_type": null,
+      "primary_ability": "Dexterity",
+      "saving_throws": [
+        "Dexterity",
+        "Intelligence"
+      ],
+      "skills": {
+        "count": 4,
+        "from": [
+          "Acrobatics",
+          "Athletics",
+          "Deception",
+          "Insight",
+          "Intimidation",
+          "Investigation",
+          "Perception",
+          "Persuasion",
+          "Sleight of Hand",
+          "Stealth"
+        ]
+      },
+      "weapon_proficiencies": "Simple weapons and Martial weapons that have the Finesse or Light property",
+      "armor_training": "Light armor",
+      "tool_proficiencies": "Thieves' Tools",
+      "hit_points_at_1st_level": "8 + your Constitution modifier",
+      "hit_points_at_higher_levels": "1D8 (or 5) + your Constitution modifier per rogue level after 1st",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Leather Armor",
+              "quantity": 1,
+              "item_slug": "leather-armor"
+            },
+            {
+              "name": "Dagger",
+              "quantity": 2,
+              "item_slug": "dagger"
+            },
+            {
+              "name": "Shortsword",
+              "quantity": 1,
+              "item_slug": "shortsword"
+            },
+            {
+              "name": "Shortbow",
+              "quantity": 1,
+              "item_slug": "shortbow"
+            },
+            {
+              "name": "Arrows (20)",
+              "quantity": 1,
+              "item_slug": "arrows-20"
+            },
+            {
+              "name": "Quiver",
+              "quantity": 1,
+              "item_slug": "quiver"
+            },
+            {
+              "name": "Thieves' Tools",
+              "quantity": 1,
+              "item_slug": "thieves-tools"
+            },
+            {
+              "name": "Burglar's Pack",
+              "quantity": 1,
+              "item_slug": "burglars-pack"
+            }
+          ],
+          "gold": 8
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 100
+        }
+      ],
+      "feature_options": []
+    }
+  },
+  {
+    "slug": "sorcerer",
+    "name": "Sorcerer",
+    "hit_die": 6,
+    "levels": [
+      {
+        "level": 1,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "4",
+          "prepared-spells": "2"
+        },
+        "features": [
+          {
+            "name": "Innate Sorcery",
+            "desc": "An event in your past left an indelible mark on you, infusing you with simmering magic. As a Bonus Action, you can unleash that magic for 1 minute, during which you gain the following benefits:\n\n- The spell save DC of your Sorcerer spells increases by 1.\n- You have Advantage on the attack rolls of Sorcerer spells you cast.\n\nYou can use this feature twice, and you regain all expended uses of it when you finish a Long Rest."
+          },
+          {
+            "name": "Spellcasting",
+            "desc": "Drawing from your innate magic, you can cast spells. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Sorcerer spells, which appear in the Sorcerer spell list later in the class's description.\n\n**Cantrips.** You know four Sorcerer cantrips of your choice. *Light*, *Prestidigitation*, *Shocking Grasp*, and *Sorcerous Burst* are recommended. Whenever you gain a Sorcerer level, you can replace one of your cantrips from this feature with another Sorcerer cantrip of your choice.\n\nWhen you reach Sorcerer levels 4 and 10, you learn another Sorcerer cantrip of your choice, as shown in the Cantrips column of the Sorcerer Features table.\n\n**Spell Slots.** The Sorcerer Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n**Prepared Spells of Level 1+.** You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose two level 1 Sorcerer spells. *Burning Hands* and *Detect Magic* are recommended.\n\nThe number of spells on your list increases as you gain Sorcerer levels, as shown in the Prepared Spells column of the Sorcerer Features table. Whenever that number increases, choose additional Sorcerer spells until the number of spells on your list matches the number in the Sorcerer Features table. The chosen spells must be of a level for which you have spell slots. For example, if you're a level 3 Sorcerer, your list of prepared spells can include six Sorcerer spells of level 1 or 2 in any combination.\n\nIf another Sorcerer feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Sorcerer spells for you.\n\n**Changing Your Prepared Spells.** Whenever you gain a Sorcerer level, you can replace one spell on your list with another Sorcerer spell for which you have spell slots.\n\n**Spellcasting Ability.** Charisma is your spellcasting ability for your Sorcerer spells.\n\n**Spellcasting Focus.** You can use an Arcane Focus as a Spellcasting Focus for your Sorcerer spells."
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "4",
+          "prepared-spells": "4",
+          "sorcery-points": "2"
+        },
+        "features": [
+          {
+            "name": "Font of Magic",
+            "desc": "You can tap into the wellspring of magic within yourself. This wellspring is represented by Sorcery Points, which allow you to create a variety of magical effects.\n\nYou have 2 Sorcery Points, and you gain more as you reach higher levels, as shown in the Sorcery Points column of the Sorcerer Features table. You can't have more Sorcery Points than the number shown in the table for your level. You regain all expended Sorcery Points when you finish a Long Rest.\n\nYou can use your Sorcery Points to fuel the options below, along with other features, such as Metamagic, that use those points.\n\n**Converting Spell Slots to Sorcery Points.** You can expend a spell slot to gain a number of Sorcery Points equal to the slot's level (no action required).\n\n**Creating Spell Slots.** As a Bonus Action, you can transform unexpended Sorcery Points into one spell slot. The Creating Spell Slots table shows the cost of creating a spell slot of a given level, and it lists the minimum Sorcerer level you must be to create a slot. You can create a spell slot no higher than level 5.\n\nAny spell slot you create with this feature vanishes when you finish a Long Rest.\n\nTable: Creating Spell Slots\n\n|Spell Slot Level|Sorcery Point Cost|Min. Sorcerer Level|\n|---|---|---|\n|1|2|2|\n|2|3|3|\n|3|5|5|\n|4|6|7|\n|5|7|9|"
+          },
+          {
+            "name": "Metamagic",
+            "desc": "Because your magic flows from within, you can alter your spells to suit your needs; you gain two Metamagic options of your choice from \"Metamagic Options\" later in this class's description. You use the chosen options to temporarily modify spells you cast. To use an option, you must spend the number of Sorcery Points that it costs.\n\nYou can use only one Metamagic option on a spell when you cast it unless otherwise noted in one of those options.\n\nWhenever you gain a Sorcerer level, you can replace one of your Metamagic options with one you don't know. You gain two more options at Sorcerer level 10 and two more at Sorcerer level 17."
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "4",
+          "prepared-spells": "6",
+          "sorcery-points": "3"
+        },
+        "features": [
+          {
+            "name": "Sorcerer Subclass",
+            "desc": "You gain a Sorcerer subclass of your choice. The Draconic Sorcery subclass is detailed after this class's description. A subclass is a specialization that grants you features at certain Sorcerer levels. For the rest of your career, you gain each of your subclass's features that are of your Sorcerer level or lower."
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "5",
+          "prepared-spells": "7",
+          "sorcery-points": "4"
+        },
+        "features": [
+          {
+            "name": "Ability Score Improvement",
+            "desc": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Sorcerer levels 8, 12, and 16."
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "proficiency_bonus": 3,
+        "spell_slots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "5",
+          "prepared-spells": "9",
+          "sorcery-points": "5"
+        },
+        "features": [
+          {
+            "name": "Sorcerous Restoration",
+            "desc": "When you finish a Short Rest, you can regain expended Sorcery Points, but no more than a number equal to half your Sorcerer level (round down). Once you use this feature, you can't do so again until you finish a Long Rest."
+          }
+        ]
+      }
+    ],
+    "data": {
+      "caster_type": "full",
+      "primary_ability": "Charisma",
+      "saving_throws": [
+        "Constitution",
+        "Charisma"
+      ],
+      "skills": {
+        "count": 2,
+        "from": [
+          "Arcana",
+          "Deception",
+          "Insight",
+          "Intimidation",
+          "Persuasion",
+          "Religion"
+        ]
+      },
+      "weapon_proficiencies": "Simple weapons",
+      "armor_training": "None",
+      "tool_proficiencies": null,
+      "hit_points_at_1st_level": "6 + your Constitution modifier",
+      "hit_points_at_higher_levels": "1D6 (or 4) + your Constitution modifier per sorcerer level after 1st",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Spear",
+              "quantity": 1,
+              "item_slug": "spear"
+            },
+            {
+              "name": "Dagger",
+              "quantity": 2,
+              "item_slug": "dagger"
+            },
+            {
+              "name": "Arcane Focus (crystal)",
+              "quantity": 1,
+              "item_slug": null
+            },
+            {
+              "name": "Dungeoneer's Pack",
+              "quantity": 1,
+              "item_slug": "dungeoneers-pack"
+            }
+          ],
+          "gold": 28
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 50
+        }
+      ],
+      "feature_options": [
+        {
+          "name": "Metamagic Options",
+          "desc": "The following options are available to your Metamagic feature. The options are presented in alphabetical order.\n\n### Careful Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you cast a spell that forces other creatures to make a saving throw, you can protect some of those creatures from the spell's full force. To do so, spend 1 Sorcery Point and choose a number of those creatures up to your Charisma modifier (minimum of one creature). A chosen creature automatically succeeds on its saving throw against the spell, and it takes no damage if it would normally take half damage on a successful save.\n\n### Distant Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you cast a spell that has a range of at least 5 feet, you can spend 1 Sorcery Point to double the spell's range. Or when you cast a spell that has a range of Touch, you can spend 1 Sorcery Point to make the spell's range 30 feet.\n\n### Empowered Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you roll damage for a spell, you can spend 1 Sorcery Point to reroll a number of the damage dice up to your Charisma modifier (minimum of one), and you must use the new rolls. You can use Empowered Spell even if you've already used a different Metamagic option during the casting of the spell.\n\n### Extended Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you cast a spell that has a duration of 1 minute or longer, you can spend 1 Sorcery Point to double its duration to a maximum duration of 24 hours. If the affected spell requires Concentration, you have Advantage on any saving throw you make to maintain that Concentration.\n\n### Heightened Spell\n\n*Cost: 2 Sorcery Points*\n\nWhen you cast a spell that forces a creature to make a saving throw, you can spend 2 Sorcery Points to give one target of the spell Disadvantage on saves against the spell.\n\n### Quickened Spell\n\n*Cost: 2 Sorcery Points*\n\nWhen you cast a spell that has a casting time of an action, you can spend 2 Sorcery Points to change the casting time to a Bonus Action for this casting. You can't modify a spell in this way if you've already cast a level 1+ spell on the current turn, nor can you cast a level 1+ spell on this turn after modifying a spell in this way.\n\n### Seeking Spell\n\n*Cost: 1 Sorcery Point*\n\nIf you make an attack roll for a spell and miss, you can spend 1 Sorcery Point to reroll the d20, and you must use the new roll. You can use Seeking Spell even if you've already used a different Metamagic option during the casting of the spell.\n\n Subtle Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you cast a spell, you can spend 1 Sorcery Point to cast it without any Verbal, Somatic, or Material components, except Material components that are consumed by the spell or that have a cost specified in the spell.\n\n### Transmuted Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you cast a spell that deals a type of damage from the following list, you can spend 1 Sorcery Point to change that damage type to one of the other listed types: Acid, Cold, Fire, Lightning, Poison, Thunder.\n\n### Twinned Spell\n\n*Cost: 1 Sorcery Point*\n\nWhen you cast a spell, such as *Charm Person*, that can be cast with a higher-level spell slot to target an additional creature, you can spend 1 Sorcery Point to increase the spell's effective level by 1."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "warlock",
+    "name": "Warlock",
+    "hit_die": 8,
+    "levels": [
+      {
+        "level": 1,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          1,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "2",
+          "eldritch-invocations": "1",
+          "prepared-spells": "2",
+          "slot-level": "1st",
+          "spell-slots": "1"
+        },
+        "features": [
+          {
+            "name": "Eldritch Invocations",
+            "desc": "You have unearthed Eldritch Invocations, pieces of forbidden knowledge that imbue you with an abiding magical ability or other lessons. You gain one invocation of your choice, such as Pact of the Tome. Invocations are described in the \"Eldritch Invocation Options\" section later in this class's description.\n\n**Prerequisites.** If an invocation has a prerequisite, you must meet it to learn that invocation. For example, if an invocation requires you to be a level 5+ Warlock, you can select the invocation once you reach Warlock level 5.\n\n**Replacing and Gaining Invocations.** Whenever you gain a Warlock level, you can replace one of your invocations with another one for which you qualify. You can't replace an invocation if it's a prerequisite for another invocation that you have.\n\nWhen you gain certain Warlock levels, you gain more invocations of your choice, as shown in the Invocations column of the Warlock Features table.\n\nYou can't pick the same invocation more than once unless its description says otherwise."
+          },
+          {
+            "name": "Pact Magic",
+            "desc": "Through occult ceremony, you have formed a pact with a mysterious entity to gain magical powers. The entity is a voice in the shadows—its identity unclear—but its boon to you is concrete: the ability to cast spells. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Warlock spells, which appear in the Warlock spell list later in the class's description.\n\n**Cantrips.** You know two Warlock cantrips of your choice. *Eldritch Blast* and *Prestidigitation* are recommended. Whenever you gain a Warlock level, you can replace one of your cantrips from this feature with another Warlock cantrip of your choice.\n\nWhen you reach Warlock levels 4 and 10, you learn another Warlock cantrip of your choice, as shown in the Cantrips column of the Warlock Features table.\n\n**Spell Slots.** The Warlock Features table shows how many spell slots you have to cast your Warlock spells of levels 1–5. The table also shows the level of those slots, all of which are the same level. You regain all expended Pact Magic spell slots when you finish a Short or Long Rest.\n\nFor example, when you're a level 5 Warlock, you have two level 3 spell slots. To cast the level 1 spell *Charm Person*, you must spend one of those slots, and you cast it as a level 3 spell.\n\n**Prepared Spells of Level 1+.** You prepare the list of level 1+ spells that are available for you to cast with this feature. To start, choose two level 1 Warlock spells. *Charm Person* and *Hex* are recommended.\n\nThe number of spells on your list increases as you gain Warlock levels, as shown in the Prepared Spells column of the Warlock Features table. Whenever that number increases, choose additional Warlock spells until the number of spells on your list matches the number in the table. The chosen spells must be of a level no higher than what's shown in the table's Slot Level column for your level. When you reach level 6, for example, you learn a new Warlock spell, which can be of levels 1–3.\n\nIf another Warlock feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Warlock spells for you.\n\n**Changing Your Prepared Spells.** Whenever you gain a Warlock level, you can replace one spell on your list with another Warlock spell of an eligible level.\n\n**Spellcasting Ability.** Charisma is the spellcasting ability for your Warlock spells.\n\n**Spellcasting Focus.** You can use an Arcane Focus as a Spellcasting Focus for your Warlock spells."
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "2",
+          "eldritch-invocations": "3",
+          "prepared-spells": "3",
+          "slot-level": "1st",
+          "spell-slots": "2"
+        },
+        "features": [
+          {
+            "name": "Magic Cunning",
+            "desc": "You can perform an esoteric rite for 1 minute. At the end of it, you regain expended Pact Magic spell slots but no more than a number equal to half your maximum (round up). Once you use this feature, you can't do so again until you finish a Long Rest."
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "2",
+          "eldritch-invocations": "3",
+          "prepared-spells": "4",
+          "slot-level": "2nd",
+          "spell-slots": "2"
+        },
+        "features": [
+          {
+            "name": "Warlock Subclass",
+            "desc": "You gain a Warlock subclass of your choice. The Fiend Patron subclass is detailed after this class's description. A subclass is a specialization that grants you features at certain Warlock levels. For the rest of your career, you gain each of your subclass's features that are of your Warlock level or lower."
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "3",
+          "eldritch-invocations": "3",
+          "prepared-spells": "5",
+          "slot-level": "2nd",
+          "spell-slots": "2"
+        },
+        "features": [
+          {
+            "name": "Ability Score Improvement",
+            "desc": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Warlock levels 8, 12, and 16."
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "proficiency_bonus": 3,
+        "spell_slots": [
+          0,
+          0,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "3",
+          "eldritch-invocations": "5",
+          "prepared-spells": "6",
+          "slot-level": "3rd",
+          "spell-slots": "2"
+        },
+        "features": []
+      }
+    ],
+    "data": {
+      "caster_type": "pact",
+      "primary_ability": "Charisma",
+      "saving_throws": [
+        "Wisdom",
+        "Charisma"
+      ],
+      "skills": {
+        "count": 2,
+        "from": [
+          "Arcana",
+          "Deception",
+          "History",
+          "Intimidation",
+          "Investigation",
+          "Nature",
+          "Religion"
+        ]
+      },
+      "weapon_proficiencies": "Simple weapons",
+      "armor_training": "Light armor",
+      "tool_proficiencies": null,
+      "hit_points_at_1st_level": "8 + your Constitution modifier",
+      "hit_points_at_higher_levels": "1D8 (or 5) + your Constitution modifier per warlock level after 1st",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Leather Armor",
+              "quantity": 1,
+              "item_slug": "leather-armor"
+            },
+            {
+              "name": "Sickle",
+              "quantity": 1,
+              "item_slug": "sickle"
+            },
+            {
+              "name": "Dagger",
+              "quantity": 2,
+              "item_slug": "dagger"
+            },
+            {
+              "name": "Ar cane Focus (orb)",
+              "quantity": 1,
+              "item_slug": null
+            },
+            {
+              "name": "Book",
+              "quantity": 1,
+              "item_slug": "book"
+            },
+            {
+              "name": "Scholar's Pack",
+              "quantity": 1,
+              "item_slug": "scholars-pack"
+            }
+          ],
+          "gold": 15
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 100
+        }
+      ],
+      "feature_options": [
+        {
+          "name": "Eldritch Invocation Options",
+          "desc": "Eldritch Invocation options appear in alphabetical order.\n\n### Agonizing Blast\n\n*Prerequisite: Level 2+ Warlock, a Warlock Cantrip That Deals Damage*\n\nChoose one of your known Warlock cantrips that deals damage. You can add your Charisma modifier to that spell's damage rolls.\n\n**Repeatable.** You can gain this invocation more than once. Each time you do so, choose a different eligible cantrip.\n\n### Armor of Shadows\n\nYou can cast *Mage Armor* on yourself without expending a spell slot.\n\n### Ascendant Step\n\n*Prerequisite: Level 5+ Warlock*\n\nYou can cast *Levitate* on yourself without expending a spell slot.\n\n### Devil's Sight\n\n*Prerequisite: Level 2+ Warlock*\n\nYou can see normally in Dim Light and Darkness both magical and nonmagical—within 120 feet of yourself.\n\n### Devouring Blade\n\n*Prerequisite: Level 12+ Warlock, Thirsting Blade Invocation*\n\nThe Extra Attack of your Thirsting Blade invocation confers two extra attacks rather than one.\n\n### Eldritch Mind\n\nYou have Advantage on Constitution saving throws that you make to maintain Concentration.\n\n### Eldritch Smite\n\n*Prerequisite: Level 5+ Warlock, Pact of the Blade Invocation*\n\nOnce per turn when you hit a creature with your pact weapon, you can expend a Pact Magic spell slot to deal an extra 1d8 Force damage to the target, plus another 1d8 per level of the spell slot, and you can give the target the Prone condition if it is Huge or smaller.\n\n### Eldritch Spear\n\n*Prerequisite: Level 2+ Warlock, a Warlock Cantrip That Deals Damage*\n\nChoose one of your known Warlock cantrips that deals damage and has a range of 10+ feet. When you cast that spell, its range increases by a number of feet equal to 30 times your Warlock level.\n\n**Repeatable.** You can gain this invocation more than once. Each time you do so, choose a different eligible cantrip.\n\n### Fiendish Vigor\n\n*Prerequisite: Level 2+ Warlock*\n\nYou can cast *False Life* on yourself without expending a spell slot. When you cast the spell with this feature, you don't roll the die for the Temporary Hit Points; you automatically get the highest number on the die.\n\n### Gaze of Two Minds\n\n*Prerequisite: Level 5+ Warlock*\n\nYou can use a Bonus Action to touch a willing creature and perceive through its senses until the end of your next turn. As long as the creature is on the same plane of existence as you, you can take a Bonus Action on subsequent turns to maintain this connection, extending the duration until the end of your next turn. The connection ends if you don't maintain it in this way.\n\nWhile perceiving through the other creature's senses, you benefit from any special senses possessed by that creature, and you can cast spells as if you were in your space or the other creature's space if the two of you are within 60 feet of each other.\n\n### Gift of the Depths\n\n*Prerequisite: Level 5+ Warlock*\n\nYou can breathe underwater, and you gain a Swim Speed equal to your Speed.\n\nYou can also cast *Water Breathing* once without expending a spell slot. You regain the ability to cast it in this way again when you finish a Long Rest.\n\n### Gift of the Protectors\n\n*Prerequisite: Level 9+ Warlock, Pact of the Tome Invocation*\n\nA new page appears in your *Book of Shadows* when you conjure it. With your permission, a creature can take an action to write its name on that page, which can contain a number of names equal to your Charisma modifier (minimum of one name).\n\nWhen any creature whose name is on the page is reduced to 0 Hit Points but not killed outright, the creature magically drops to 1 Hit Point instead. Once this magic is triggered, no creature can benefit from it until you finish a Long Rest.\n\nAs a Magic action, you can erase a name on the page by touching it.\n\n### Investment of the Chain Master\n\n*Prerequisite: Level 5+ Warlock, Pact of the Chain Invocation*\n\nWhen you cast *Find Familiar*, you infuse the summoned familiar with a measure of your eldritch power, granting the creature the following benefits.\n\n**Aerial or Aquatic.** The familiar gains either a Fly Speed or a Swim Speed (your choice) of 40 feet.\n\n**Quick Attack.** As a Bonus Action, you can command the familiar to take the Attack action.\n\n**Necrotic or Radiant Damage.** Whenever the familiar deals Bludgeoning, Piercing, or Slashing damage, you can make it deal Necrotic or Radiant damage instead.\n\n**Your Save DC.** If the familiar forces a creature to make a saving throw, it uses your spell save DC.\n\n**Resistance.** When the familiar takes damage, you can take a Reaction to grant it Resistance against that damage.\n\n### **Lessons of the First Ones**\n\n*Prerequisite: Level 2+ Warlock*\n\nYou have received knowledge from an elder entity of the multiverse, allowing you to gain one Origin feat of your choice (see \"Feats\").\n\n**Repeatable.** You can gain this invocation more than once. Each time you do so, choose a different Origin feat.\n\n### Lifedrinker\n\n*Prerequisite: Level 9+ Warlock, Pact of the Blade Invocation*\n\nOnce per turn when you hit a creature with your pact weapon, you can deal an extra 1d6 Necrotic, Psychic, or Radiant damage (your choice) to the creature, and you can expend one of your Hit Point Dice to roll it and regain a number of Hit Points equal to the roll plus your Constitution modifier (minimum of 1 Hit Point).\n\n### Mask of Many Faces\n\n*Prerequisite: Level 2+ Warlock*\n\nYou can cast *Disguise Self* without expending a spell slot.\n\n### Master of Myriad Forms\n\n*Prerequisite: Level 5+ Warlock*\n\nYou can cast *Alter Self* without expending a spell slot.\n\n### Misty Visions\n\n*Prerequisite: Level 2+ Warlock*\n\nYou can cast *Silent Image* without expending a spell slot.\n\n### One with Shadows\n\n*Prerequisite: Level 5+ Warlock*\n\nWhile you're in an area of Dim Light or Darkness, you can cast *Invisibility* on yourself without expending a spell slot.\n\n### Otherworldly Leap\n\n*Prerequisite: Level 2+ Warlock*\n\nYou can cast *Jump* on yourself without expending a spell slot.\n\n### Pact of the Blade\n\nAs a Bonus Action, you can conjure a pact weapon in your hand—a Simple or Martial Melee weapon of your choice with which you bond—or create a bond with a magic weapon you touch; you can't bond with a magic weapon if someone else is attuned to it or another Warlock is bonded with it. Until the bond ends, you have proficiency with the weapon, and you can use it as a Spellcasting Focus.\n\nWhenever you attack with the bonded weapon, you can use your Charisma modifier for the attack and damage rolls instead of using Strength or Dexterity; and you can cause the weapon to deal Necrotic, Psychic, or Radiant damage or its normal damage type.\n\nYour bond with the weapon ends if you use this feature's Bonus Action again, if the weapon is more than 5 feet away from you for 1 minute or more, or if you die. A conjured weapon disappears when the bond ends.\n\n### Pact of the Chain\n\nYou learn the *Find Familiar* spell and can cast it as a Magic action without expending a spell slot.\n\nWhen you cast the spell, you choose one of the normal forms for your familiar or one of the following special forms: **Imp, Pseudodragon, Quasit, Skeleton, Sphinx of Wonder, Sprite,** or **Venomous Snake** (see \"Monsters\" for the familiar's stat block).\n\nAdditionally, when you take the Attack action, you can forgo one of your own attacks to allow your familiar to make one attack of its own with its Reaction.\n\n### Pact of the Tome\n\nStitching together strands of shadow, you conjure forth a book in your hand at the end of a Short or Long Rest. This *Book of Shadows* (you determine its appearance) contains eldritch magic that only you can access, granting you the benefits below. The book disappears if you conjure another book with this feature or if you die.\n\n**Cantrips and Rituals.** When the book appears, choose three cantrips, and choose two level 1 spells that have the Ritual tag. The spells can be from any class's spell list, and they must be spells you don't already have prepared. While the book is on your person, you have the chosen spells prepared, and they function as Warlock spells for you.\n\n**Spellcasting Focus.** You can use the book as a Spellcasting Focus.\n\n### Repelling Blast\n\n*Prerequisite: Level 2+ Warlock, a Warlock Cantrip That Deals Damage via an Attack Roll*\n\nChoose one of your known Warlock cantrips that requires an attack roll. When you hit a Large or smaller creature with that cantrip, you can push the creature up to 10 feet straight away from you.\n\n**Repeatable.** You can gain this invocation more than once. Each time you do so, choose a different eligible cantrip.\n\n### Thirsting Blade\n\n*Prerequisite: Level 5+ Warlock, Pact of the Blade Invocation*\n\nYou gain the Extra Attack feature for your pact weapon only. With that feature, you can attack twice with the weapon instead of once when you take the Attack action on your turn.\n\n### Visions of Distant Realms\n\n*Prerequisite: Level 9+ Warlock*\n\nYou can cast *Arcane Eye* without expending a spell slot.\n\n### Whispers of the Grave\n\n*Prerequisite: Level 7+ Warlock*\n\nYou can cast *Speak with Dead* without expending a spell slot.\n\n### Witch Sight\n\n*Prerequisite: Level 15+ Warlock*\n\nYou have Truesight with a range of 30 feet."
+        }
+      ]
+    }
+  },
+  {
+    "slug": "wizard",
+    "name": "Wizard",
+    "hit_die": 6,
+    "levels": [
+      {
+        "level": 1,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "3",
+          "prepared-spells": "4"
+        },
+        "features": [
+          {
+            "name": "Arcane Recovery",
+            "desc": "You can regain some of your magical energy by studying your spellbook. When you finish a Short Rest, you can choose expended spell slots to recover. The spell slots can have a combined level equal to no more than half your Wizard level (round up), and none of the slots can be level 6 or higher. For example, if you're a level 4 Wizard, you can recover up to two levels' worth of spell slots, regaining either one level 2 spell slot or two level 1 spell slots.\n\nOnce you use this feature, you can't do so again until you finish a Long Rest."
+          },
+          {
+            "name": "Ritual Adept",
+            "desc": "You can cast any spell as a Ritual if that spell has the Ritual tag and the spell is in your spellbook. You needn't have the spell prepared, but you must read from the book to cast a spell in this way."
+          },
+          {
+            "name": "Spellcasting",
+            "desc": "As a student of arcane magic, you have learned to cast spells. See \"Spells\" for the rules on spellcasting. The information below details how you use those rules with Wizard spells, which appear in the Wizard spell list later in the class's description.\n\n**Cantrips.** You know three Wizard cantrips of your choice. *Light*, *Mage Hand*, and *Ray of Frost* are recommended. Whenever you finish a Long Rest, you can replace one of your cantrips from this feature with another Wizard cantrip of your choice.\n\nWhen you reach Wizard levels 4 and 10, you learn another Wizard cantrip of your choice, as shown in the Cantrips column of the Wizard Features table.\n\n**Spellbook.** Your wizardly apprenticeship culminated in the creation of a unique book: your spellbook. It is a Tiny object that weighs 3 pounds, contains 100 pages, and can be read only by you or someone casting *Identify*. You determine the book's appearance and materials, such as a gilt-edged tome or a collection of vellum bound with twine.\n\nThe book contains the level 1+ spells you know. It starts with six level 1 Wizard spells of your choice. *Detect Magic*, *Feather Fall*, *Mage Armor*, *Magic Missile*, *Sleep*, and *Thunderwave* are recommended.\n\nWhenever you gain a Wizard level after 1, add two Wizard spells of your choice to your spellbook. Each of these spells must be of a level for which you have spell slots, as shown in the Wizard Features table. The spells are the culmination of arcane research you do regularly.\n\n**Spell Slots.** The Wizard Features table shows how many spell slots you have to cast your level 1+ spells. You regain all expended slots when you finish a Long Rest.\n\n**Prepared Spells of Level 1+.** You prepare the list of level 1+ spells that are available for you to cast with this feature. To do so, choose four spells from your spellbook. The chosen spells must be of a level for which you have spell slots.\n\nThe number of spells on your list increases as you gain Wizard levels, as shown in the Prepared Spells column of the Wizard Features table. Whenever that number increases, choose additional Wizard spells until the number of spells on your list matches the number in the table. The chosen spells must be of a level for which you have spell slots. For example, if you're a level 3 Wizard, your list of prepared spells can include six spells of levels 1 and 2 in any combination, chosen from your spellbook.\n\nIf another Wizard feature gives you spells that you always have prepared, those spells don't count against the number of spells you can prepare with this feature, but those spells otherwise count as Wizard spells for you.\n\n**Changing Your Prepared Spells.** Whenever you finish a Long Rest, you can change your list of prepared spells, replacing any of the spells there with spells from your spellbook.\n\n**Spellcasting Ability.** Intelligence is your spellcasting ability for your Wizard spells.\n\n**Spellcasting Focus.** You can use an Arcane Focus or your spellbook as a Spellcasting Focus for your Wizard spells.\n\n> ### Expanding and Replacing a Spellbook\n\n> The spells you add to your spellbook as you gain levels reflect your ongoing magical research, but you might find other spells during your adventures that you can add to the book. You could discover a Wizard spell on a *Spell Scroll*, for example, and then copy it into your spellbook.\n\n>**Copying a Spell into the Book.** When you find a level 1+ Wizard spell, you can copy it into your spellbook if it's of a level you can prepare and if you have time to copy it. For each level of the spell, the transcription takes 2 hours and costs 50 GP. Afterward you can prepare the spell like the other spells in your spellbook.\n\n> **Copying the Book.** You can copy a spell from your spellbook into another book. This is like copying a new spell into your spellbook but faster, since you already know how to cast the spell. You need spend only 1 hour and 10 GP for each level of the copied spell.\n\n> If you lose your spellbook, you can use the same procedure to transcribe the Wizard spells that you have prepared into a new spellbook. Filling out the remainder of the new book requires you to find new spells to do so. For this reason, many wizards keep a backup spellbook."
+          }
+        ]
+      },
+      {
+        "level": 2,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "3",
+          "prepared-spells": "5"
+        },
+        "features": [
+          {
+            "name": "Scholar",
+            "desc": "While studying magic, you also specialized in another field of study. Choose one of the following skills in which you have proficiency: Arcana, History, Investigation, Medicine, Nature, or Religion. You have Expertise in the chosen skill."
+          }
+        ]
+      },
+      {
+        "level": 3,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          4,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "3",
+          "prepared-spells": "6"
+        },
+        "features": [
+          {
+            "name": "Wizard Subclass",
+            "desc": "You gain a Wizard subclass of your choice. The Evoker subclass is detailed after this class's description. A subclass is a specialization that grants you features at certain Wizard levels. For the rest of your career, you gain each of your subclass's features that are of your Wizard level or lower."
+          }
+        ]
+      },
+      {
+        "level": 4,
+        "proficiency_bonus": 2,
+        "spell_slots": [
+          4,
+          3,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "4",
+          "prepared-spells": "7"
+        },
+        "features": [
+          {
+            "name": "Ability Score Improvement",
+            "desc": "You gain the Ability Score Improvement feat (see \"Feats\") or another feat of your choice for which you qualify. You gain this feature again at Wizard levels 8, 12, and 16."
+          }
+        ]
+      },
+      {
+        "level": 5,
+        "proficiency_bonus": 3,
+        "spell_slots": [
+          4,
+          3,
+          2,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "columns": {
+          "cantrips": "4",
+          "prepared-spells": "9"
+        },
+        "features": [
+          {
+            "name": "Memorize Spell",
+            "desc": "Whenever you finish a Short Rest, you can study your spellbook and replace one of the level 1+ Wizard spells you have prepared for your Spellcasting feature with another level 1+ spell from the book."
+          }
+        ]
+      }
+    ],
+    "data": {
+      "caster_type": "full",
+      "primary_ability": "Intelligence",
+      "saving_throws": [
+        "Intelligence",
+        "Wisdom"
+      ],
+      "skills": {
+        "count": 2,
+        "from": [
+          "Arcana",
+          "History",
+          "Insight",
+          "Investigation",
+          "Medicine",
+          "Nature",
+          "Religion"
+        ]
+      },
+      "weapon_proficiencies": "Simple weapons",
+      "armor_training": "None",
+      "tool_proficiencies": null,
+      "hit_points_at_1st_level": "6 + your Constitution modifier",
+      "hit_points_at_higher_levels": "1D6 (or 4) + your Constitution modifier per wizard level after 1st",
+      "starting_equipment": [
+        {
+          "label": "A",
+          "items": [
+            {
+              "name": "Dagger",
+              "quantity": 2,
+              "item_slug": "dagger"
+            },
+            {
+              "name": "Arcane Focus (Quarterstaff)",
+              "quantity": 1,
+              "item_slug": null
+            },
+            {
+              "name": "Robe",
+              "quantity": 1,
+              "item_slug": "robe"
+            },
+            {
+              "name": "Spellbook",
+              "quantity": 1,
+              "item_slug": null
+            },
+            {
+              "name": "Scholar's Pack",
+              "quantity": 1,
+              "item_slug": "scholars-pack"
+            }
+          ],
+          "gold": 5
+        },
+        {
+          "label": "B",
+          "items": [],
+          "gold": 55
+        }
+      ],
+      "feature_options": []
+    }
+  }
+]
