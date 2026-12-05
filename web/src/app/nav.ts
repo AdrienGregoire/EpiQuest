@@ -12,7 +12,6 @@ export type NavItem = {
 };
 
 export const NAV_ITEMS: NavItem[] = [
-  { to: "/", label: "Home", end: true },
   { to: "/campaigns", label: "Campaigns" },
   { to: "/design-system", label: "Design system" },
 ];
