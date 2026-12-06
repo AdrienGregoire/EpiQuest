@@ -1,7 +1,7 @@
 # Field dictionary EpiQuest
 
 PostgreSQL schema documentation.
-Migrations: `crates/api/migrations/0001` → `0012`.
+Migrations: `crates/api/migrations/0001` → `0013`.
 
 ## Conventions
 | Rule | Detail |
@@ -27,8 +27,10 @@ Migrations: `crates/api/migrations/0001` → `0012`.
     Global catalog:
       classes
        ├── class_levels (1 → 5)
-       └── subclasses
-      backgrounds, species, spells, items, monsters
+       ├── subclasses
+       └── class_spells → spells
+      backgrounds (→ feats by data.feat_slug), species, items, monsters,
+      conditions, feats, rules
 
 ---
 
@@ -336,6 +338,72 @@ Class progression table, PK (`class_id`, `level`).
 
 ---
 
+## Remaining SRD `0013`
+Filled by the SRD importer (see `docs/srd/IMPORTER.md`).
+
+### `conditions` `0013`
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID | PK | Identifier |
+| slug | VARCHAR(100) | UNIQUE NOT NULL | Stable key (`grappled`) |
+| name | VARCHAR(100) | NOT NULL | Display name |
+| description | TEXT | NOT NULL DEFAULT '' | SRD 5.2 rules text (markdown) |
+| data | JSONB | NOT NULL DEFAULT '{}' | Extra fields (`icon`) |
+| source_document / content_hash | VARCHAR | NULL | Importer metadata |
+| created_at / updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Timestamps |
+
+### `feats` `0013`
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID | PK | Identifier |
+| slug | VARCHAR(100) | UNIQUE NOT NULL | Stable SRD key (`alert`) |
+| name | VARCHAR(100) | NOT NULL | Display name |
+| feat_type | VARCHAR(30) | NOT NULL | `Origin`, `General`, `Fighting Style`, `Epic Boon` |
+| prerequisite | TEXT | NULL | `Level 4+`… (NULL = none) |
+| data | JSONB | NOT NULL DEFAULT '{}' | `FeatData`: desc, benefits[], repeatable |
+| source_document / content_hash | VARCHAR | NULL | Importer metadata |
+| created_at / updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Timestamps |
+Index: `feats_feat_type_idx (feat_type)`
+
+### `rules` `0013`
+Rules glossary, one row per section. `position` 0 = chapter introduction.
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID | PK | Identifier |
+| slug | VARCHAR(150) | UNIQUE NOT NULL | `combat_the-order-of-combat` |
+| chapter_slug | VARCHAR(100) | NOT NULL | `combat` |
+| chapter | VARCHAR(100) | NOT NULL | `Combat` |
+| position | SMALLINT | NOT NULL | Order inside the chapter |
+| name | VARCHAR(150) | NOT NULL | Section title |
+| description | TEXT | NOT NULL DEFAULT '' | Rules text (markdown) |
+| source_document / content_hash | VARCHAR | NULL | Importer metadata |
+| created_at / updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Timestamps |
+Index: `rules_chapter_idx (chapter_slug, position)`
+
+### `class_spells` `0013`
+Spell lists. PK (`class_id`, `spell_id`).
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| class_id | UUID | FK → classes CASCADE | Class |
+| spell_id | UUID | FK → spells CASCADE | Spell |
+Index: `class_spells_spell_id_idx (spell_id)`
+
+### Columns added in `0013`
+| Table | Field | Type | Description |
+|-------|-------|------|-------------|
+| spells | concentration | BOOLEAN NOT NULL DEFAULT false | Requires concentration |
+| spells | ritual | BOOLEAN NOT NULL DEFAULT false | Can be cast as a ritual |
+| items | is_magic | BOOLEAN NOT NULL DEFAULT false | Magic item |
+| items | requires_attunement | BOOLEAN NOT NULL DEFAULT false | Needs attunement |
+| monsters | armor_class | INTEGER NOT NULL DEFAULT 10 | AC |
+| monsters | hit_points | INTEGER NOT NULL DEFAULT 1 | Average HP |
+| monsters | hit_dice | TEXT NOT NULL DEFAULT '' | `20d10 + 40` |
+| monsters | experience_points | INTEGER NOT NULL DEFAULT 0 | XP (0 for CR 0) |
+
+Indexes: `spells_school_idx`, `items_is_magic_rarity_idx (is_magic, rarity)`, `monsters_monster_type_idx`.
+
+---
+
 ## Ticket entity → table mapping
 | Entity | Table |
 |--------|-------|
@@ -345,9 +413,12 @@ Class progression table, PK (`class_id`, `level`).
 | subclass | `subclasses` |
 | background | `backgrounds` |
 | species | `species` |
-| spell | `spells` |
-| item | `items` |
+| spell | `spells`, `class_spells` |
+| item / magic item | `items` (`is_magic`) |
 | monster | `monsters` |
+| condition | `conditions` |
+| feat | `feats` |
+| rule | `rules` |
 | map | `maps` |
 | layer | `map_layers` |
 | pawn | `pawns` |
