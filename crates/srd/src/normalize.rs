@@ -6,13 +6,14 @@
  */
 
 use crate::creation::{
-    ItemIndex, markdown_table, parse_equipment, parse_skill_choice, parse_skills, slugify,
-    split_list,
+    ItemIndex, canonical, markdown_table, parse_equipment, parse_skill_choice, parse_skills,
+    slugify, split_list,
 };
 use crate::error::{Result, SrdError};
 use crate::model::{
-    ABILITIES, Background, BackgroundData, Class, ClassData, ClassLevel, Feature, Item,
-    LevelFeature, MAX_LEVEL, Monster, Species, SpeciesData, Spell, Subclass, SubclassData,
+    ABILITIES, Background, BackgroundData, Class, ClassData, ClassLevel, Condition, Feat, FeatData,
+    Feature, Item, LevelFeature, MAX_LEVEL, Monster, Rule, Species, SpeciesData, Spell, Subclass,
+    SubclassData,
 };
 use serde_json::{Map, Value};
 use std::collections::BTreeMap;
@@ -99,6 +100,14 @@ pub fn spells(raws: &[Value], document: &str) -> Result<Vec<Spell>> {
             .filter(|(_, field)| flag(field))
             .map(|(letter, _)| letter)
             .collect();
+        let mut classes: Vec<String> = array(raw, "classes")
+            .iter()
+            .filter_map(|c| c.get("key").and_then(Value::as_str))
+            .map(|k| slug_from_key(k, document))
+            .collect();
+
+        classes.sort();
+        classes.dedup();
 
         out.push(Spell {
             slug,
@@ -109,6 +118,9 @@ pub fn spells(raws: &[Value], document: &str) -> Result<Vec<Spell>> {
             range: str_field(raw, "range_text").unwrap_or_else(|| "Self".to_string()),
             duration: required("spell", raw, str_field(raw, "duration"), "duration")?,
             components: components.join(", "),
+            concentration: flag("concentration"),
+            ritual: flag("ritual"),
+            classes,
             data: clean_data(raw),
         });
     }
@@ -125,6 +137,7 @@ pub fn monsters(raws: &[Value], document: &str) -> Result<Vec<Monster>> {
             .or_else(|| raw.get("challenge_rating_decimal"))
             .and_then(|v| v.as_f64().or_else(|| v.as_str()?.parse().ok()))
             .ok_or_else(|| err("monster", key_of(raw), "missing field 'challenge_rating'"))?;
+        let int = |field: &str| raw.get(field).and_then(Value::as_i64).map(|v| v as i32);
 
         out.push(Monster {
             slug,
@@ -132,6 +145,12 @@ pub fn monsters(raws: &[Value], document: &str) -> Result<Vec<Monster>> {
             challenge_rating,
             size: required("monster", raw, named_field(raw, "size"), "size")?,
             monster_type: required("monster", raw, named_field(raw, "type"), "type")?,
+            armor_class: int("armor_class")
+                .ok_or_else(|| err("monster", key_of(raw), "missing field 'armor_class'"))?,
+            hit_points: int("hit_points")
+                .ok_or_else(|| err("monster", key_of(raw), "missing field 'hit_points'"))?,
+            hit_dice: str_field(raw, "hit_dice").unwrap_or_default(),
+            experience_points: int("experience_points").unwrap_or(0),
             data: clean_data(raw),
         });
     }
@@ -152,6 +171,9 @@ pub fn items(mundane: &[Value], magic: &[Value], document: &str) -> Result<Vec<I
                 name,
                 item_type: named_field(raw, "category").unwrap_or_else(|| "Gear".to_string()),
                 rarity: named_field(raw, "rarity"),
+                is_magic,
+                requires_attunement: is_magic
+                    && raw.get("requires_attunement").and_then(Value::as_bool) == Some(true),
                 data,
             };
             if by_slug.insert(slug.clone(), item).is_some() {
@@ -392,7 +414,21 @@ fn benefit(raw: &Value, benefit_type: &str) -> Option<String> {
         .and_then(|b| str_field(b, "desc"))
 }
 
-pub fn backgrounds(raws: &[Value], document: &str, index: &ItemIndex) -> Result<Vec<Background>> {
+fn feat_slug(text: &str, feats: &[Feat]) -> Option<String> {
+    let base = text.split_once(" (").map_or(text, |(base, _)| base);
+
+    feats
+        .iter()
+        .find(|f| canonical(&f.name) == canonical(base))
+        .map(|f| f.slug.clone())
+}
+
+pub fn backgrounds(
+    raws: &[Value],
+    document: &str,
+    index: &ItemIndex,
+    feats: &[Feat],
+) -> Result<Vec<Background>> {
     let mut out = Vec::with_capacity(raws.len());
 
     for raw in raws {
@@ -418,6 +454,7 @@ pub fn backgrounds(raws: &[Value], document: &str, index: &ItemIndex) -> Result<
                 ability_scores,
                 skills,
                 tool_proficiency: benefit(raw, "tool_proficiency"),
+                feat_slug: benefit(raw, "feat").and_then(|f| feat_slug(&f, feats)),
                 feat: benefit(raw, "feat"),
                 starting_equipment: benefit(raw, "equipment")
                     .map(|e| parse_equipment(&e, index))
@@ -426,6 +463,90 @@ pub fn backgrounds(raws: &[Value], document: &str, index: &ItemIndex) -> Result<
         });
     }
     Ok(sort_by_slug(out, |b| &b.slug))
+}
+
+pub fn feats(raws: &[Value], document: &str) -> Result<Vec<Feat>> {
+    let mut out = Vec::with_capacity(raws.len());
+
+    for raw in raws {
+        let (slug, name) = base("feat", raw, document)?;
+        let benefits: Vec<String> = array(raw, "benefits")
+            .iter()
+            .filter_map(|b| str_field(b, "desc"))
+            .collect();
+
+        out.push(Feat {
+            slug,
+            name,
+            feat_type: required("feat", raw, str_field(raw, "type"), "type")?,
+            prerequisite: str_field(raw, "prerequisite"),
+            data: FeatData {
+                desc: str_field(raw, "desc").unwrap_or_default(),
+                repeatable: benefits.iter().any(|b| b.contains("more than once")),
+                benefits,
+            },
+        });
+    }
+    Ok(sort_by_slug(out, |f| &f.slug))
+}
+
+pub fn conditions(raws: &[Value], document: &str) -> Result<Vec<Condition>> {
+    let mut out = Vec::new();
+
+    for raw in raws {
+        let (slug, name) = base("condition", raw, "core")?;
+        let Some(description) = array(raw, "descriptions")
+            .iter()
+            .find(|d| d.get("document").and_then(Value::as_str) == Some(document))
+            .and_then(|d| str_field(d, "desc"))
+        else {
+            continue;
+        };
+        let mut data = Map::new();
+
+        if let Some(icon) = str_field(raw, "icon") {
+            data.insert("icon".to_string(), Value::String(icon));
+        }
+        out.push(Condition {
+            slug,
+            name,
+            description,
+            data: Value::Object(data),
+        });
+    }
+    Ok(sort_by_slug(out, |c| &c.slug))
+}
+
+pub fn rules(rulesets: &[Value], document: &str) -> Result<Vec<Rule>> {
+    let mut out = Vec::new();
+
+    for set in rulesets {
+        let (chapter_slug, chapter) = base("ruleset", set, document)?;
+
+        if let Some(intro) = str_field(set, "desc") {
+            out.push(Rule {
+                slug: chapter_slug.clone(),
+                chapter_slug: chapter_slug.clone(),
+                chapter: chapter.clone(),
+                position: 0,
+                name: chapter.clone(),
+                description: intro,
+            });
+        }
+        for (position, raw) in array(set, "rules").iter().enumerate() {
+            let (slug, name) = base("rule", raw, document)?;
+
+            out.push(Rule {
+                slug,
+                chapter_slug: chapter_slug.clone(),
+                chapter: chapter.clone(),
+                position: position as i16 + 1,
+                name,
+                description: str_field(raw, "desc").unwrap_or_default(),
+            });
+        }
+    }
+    Ok(sort_by_slug(out, |r| &r.slug))
 }
 
 fn trait_desc(raw: &Value, trait_type: &str) -> Option<String> {
@@ -521,6 +642,8 @@ mod tests {
             name: "Chain Mail".into(),
             item_type: "Armor".into(),
             rarity: None,
+            is_magic: false,
+            requires_attunement: false,
             data: json!({"magic": false}),
         }])
     }
@@ -586,7 +709,8 @@ mod tests {
     #[test]
     fn monster_fractional_cr() {
         let raw = json!({"key": "srd-2024_rat", "name": "Rat", "challenge_rating": 0.125,
-            "size": {"name": "Tiny"}, "type": {"name": "Beast"}});
+            "size": {"name": "Tiny"}, "type": {"name": "Beast"},
+            "armor_class": 10, "hit_points": 1});
 
         assert_eq!(monsters(&[raw], DOC).unwrap()[0].challenge_rating, 0.125);
     }
@@ -678,7 +802,12 @@ mod tests {
             {"type": "feat", "desc": "Magic Initiate (Cleric)"},
             {"type": "equipment", "desc": "*Choose A or B:* (A) Chain Mail, 8 GP; or (B) 50 GP"}
         ]});
-        let bg = &backgrounds(&[raw], DOC, &index()).unwrap()[0];
+        let feats = feats(
+            &[json!({"key": "srd-2024_magic-initiate", "name": "Magic Initiate", "type": "Origin"})],
+            DOC,
+        )
+        .unwrap();
+        let bg = &backgrounds(&[raw], DOC, &index(), &feats).unwrap()[0];
 
         assert_eq!(
             bg.data.ability_scores,
@@ -686,6 +815,7 @@ mod tests {
         );
         assert_eq!(bg.data.skills, ["Insight", "Religion"]);
         assert_eq!(bg.data.feat.as_deref(), Some("Magic Initiate (Cleric)"));
+        assert_eq!(bg.data.feat_slug.as_deref(), Some("magic-initiate"));
         assert_eq!(bg.data.starting_equipment.len(), 2);
     }
 
@@ -703,5 +833,89 @@ mod tests {
         assert_eq!(human.size, "Medium");
         assert_eq!(human.data.sizes, ["Medium", "Small"]);
         assert_eq!(human.data.traits.len(), 1);
+    }
+
+    #[test]
+    fn spell_classes_and_flags() {
+        let raw = json!({"key": "srd-2024_bless", "name": "Bless", "level": 1,
+            "school": {"name": "Enchantment"}, "casting_time": "action", "duration": "1 minute",
+            "concentration": true, "ritual": false,
+            "classes": [{"key": "srd-2024_paladin"}, {"key": "srd-2024_cleric"}]});
+        let spell = &spells(&[raw], DOC).unwrap()[0];
+
+        assert!(spell.concentration && !spell.ritual);
+        assert_eq!(spell.classes, ["cleric", "paladin"]);
+    }
+
+    #[test]
+    fn monster_core_stats() {
+        let raw = json!({"key": "srd-2024_aboleth", "name": "Aboleth", "challenge_rating": 10.0,
+            "size": {"name": "Large"}, "type": {"name": "Aberration"},
+            "armor_class": 17, "hit_points": 150, "hit_dice": "20d10 + 40",
+            "experience_points": 5900});
+        let m = &monsters(&[raw], DOC).unwrap()[0];
+
+        assert_eq!(
+            (m.armor_class, m.hit_points, m.experience_points),
+            (17, 150, 5900)
+        );
+        assert_eq!(m.hit_dice, "20d10 + 40");
+    }
+
+    #[test]
+    fn attunement_only_on_magic_items() {
+        let mundane = json!({"key": "srd-2024_rope", "name": "Rope", "requires_attunement": true});
+        let magic = json!({"key": "srd-2024_ring", "name": "Ring", "requires_attunement": true,
+            "rarity": {"name": "Rare"}});
+        let items = items(&[mundane], &[magic], DOC).unwrap();
+
+        assert!(items[0].is_magic && items[0].requires_attunement);
+        assert!(!items[1].is_magic && !items[1].requires_attunement);
+    }
+
+    #[test]
+    fn conditions_keep_document_description() {
+        let raw = json!({"key": "grappled", "name": "Grappled", "icon": null, "descriptions": [
+            {"document": "srd-2014", "desc": "Old text"},
+            {"document": "srd-2024", "desc": "Speed 0."}
+        ]});
+        let a5e = json!({"key": "a5e-ag_bloodied", "name": "Bloodied", "descriptions": [
+            {"document": "a5e-ag", "desc": "Half HP."}
+        ]});
+        let conditions = conditions(&[raw, a5e], DOC).unwrap();
+
+        assert_eq!(conditions.len(), 1);
+        assert_eq!(conditions[0].slug, "grappled");
+        assert_eq!(conditions[0].description, "Speed 0.");
+    }
+
+    #[test]
+    fn feats_prerequisite_and_repeatable() {
+        let raw = json!({"key": "srd-2024_skilled", "name": "Skilled", "type": "Origin",
+        "prerequisite": "", "benefits": [
+            {"desc": "You gain proficiency in any combination of three skills."},
+            {"desc": "You can take this feat more than once."}
+        ]});
+        let feat = &feats(&[raw], DOC).unwrap()[0];
+
+        assert_eq!(feat.prerequisite, None);
+        assert!(feat.data.repeatable);
+        assert_eq!(feat.data.benefits.len(), 2);
+    }
+
+    #[test]
+    fn rules_are_ordered_by_list_position() {
+        let set = json!({"key": "srd-2024_exploration", "name": "Exploration", "desc": "Intro.",
+        "rules": [
+            {"key": "srd-2024_exploration_vision", "name": "Vision", "index": 3, "desc": "A"},
+            {"key": "srd-2024_exploration_hiding", "name": "Hiding", "index": 3, "desc": "B"}
+        ]});
+        let rules = rules(&[set], DOC).unwrap();
+        let position = |slug: &str| rules.iter().find(|r| r.slug == slug).unwrap().position;
+
+        assert_eq!(rules.len(), 3);
+        assert_eq!(position("exploration"), 0);
+        assert_eq!(position("exploration_vision"), 1);
+        assert_eq!(position("exploration_hiding"), 2);
     }
 }

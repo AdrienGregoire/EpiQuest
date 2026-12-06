@@ -140,7 +140,7 @@ impl ItemIndex {
             exact: HashMap::new(),
             groups: BTreeMap::new(),
         };
-        let is_magic = |i: &Item| i.data.get("magic").and_then(|m| m.as_bool()) == Some(true);
+        let is_magic = |i: &Item| i.is_magic;
         let ordered = items
             .iter()
             .filter(|i| !is_magic(i))
@@ -304,6 +304,8 @@ mod tests {
             name: name.into(),
             item_type: "Gear".into(),
             rarity: None,
+            is_magic: false,
+            requires_attunement: false,
             data: json!({"magic": false}),
         }
     }

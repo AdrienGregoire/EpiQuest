@@ -6,7 +6,9 @@
  */
 
 use crate::error::Result;
-use crate::model::{Background, Class, Item, Monster, Snapshot, Species, Spell, Subclass};
+use crate::model::{
+    Background, Class, Condition, Feat, Item, Monster, Rule, Snapshot, Species, Spell, Subclass,
+};
 use crate::snapshot::sha256_hex;
 use serde::Serialize;
 use serde_json::Value;
@@ -185,7 +187,6 @@ async fn upsert_species(
     Ok(report)
 }
 
-/// Must run after `upsert_classes`: the parent class is looked up by slug.
 async fn upsert_subclasses(
     tx: &mut Transaction<'_, Postgres>,
     doc: &str,
@@ -265,10 +266,32 @@ async fn upsert_backgrounds(
     Ok(report)
 }
 
+async fn sync_class_spells(tx: &mut Transaction<'_, Postgres>, spell: &Spell) -> Result<()> {
+    sqlx::query(
+        "DELETE FROM class_spells WHERE spell_id = (SELECT id FROM spells WHERE slug = $1)",
+    )
+    .bind(&spell.slug)
+    .execute(&mut **tx)
+    .await?;
+    sqlx::query(
+        r#"
+        INSERT INTO class_spells (class_id, spell_id)
+        SELECT c.id, s.id FROM classes c, spells s
+        WHERE c.slug = ANY($1) AND s.slug = $2
+        "#,
+    )
+    .bind(&spell.classes)
+    .bind(&spell.slug)
+    .execute(&mut **tx)
+    .await?;
+    Ok(())
+}
+
 async fn upsert_spells(
     tx: &mut Transaction<'_, Postgres>,
     doc: &str,
     rows: &[Spell],
+    force: bool,
 ) -> Result<KindReport> {
     let mut report = KindReport::default();
 
@@ -276,12 +299,14 @@ async fn upsert_spells(
         let outcome: Option<bool> = sqlx::query_scalar(
             r#"
             INSERT INTO spells (slug, name, level, school, casting_time, range, duration,
-                                components, data, source_document, content_hash)
-            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11)
+                                components, concentration, ritual, data,
+                                source_document, content_hash)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13)
             ON CONFLICT (slug) DO UPDATE SET
                 name = EXCLUDED.name, level = EXCLUDED.level, school = EXCLUDED.school,
                 casting_time = EXCLUDED.casting_time, range = EXCLUDED.range,
                 duration = EXCLUDED.duration, components = EXCLUDED.components,
+                concentration = EXCLUDED.concentration, ritual = EXCLUDED.ritual,
                 data = EXCLUDED.data, source_document = EXCLUDED.source_document,
                 content_hash = EXCLUDED.content_hash, updated_at = NOW()
             WHERE spells.content_hash IS DISTINCT FROM EXCLUDED.content_hash
@@ -296,11 +321,16 @@ async fn upsert_spells(
         .bind(&row.range)
         .bind(&row.duration)
         .bind(&row.components)
+        .bind(row.concentration)
+        .bind(row.ritual)
         .bind(&row.data)
         .bind(doc)
         .bind(row_hash(row))
         .fetch_optional(&mut **tx)
         .await?;
+        if outcome.is_some() || force {
+            sync_class_spells(tx, row).await?;
+        }
         count(&mut report, outcome);
     }
     report.stale = stale(
@@ -323,11 +353,13 @@ async fn upsert_items(
     for row in rows {
         let outcome: Option<bool> = sqlx::query_scalar(
             r#"
-            INSERT INTO items (slug, name, item_type, rarity, data, source_document, content_hash)
-            VALUES ($1, $2, $3, $4, $5, $6, $7)
+            INSERT INTO items (slug, name, item_type, rarity, is_magic, requires_attunement,
+                               data, source_document, content_hash)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
             ON CONFLICT (slug) DO UPDATE SET
                 name = EXCLUDED.name, item_type = EXCLUDED.item_type,
-                rarity = EXCLUDED.rarity, data = EXCLUDED.data,
+                rarity = EXCLUDED.rarity, is_magic = EXCLUDED.is_magic,
+                requires_attunement = EXCLUDED.requires_attunement, data = EXCLUDED.data,
                 source_document = EXCLUDED.source_document,
                 content_hash = EXCLUDED.content_hash, updated_at = NOW()
             WHERE items.content_hash IS DISTINCT FROM EXCLUDED.content_hash
@@ -338,6 +370,8 @@ async fn upsert_items(
         .bind(&row.name)
         .bind(&row.item_type)
         .bind(&row.rarity)
+        .bind(row.is_magic)
+        .bind(row.requires_attunement)
         .bind(&row.data)
         .bind(doc)
         .bind(row_hash(row))
@@ -365,12 +399,15 @@ async fn upsert_monsters(
     for row in rows {
         let outcome: Option<bool> = sqlx::query_scalar(
             r#"
-            INSERT INTO monsters (slug, name, challenge_rating, size, monster_type, data,
-                                  source_document, content_hash)
-            VALUES ($1, $2, $3::float8::numeric, $4, $5, $6, $7, $8)
+            INSERT INTO monsters (slug, name, challenge_rating, size, monster_type,
+                                  armor_class, hit_points, hit_dice, experience_points,
+                                  data, source_document, content_hash)
+            VALUES ($1, $2, $3::float8::numeric, $4, $5, $6, $7, $8, $9, $10, $11, $12)
             ON CONFLICT (slug) DO UPDATE SET
                 name = EXCLUDED.name, challenge_rating = EXCLUDED.challenge_rating,
                 size = EXCLUDED.size, monster_type = EXCLUDED.monster_type,
+                armor_class = EXCLUDED.armor_class, hit_points = EXCLUDED.hit_points,
+                hit_dice = EXCLUDED.hit_dice, experience_points = EXCLUDED.experience_points,
                 data = EXCLUDED.data, source_document = EXCLUDED.source_document,
                 content_hash = EXCLUDED.content_hash, updated_at = NOW()
             WHERE monsters.content_hash IS DISTINCT FROM EXCLUDED.content_hash
@@ -382,6 +419,10 @@ async fn upsert_monsters(
         .bind(row.challenge_rating)
         .bind(&row.size)
         .bind(&row.monster_type)
+        .bind(row.armor_class)
+        .bind(row.hit_points)
+        .bind(&row.hit_dice)
+        .bind(row.experience_points)
         .bind(&row.data)
         .bind(doc)
         .bind(row_hash(row))
@@ -392,6 +433,134 @@ async fn upsert_monsters(
     report.stale = stale(
         tx,
         "SELECT COUNT(*) FROM monsters WHERE source_document = $1 AND slug <> ALL($2)",
+        doc,
+        rows.iter().map(|r| r.slug.clone()).collect(),
+    )
+    .await?;
+    Ok(report)
+}
+
+async fn upsert_conditions(
+    tx: &mut Transaction<'_, Postgres>,
+    doc: &str,
+    rows: &[Condition],
+) -> Result<KindReport> {
+    let mut report = KindReport::default();
+
+    for row in rows {
+        let outcome: Option<bool> = sqlx::query_scalar(
+            r#"
+            INSERT INTO conditions (slug, name, description, data, source_document, content_hash)
+            VALUES ($1, $2, $3, $4, $5, $6)
+            ON CONFLICT (slug) DO UPDATE SET
+                name = EXCLUDED.name, description = EXCLUDED.description,
+                data = EXCLUDED.data, source_document = EXCLUDED.source_document,
+                content_hash = EXCLUDED.content_hash, updated_at = NOW()
+            WHERE conditions.content_hash IS DISTINCT FROM EXCLUDED.content_hash
+            RETURNING (xmax = 0)
+            "#,
+        )
+        .bind(&row.slug)
+        .bind(&row.name)
+        .bind(&row.description)
+        .bind(&row.data)
+        .bind(doc)
+        .bind(row_hash(row))
+        .fetch_optional(&mut **tx)
+        .await?;
+        count(&mut report, outcome);
+    }
+    report.stale = stale(
+        tx,
+        "SELECT COUNT(*) FROM conditions WHERE source_document = $1 AND slug <> ALL($2)",
+        doc,
+        rows.iter().map(|r| r.slug.clone()).collect(),
+    )
+    .await?;
+    Ok(report)
+}
+
+async fn upsert_feats(
+    tx: &mut Transaction<'_, Postgres>,
+    doc: &str,
+    rows: &[Feat],
+) -> Result<KindReport> {
+    let mut report = KindReport::default();
+
+    for row in rows {
+        let outcome: Option<bool> = sqlx::query_scalar(
+            r#"
+            INSERT INTO feats (slug, name, feat_type, prerequisite, data,
+                               source_document, content_hash)
+            VALUES ($1, $2, $3, $4, $5, $6, $7)
+            ON CONFLICT (slug) DO UPDATE SET
+                name = EXCLUDED.name, feat_type = EXCLUDED.feat_type,
+                prerequisite = EXCLUDED.prerequisite, data = EXCLUDED.data,
+                source_document = EXCLUDED.source_document,
+                content_hash = EXCLUDED.content_hash, updated_at = NOW()
+            WHERE feats.content_hash IS DISTINCT FROM EXCLUDED.content_hash
+            RETURNING (xmax = 0)
+            "#,
+        )
+        .bind(&row.slug)
+        .bind(&row.name)
+        .bind(&row.feat_type)
+        .bind(&row.prerequisite)
+        .bind(json(&row.data))
+        .bind(doc)
+        .bind(row_hash(row))
+        .fetch_optional(&mut **tx)
+        .await?;
+        count(&mut report, outcome);
+    }
+    report.stale = stale(
+        tx,
+        "SELECT COUNT(*) FROM feats WHERE source_document = $1 AND slug <> ALL($2)",
+        doc,
+        rows.iter().map(|r| r.slug.clone()).collect(),
+    )
+    .await?;
+    Ok(report)
+}
+
+async fn upsert_rules(
+    tx: &mut Transaction<'_, Postgres>,
+    doc: &str,
+    rows: &[Rule],
+) -> Result<KindReport> {
+    let mut report = KindReport::default();
+
+    for row in rows {
+        let outcome: Option<bool> = sqlx::query_scalar(
+            r#"
+            INSERT INTO rules (slug, chapter_slug, chapter, position, name, description,
+                               source_document, content_hash)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+            ON CONFLICT (slug) DO UPDATE SET
+                chapter_slug = EXCLUDED.chapter_slug, chapter = EXCLUDED.chapter,
+                position = EXCLUDED.position, name = EXCLUDED.name,
+                description = EXCLUDED.description,
+                source_document = EXCLUDED.source_document,
+                content_hash = EXCLUDED.content_hash, updated_at = NOW()
+            WHERE rules.content_hash IS DISTINCT FROM EXCLUDED.content_hash
+            RETURNING (xmax = 0)
+            "#,
+        )
+        .bind(&row.slug)
+        .bind(&row.chapter_slug)
+        .bind(&row.chapter)
+        .bind(row.position)
+        .bind(&row.name)
+        .bind(&row.description)
+        .bind(doc)
+        .bind(row_hash(row))
+        .fetch_optional(&mut **tx)
+        .await?;
+        count(&mut report, outcome);
+    }
+    report.stale = stale(
+        tx,
+        "SELECT COUNT(*) FROM rules WHERE source_document = $1 AND slug <> ALL($2)",
         doc,
         rows.iter().map(|r| r.slug.clone()).collect(),
     )
@@ -445,6 +614,10 @@ pub async fn import(
         upsert_subclasses(&mut tx, doc, &snapshot.subclasses).await?,
     );
     reports.insert(
+        "feats".into(),
+        upsert_feats(&mut tx, doc, &snapshot.feats).await?,
+    );
+    reports.insert(
         "backgrounds".into(),
         upsert_backgrounds(&mut tx, doc, &snapshot.backgrounds).await?,
     );
@@ -454,7 +627,7 @@ pub async fn import(
     );
     reports.insert(
         "spells".into(),
-        upsert_spells(&mut tx, doc, &snapshot.spells).await?,
+        upsert_spells(&mut tx, doc, &snapshot.spells, options.force).await?,
     );
     reports.insert(
         "items".into(),
@@ -463,6 +636,14 @@ pub async fn import(
     reports.insert(
         "monsters".into(),
         upsert_monsters(&mut tx, doc, &snapshot.monsters).await?,
+    );
+    reports.insert(
+        "conditions".into(),
+        upsert_conditions(&mut tx, doc, &snapshot.conditions).await?,
+    );
+    reports.insert(
+        "rules".into(),
+        upsert_rules(&mut tx, doc, &snapshot.rules).await?,
     );
     if options.dry_run {
         tx.rollback().await?;

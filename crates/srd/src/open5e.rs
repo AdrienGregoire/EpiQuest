@@ -112,6 +112,9 @@ impl Open5eClient {
         let items = self.fetch_all("items", document).await?;
         let magic_items = self.fetch_all("magicitems", document).await?;
         let monsters = self.fetch_all("creatures", document).await?;
+        let feats = normalize::feats(&self.fetch_all("feats", document).await?, document)?;
+        let rulesets = self.fetch_all("rulesets", document).await?;
+        let conditions = self.fetch_all("conditions", "core").await?;
         let items = normalize::items(&items, &magic_items, document)?;
         let index = ItemIndex::new(&items);
         let (classes, subclasses) = normalize::classes(&classes, document, &index)?;
@@ -130,11 +133,14 @@ impl Open5eClient {
             },
             classes,
             subclasses,
-            backgrounds: normalize::backgrounds(&backgrounds, document, &index)?,
+            backgrounds: normalize::backgrounds(&backgrounds, document, &index, &feats)?,
             species: normalize::species(&species, document)?,
             spells: normalize::spells(&spells, document)?,
             items,
             monsters: normalize::monsters(&monsters, document)?,
+            conditions: normalize::conditions(&conditions, document)?,
+            feats,
+            rules: normalize::rules(&rulesets, document)?,
         })
     }
 }
