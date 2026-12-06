@@ -12,6 +12,7 @@ import { GuestOnly, RequireAuth } from "@/components/layout/route-guards";
 import { CampaignDetailPage } from "@/pages/campaign-detail";
 import { CampaignsPage } from "@/pages/campaigns";
 import { DesignSystemPage } from "@/pages/design-system";
+import { LegalPage } from "@/pages/legal";
 import { LoginPage } from "@/pages/login";
 import { NewCampaignPage } from "@/pages/new-campaign";
 import { NotFoundPage } from "@/pages/not-found";
@@ -20,6 +21,8 @@ import { RegisterPage } from "@/pages/register";
 export function App() {
   return (
     <Routes>
+      <Route path="legal" element={<LegalPage />} />
+
       <Route element={<GuestOnly />}>
         <Route element={<AuthLayout />}>
           <Route path="login" element={<LoginPage />} />
