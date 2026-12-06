@@ -79,5 +79,5 @@ The project code is licensed under the [MIT License](LICENSE). SRD 5.2 content h
 
 - [Adrien Grégoire](https://github.com/AdrienGregoire)
 - [Danny Boireau](https://github.com/daannyy8)
-- [Donata CONTANT](https://github.com/donata-dcz)
-- [Marc-Antoine SADIO](https://github.com/kazoookidd)
+- [Donata Contant](https://github.com/donata-dcz)
+- [Marc-Antoine Sadio](https://github.com/kazoookidd)
