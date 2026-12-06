@@ -1471,6 +1471,12 @@ dependencies = [
 [[package]]
 name = "rules"
 version = "0.1.0"
+dependencies = [
+ "dice",
+ "serde",
+ "serde_json",
+ "thiserror",
+]
 
 [[package]]
 name = "rustc-hash"
