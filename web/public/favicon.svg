@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Iron &amp; Spell">
+  <rect width="64" height="64" rx="10" fill="#0D0C0B" />
+  <circle cx="32" cy="32" r="26" fill="none" stroke="#7D6A4C" stroke-width="3" />
+  <g transform="translate(32 32) rotate(-45)">
+    <path d="M-3.5 -23 C-3.5 -9 -2.6 6 -2.6 19 L2.6 19 C2.6 6 3.5 -9 3.5 -23 C2 -26 -2 -26 -3.5 -23 Z" fill="#C9C2B4" />
+    <circle cx="0" cy="-5" r="2.6" fill="#8A7A5C" />
+    <circle cx="0" cy="9" r="2.6" fill="#8A7A5C" />
+  </g>
+  <g transform="translate(32 32) rotate(45)">
+    <rect x="-3" y="-25" width="6" height="33" rx="1.5" fill="#D9D3C6" />
+    <rect x="-10" y="-2" width="20" height="5" rx="1.5" fill="#6E0E0C" />
+    <rect x="-4" y="3" width="8" height="16" rx="1.5" fill="#2A2522" />
+    <circle cx="0" cy="23" r="4.5" fill="#7D6A4C" />
+  </g>
+</svg>

@@ -1,43 +1,44 @@
 @import "tailwindcss";
+@import "./fonts.css";
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
   color-scheme: light;
-  --background: #fbf8f1;
-  --foreground: #1c1917;
-  --card: #ffffff;
-  --card-foreground: #1c1917;
-  --muted: #f1ece0;
-  --muted-foreground: #57534e;
-  --primary: #4c1d95;
-  --primary-foreground: #ffffff;
-  --accent: #f59e0b;
-  --accent-foreground: #1c1917;
-  --danger: #b91c1c;
-  --danger-foreground: #ffffff;
-  --border: #d6cfc0;
-  --input-border: #78716c;
-  --ring: #6d28d9;
+  --background: #e0dcd4;
+  --foreground: #0d0c0b;
+  --card: #ece9e4;
+  --card-foreground: #0d0c0b;
+  --muted: #d2ccc0;
+  --muted-foreground: #4a3f34;
+  --primary: #4a0a0a;
+  --primary-foreground: #efede9;
+  --accent: #bd9a52;
+  --accent-foreground: #0d0c0b;
+  --danger: #8e1612;
+  --danger-foreground: #f0eeea;
+  --border: #7d6a4c;
+  --input-border: #6b5038;
+  --ring: #6e0e0c;
 }
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --background: #14111c;
-  --foreground: #f5f1e8;
-  --card: #1e1a2b;
-  --card-foreground: #f5f1e8;
-  --muted: #262033;
-  --muted-foreground: #b8b0c8;
-  --primary: #c4b5fd;
-  --primary-foreground: #1c1033;
-  --accent: #f59e0b;
-  --accent-foreground: #1c1917;
-  --danger: #fca5a5;
-  --danger-foreground: #3b0a0a;
-  --border: #3a3350;
-  --input-border: #8b84a0;
-  --ring: #a78bfa;
+  --background: #0d0c0b;
+  --foreground: #c9c2b4;
+  --card: #1e1d1c;
+  --card-foreground: #c9c2b4;
+  --muted: #2c2c2b;
+  --muted-foreground: #afa594;
+  --primary: #a79a85;
+  --primary-foreground: #1b1613;
+  --accent: #caa454;
+  --accent-foreground: #0d0c0b;
+  --danger: #d0726b;
+  --danger-foreground: #0d0c0b;
+  --border: #8c7764;
+  --input-border: #a49782;
+  --ring: #b8ad9d;
 }
 
 @theme inline {
@@ -56,7 +57,9 @@
   --color-border: var(--border);
   --color-input-border: var(--input-border);
   --color-ring: var(--ring);
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: "Cinzel", "Iowan Old Style", "Palatino Linotype", serif;
+  --font-display-alt: "UnifrakturMaguntia", "Cinzel", serif;
   --radius-control: 0.5rem;
 }
 
@@ -65,6 +68,14 @@
     background-color: var(--background);
     color: var(--foreground);
     font-family: var(--font-sans);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: 0.01em;
   }
 
   :focus-visible {

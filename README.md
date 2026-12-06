@@ -1,6 +1,7 @@
-# EpiQuest
+# Iron & Spell
 
-> A virtual tabletop for role-playing games, bringing game masters and players together around shared campaigns.
+> EpiQuest is this project's school-assigned subject name; the product itself is called **Iron & Spell**, a virtual
+> tabletop for role-playing games, bringing game masters and players together around shared campaigns.
 
 This project aims to make online sessions easier to prepare and run by bringing campaigns, maps, characters, dice, rules references, and combat tools into one shared experience.
 

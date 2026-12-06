@@ -100,6 +100,15 @@ export function AppShell() {
           <Outlet />
         </main>
       </div>
+
+      <footer className="border-t border-border p-4 text-center text-sm text-muted-foreground">
+        <p>
+          Compatible with the 5th edition ·{" "}
+          <Link to="/legal" className="font-medium text-primary underline">
+            SRD 5.2 attribution
+          </Link>
+        </p>
+      </footer>
     </div>
   );
 }
