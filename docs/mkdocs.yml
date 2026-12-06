@@ -32,6 +32,7 @@ nav:
   - Introduction: index.md
   - Project:
     - Overview: project/introduction.md
+    - Brand guidelines: project/brand.md
     - Architecture: project/architecture.md
     - Backend API: developer/api.md
     - Maps and vision: developer/maps.md
