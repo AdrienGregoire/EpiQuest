@@ -1,4 +1,63 @@
-/target
+# Environment & Secrets
 .env
-.vscode
+.env.*
+!.env.example
 *-cookies.txt
+
+# Editors & OS
+.vscode/
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Rust
+/target/
+**/*.rs.bk
+
+# TypeScript / Node / Web
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+coverage/
+
+# Kotlin / Gradle / Android / iOS
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+DerivedData/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
+
+.DS_Store
+Thumbs.db
+
+# Rust
+/target/
+**/*.rs.bk
+
+# TypeScript / Node / Web
+node_modules/
+dist/
+*.local
+*.tsbuildinfo
+coverage/
+
+# Kotlin / Gradle / Android / iOS
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.apk
+*.aab
+*.keystore
+*.jks
+DerivedData/
+*.xcworkspace/xcuserdata/
+*.xcodeproj/xcuserdata/
