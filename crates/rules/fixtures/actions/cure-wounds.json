@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "name": "Cure Wounds",
+  "source": { "kind": "spell", "slug": "cure-wounds", "spell_level": 1 },
+  "activation": "action",
+  "cost": [{ "kind": "spell_slot", "level": 1 }],
+  "range": { "kind": "touch" },
+  "targeting": { "kind": "single" },
+  "resolution": {
+    "kind": "automatic",
+    "effects": [
+      { "type": "healing", "formula": "2d8 + @spell_mod", "per_slot_level": "2d8" }
+    ]
+  },
+  "duration": { "kind": "instantaneous" },
+  "description": "A creature you touch regains a number of Hit Points equal to 2d8 plus your spellcasting ability modifier."
+}

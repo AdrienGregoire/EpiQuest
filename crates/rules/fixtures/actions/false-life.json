@@ -1,0 +1,17 @@
+{
+  "format_version": 1,
+  "name": "False Life",
+  "source": { "kind": "spell", "slug": "false-life", "spell_level": 1 },
+  "activation": "action",
+  "cost": [{ "kind": "spell_slot", "level": 1 }],
+  "range": { "kind": "self" },
+  "targeting": { "kind": "self" },
+  "resolution": {
+    "kind": "automatic",
+    "effects": [
+      { "type": "temporary_hit_points", "formula": "2d4 + 4", "per_slot_level": "5" }
+    ]
+  },
+  "duration": { "kind": "instantaneous" },
+  "description": "You gain 2d4 + 4 Temporary Hit Points."
+}

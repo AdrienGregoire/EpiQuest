@@ -1,0 +1,15 @@
+{
+  "format_version": 1,
+  "name": "Second Wind",
+  "source": { "kind": "feature", "slug": "fighter" },
+  "activation": "bonus_action",
+  "cost": [{ "kind": "uses", "resource": "second-wind", "amount": 1 }],
+  "range": { "kind": "self" },
+  "targeting": { "kind": "self" },
+  "resolution": {
+    "kind": "automatic",
+    "effects": [{ "type": "healing", "formula": "1d10 + @level" }]
+  },
+  "duration": { "kind": "instantaneous" },
+  "description": "You can use a Bonus Action to regain Hit Points equal to 1d10 plus your Fighter level."
+}
