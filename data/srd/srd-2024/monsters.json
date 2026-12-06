@@ -5,6 +5,10 @@
     "challenge_rating": 10.0,
     "size": "Large",
     "monster_type": "Aberration",
+    "armor_class": 17,
+    "hit_points": 150,
+    "hit_dice": "20d10 + 40",
+    "experience_points": 5900,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -261,6 +265,10 @@
     "challenge_rating": 14.0,
     "size": "Huge",
     "monster_type": "Dragon",
+    "armor_class": 19,
+    "hit_points": 195,
+    "hit_dice": "17d12 + 85",
+    "experience_points": 11500,
     "data": {
       "ability_scores": {
         "charisma": 19,
@@ -532,6 +540,10 @@
     "challenge_rating": 16.0,
     "size": "Huge",
     "monster_type": "Dragon",
+    "armor_class": 19,
+    "hit_points": 212,
+    "hit_dice": "17d12 + 102",
+    "experience_points": 15000,
     "data": {
       "ability_scores": {
         "charisma": 20,
@@ -796,6 +808,10 @@
     "challenge_rating": 13.0,
     "size": "Huge",
     "monster_type": "Dragon",
+    "armor_class": 18,
+    "hit_points": 172,
+    "hit_dice": "15d12 + 75",
+    "experience_points": 10000,
     "data": {
       "ability_scores": {
         "charisma": 17,
@@ -1078,6 +1094,10 @@
     "challenge_rating": 15.0,
     "size": "Huge",
     "monster_type": "Dragon",
+    "armor_class": 18,
+    "hit_points": 212,
+    "hit_dice": "17d12 + 102",
+    "experience_points": 13000,
     "data": {
       "ability_scores": {
         "charisma": 20,
@@ -1363,6 +1383,10 @@
     "challenge_rating": 14.0,
     "size": "Huge",
     "monster_type": "Dragon",
+    "armor_class": 18,
+    "hit_points": 184,
+    "hit_dice": "16d12 + 80",
+    "experience_points": 11500,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -1644,6 +1668,10 @@
     "challenge_rating": 17.0,
     "size": "Huge",
     "monster_type": "Dragon",
+    "armor_class": 19,
+    "hit_points": 243,
+    "hit_dice": "18d12 + 126",
+    "experience_points": 18000,
     "data": {
       "ability_scores": {
         "charisma": 24,
@@ -1930,6 +1958,10 @@
     "challenge_rating": 15.0,
     "size": "Huge",
     "monster_type": "Dragon",
+    "armor_class": 19,
+    "hit_points": 207,
+    "hit_dice": "18d12 + 90",
+    "experience_points": 13000,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -2208,6 +2240,10 @@
     "challenge_rating": 17.0,
     "size": "Huge",
     "monster_type": "Dragon",
+    "armor_class": 19,
+    "hit_points": 256,
+    "hit_dice": "19d12 + 133",
+    "experience_points": 18000,
     "data": {
       "ability_scores": {
         "charisma": 23,
@@ -2475,6 +2511,10 @@
     "challenge_rating": 16.0,
     "size": "Huge",
     "monster_type": "Dragon",
+    "armor_class": 19,
+    "hit_points": 216,
+    "hit_dice": "16d12 + 112",
+    "experience_points": 15000,
     "data": {
       "ability_scores": {
         "charisma": 22,
@@ -2755,6 +2795,10 @@
     "challenge_rating": 13.0,
     "size": "Huge",
     "monster_type": "Dragon",
+    "armor_class": 18,
+    "hit_points": 200,
+    "hit_dice": "16d12 + 96",
+    "experience_points": 10000,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -3014,6 +3058,10 @@
     "challenge_rating": 5.0,
     "size": "Large",
     "monster_type": "Elemental",
+    "armor_class": 15,
+    "hit_points": 90,
+    "hit_dice": "12d10 + 24",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -3260,6 +3308,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 51,
+    "hit_dice": "6d10 + 18",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -3454,6 +3506,10 @@
     "challenge_rating": 21.0,
     "size": "Gargantuan",
     "monster_type": "Dragon",
+    "armor_class": 22,
+    "hit_points": 367,
+    "hit_dice": "21d20 + 147",
+    "experience_points": 33000,
     "data": {
       "ability_scores": {
         "charisma": 22,
@@ -3725,6 +3781,10 @@
     "challenge_rating": 23.0,
     "size": "Gargantuan",
     "monster_type": "Dragon",
+    "armor_class": 22,
+    "hit_points": 481,
+    "hit_dice": "26d20 + 208",
+    "experience_points": 50000,
     "data": {
       "ability_scores": {
         "charisma": 25,
@@ -3992,6 +4052,10 @@
     "challenge_rating": 20.0,
     "size": "Gargantuan",
     "monster_type": "Dragon",
+    "armor_class": 20,
+    "hit_points": 332,
+    "hit_dice": "19d20 + 133",
+    "experience_points": 25000,
     "data": {
       "ability_scores": {
         "charisma": 22,
@@ -4274,6 +4338,10 @@
     "challenge_rating": 22.0,
     "size": "Gargantuan",
     "monster_type": "Dragon",
+    "armor_class": 22,
+    "hit_points": 444,
+    "hit_dice": "24d20 + 192",
+    "experience_points": 41000,
     "data": {
       "ability_scores": {
         "charisma": 25,
@@ -4559,6 +4627,10 @@
     "challenge_rating": 21.0,
     "size": "Gargantuan",
     "monster_type": "Dragon",
+    "armor_class": 21,
+    "hit_points": 367,
+    "hit_dice": "21d20 + 147",
+    "experience_points": 33000,
     "data": {
       "ability_scores": {
         "charisma": 22,
@@ -4840,6 +4912,10 @@
     "challenge_rating": 24.0,
     "size": "Gargantuan",
     "monster_type": "Dragon",
+    "armor_class": 22,
+    "hit_points": 546,
+    "hit_dice": "28d20 + 252",
+    "experience_points": 62000,
     "data": {
       "ability_scores": {
         "charisma": 28,
@@ -5126,6 +5202,10 @@
     "challenge_rating": 22.0,
     "size": "Gargantuan",
     "monster_type": "Dragon",
+    "armor_class": 21,
+    "hit_points": 402,
+    "hit_dice": "23d20 + 161",
+    "experience_points": 41000,
     "data": {
       "ability_scores": {
         "charisma": 22,
@@ -5404,6 +5484,10 @@
     "challenge_rating": 24.0,
     "size": "Gargantuan",
     "monster_type": "Dragon",
+    "armor_class": 22,
+    "hit_points": 507,
+    "hit_dice": "26d20 + 234",
+    "experience_points": 62000,
     "data": {
       "ability_scores": {
         "charisma": 27,
@@ -5671,6 +5755,10 @@
     "challenge_rating": 23.0,
     "size": "Gargantuan",
     "monster_type": "Dragon",
+    "armor_class": 22,
+    "hit_points": 468,
+    "hit_dice": "24d20 + 216",
+    "experience_points": 50000,
     "data": {
       "ability_scores": {
         "charisma": 26,
@@ -5951,6 +6039,10 @@
     "challenge_rating": 20.0,
     "size": "Gargantuan",
     "monster_type": "Dragon",
+    "armor_class": 20,
+    "hit_points": 333,
+    "hit_dice": "18d20 + 144",
+    "experience_points": 25000,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -6210,6 +6302,10 @@
     "challenge_rating": 1.0,
     "size": "Medium",
     "monster_type": "Construct",
+    "armor_class": 18,
+    "hit_points": 33,
+    "hit_dice": "6d8 + 6",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 1,
@@ -6418,6 +6514,10 @@
     "challenge_rating": 0.25,
     "size": "Small",
     "monster_type": "Construct",
+    "armor_class": 17,
+    "hit_points": 14,
+    "hit_dice": "4d6",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 1,
@@ -6615,6 +6715,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Construct",
+    "armor_class": 12,
+    "hit_points": 27,
+    "hit_dice": "5d10",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 1,
@@ -6810,6 +6914,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 14,
+    "hit_points": 45,
+    "hit_dice": "6d10 + 12",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -6967,6 +7075,10 @@
     "challenge_rating": 3.0,
     "size": "Huge",
     "monster_type": "Beast",
+    "armor_class": 15,
+    "hit_points": 68,
+    "hit_dice": "8d12 + 16",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -7137,6 +7249,10 @@
     "challenge_rating": 0.5,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 19,
+    "hit_dice": "3d8 + 6",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -7349,6 +7465,10 @@
     "challenge_rating": 4.0,
     "size": "Huge",
     "monster_type": "Beast",
+    "armor_class": 17,
+    "hit_points": 90,
+    "hit_dice": "12d12 + 12",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -7527,6 +7647,10 @@
     "challenge_rating": 12.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 17,
+    "hit_points": 170,
+    "hit_dice": "31d8 + 31",
+    "experience_points": 8400,
     "data": {
       "ability_scores": {
         "charisma": 16,
@@ -7767,6 +7891,10 @@
     "challenge_rating": 8.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 16,
+    "hit_points": 97,
+    "hit_dice": "15d8 + 30",
+    "experience_points": 3900,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -8005,6 +8133,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Plant",
+    "armor_class": 9,
+    "hit_points": 10,
+    "hit_dice": "3d6",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -8146,6 +8278,10 @@
     "challenge_rating": 2.0,
     "size": "Huge",
     "monster_type": "Plant",
+    "armor_class": 13,
+    "hit_points": 59,
+    "hit_dice": "7d12 + 14",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -8309,6 +8445,10 @@
     "challenge_rating": 0.25,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 11,
+    "hit_points": 19,
+    "hit_dice": "3d10 + 3",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -8466,6 +8606,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Elemental",
+    "armor_class": 17,
+    "hit_points": 39,
+    "hit_dice": "6d8 + 12",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -8652,6 +8796,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 3,
+    "hit_dice": "1d6",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -8815,6 +8963,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 5,
+    "hit_dice": "1d4 + 3",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -8958,6 +9110,10 @@
     "challenge_rating": 19.0,
     "size": "Huge",
     "monster_type": "Fiend",
+    "armor_class": 19,
+    "hit_points": 287,
+    "hit_dice": "23d12 + 138",
+    "experience_points": 22000,
     "data": {
       "ability_scores": {
         "charisma": 22,
@@ -9233,6 +9389,10 @@
     "challenge_rating": 0.125,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 12,
+    "hit_points": 11,
+    "hit_dice": "2d8 + 2",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -9431,6 +9591,10 @@
     "challenge_rating": 2.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 15,
+    "hit_points": 52,
+    "hit_dice": "8d8 + 16",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 14,
@@ -9658,6 +9822,10 @@
     "challenge_rating": 5.0,
     "size": "Medium",
     "monster_type": "Fiend",
+    "armor_class": 15,
+    "hit_points": 110,
+    "hit_dice": "13d8 + 52",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 14,
@@ -9941,6 +10109,10 @@
     "challenge_rating": 3.0,
     "size": "Medium",
     "monster_type": "Monstrosity",
+    "armor_class": 15,
+    "hit_points": 52,
+    "hit_dice": "8d8 + 16",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -10114,6 +10286,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 1,
+    "hit_dice": "1d4 - 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 4,
@@ -10250,6 +10426,10 @@
     "challenge_rating": 3.0,
     "size": "Medium",
     "monster_type": "Fiend",
+    "armor_class": 13,
+    "hit_points": 58,
+    "hit_dice": "9d8 + 18",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 14,
@@ -10489,6 +10669,10 @@
     "challenge_rating": 11.0,
     "size": "Huge",
     "monster_type": "Monstrosity",
+    "armor_class": 17,
+    "hit_points": 168,
+    "hit_dice": "16d12 + 64",
+    "experience_points": 7200,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -10716,6 +10900,10 @@
     "challenge_rating": 2.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 13,
+    "hit_points": 67,
+    "hit_dice": "9d8 + 27",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 9,
@@ -10884,6 +11072,10 @@
     "challenge_rating": 0.5,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 19,
+    "hit_dice": "3d8 + 6",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -11058,6 +11250,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Dragon",
+    "armor_class": 17,
+    "hit_points": 33,
+    "hit_dice": "6d8 + 6",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 13,
@@ -11268,6 +11464,10 @@
     "challenge_rating": 4.0,
     "size": "Large",
     "monster_type": "Ooze",
+    "armor_class": 7,
+    "hit_points": 68,
+    "hit_dice": "8d10 + 24",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 1,
@@ -11494,6 +11694,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Fey",
+    "armor_class": 13,
+    "hit_points": 22,
+    "hit_dice": "4d8 + 4",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -11681,6 +11885,10 @@
     "challenge_rating": 0.125,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 7,
+    "hit_dice": "2d6",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -11846,6 +12054,10 @@
     "challenge_rating": 3.0,
     "size": "Medium",
     "monster_type": "Dragon",
+    "armor_class": 17,
+    "hit_points": 65,
+    "hit_dice": "10d8 + 20",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -12051,6 +12263,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 13,
+    "hit_dice": "2d8 + 4",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -12213,6 +12429,10 @@
     "challenge_rating": 9.0,
     "size": "Large",
     "monster_type": "Fiend",
+    "armor_class": 16,
+    "hit_points": 161,
+    "hit_dice": "17d10 + 68",
+    "experience_points": 5000,
     "data": {
       "ability_scores": {
         "charisma": 16,
@@ -12456,6 +12676,10 @@
     "challenge_rating": 1.0,
     "size": "Medium",
     "monster_type": "Dragon",
+    "armor_class": 15,
+    "hit_points": 22,
+    "hit_dice": "4d8 + 4",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 13,
@@ -12658,6 +12882,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Dragon",
+    "armor_class": 15,
+    "hit_points": 39,
+    "hit_dice": "6d8 + 12",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -12878,6 +13106,10 @@
     "challenge_rating": 1.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 22,
+    "hit_dice": "3d10 + 6",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -13086,6 +13318,10 @@
     "challenge_rating": 3.0,
     "size": "Medium",
     "monster_type": "Fey",
+    "armor_class": 15,
+    "hit_points": 65,
+    "hit_dice": "10d8 + 20",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -13301,6 +13537,10 @@
     "challenge_rating": 1.0,
     "size": "Medium",
     "monster_type": "Fey",
+    "armor_class": 14,
+    "hit_points": 33,
+    "hit_dice": "6d8 + 6",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 9,
@@ -13490,6 +13730,10 @@
     "challenge_rating": 5.0,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 17,
+    "hit_points": 94,
+    "hit_dice": "9d10 + 45",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -13689,6 +13933,10 @@
     "challenge_rating": 0.125,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 10,
+    "hit_points": 17,
+    "hit_dice": "2d10 + 6",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -13846,6 +14094,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 2,
+    "hit_dice": "1d4",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -13990,6 +14242,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Fey",
+    "armor_class": 16,
+    "hit_points": 45,
+    "hit_dice": "6d10 + 12",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -14225,6 +14481,10 @@
     "challenge_rating": 8.0,
     "size": "Medium",
     "monster_type": "Fiend",
+    "armor_class": 15,
+    "hit_points": 85,
+    "hit_dice": "10d8 + 40",
+    "experience_points": 3900,
     "data": {
       "ability_scores": {
         "charisma": 14,
@@ -14455,6 +14715,10 @@
     "challenge_rating": 6.0,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 14,
+    "hit_points": 114,
+    "hit_dice": "12d10 + 48",
+    "experience_points": 2300,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -14720,6 +14984,10 @@
     "challenge_rating": 4.0,
     "size": "Large",
     "monster_type": "Aberration",
+    "armor_class": 16,
+    "hit_points": 76,
+    "hit_dice": "9d10 + 27",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -14931,6 +15199,10 @@
     "challenge_rating": 9.0,
     "size": "Large",
     "monster_type": "Construct",
+    "armor_class": 14,
+    "hit_points": 123,
+    "hit_dice": "13d10 + 52",
+    "experience_points": 5000,
     "data": {
       "ability_scores": {
         "charisma": 1,
@@ -15178,6 +15450,10 @@
     "challenge_rating": 8.0,
     "size": "Large",
     "monster_type": "Aberration",
+    "armor_class": 14,
+    "hit_points": 91,
+    "hit_dice": "14d10 + 14",
+    "experience_points": 3900,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -15433,6 +15709,10 @@
     "challenge_rating": 9.0,
     "size": "Huge",
     "monster_type": "Giant",
+    "armor_class": 14,
+    "hit_points": 200,
+    "hit_dice": "16d12 + 96",
+    "experience_points": 5000,
     "data": {
       "ability_scores": {
         "charisma": 16,
@@ -15680,6 +15960,10 @@
     "challenge_rating": 0.5,
     "size": "Small",
     "monster_type": "Monstrosity",
+    "armor_class": 11,
+    "hit_points": 22,
+    "hit_dice": "5d6 + 5",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -15838,6 +16122,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 10,
+    "hit_points": 4,
+    "hit_dice": "1d8",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -16006,6 +16294,10 @@
     "challenge_rating": 0.25,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 13,
+    "hit_dice": "2d10 + 2",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -16180,6 +16472,10 @@
     "challenge_rating": 1.0,
     "size": "Medium",
     "monster_type": "Dragon",
+    "armor_class": 16,
+    "hit_points": 22,
+    "hit_dice": "4d8 + 4",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 13,
@@ -16382,6 +16678,10 @@
     "challenge_rating": 4.0,
     "size": "Medium",
     "monster_type": "Celestial",
+    "armor_class": 19,
+    "hit_points": 60,
+    "hit_dice": "8d8 + 24",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -16596,6 +16896,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 3,
+    "hit_dice": "1d4 + 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 2,
@@ -16739,6 +17043,10 @@
     "challenge_rating": 0.5,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 13,
+    "hit_dice": "2d10 + 2",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -16904,6 +17212,10 @@
     "challenge_rating": 0.125,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 12,
+    "hit_points": 9,
+    "hit_dice": "2d8",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -17070,6 +17382,10 @@
     "challenge_rating": 2.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 13,
+    "hit_points": 44,
+    "hit_dice": "8d8 + 8",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 13,
@@ -17266,6 +17582,10 @@
     "challenge_rating": 0.5,
     "size": "Small",
     "monster_type": "Aberration",
+    "armor_class": 11,
+    "hit_points": 22,
+    "hit_dice": "5d6 + 5",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -17442,6 +17762,10 @@
     "challenge_rating": 1.0,
     "size": "Medium",
     "monster_type": "Monstrosity",
+    "armor_class": 12,
+    "hit_points": 39,
+    "hit_dice": "6d8 + 12",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -17615,6 +17939,10 @@
     "challenge_rating": 0.0,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 4,
+    "hit_dice": "1d8",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -17779,6 +18107,10 @@
     "challenge_rating": 10.0,
     "size": "Medium",
     "monster_type": "Celestial",
+    "armor_class": 17,
+    "hit_points": 229,
+    "hit_dice": "27d8 + 108",
+    "experience_points": 5900,
     "data": {
       "ability_scores": {
         "charisma": 20,
@@ -17997,6 +18329,10 @@
     "challenge_rating": 1.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 14,
+    "hit_points": 22,
+    "hit_dice": "3d10 + 6",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -18162,6 +18498,10 @@
     "challenge_rating": 11.0,
     "size": "Large",
     "monster_type": "Elemental",
+    "armor_class": 17,
+    "hit_points": 218,
+    "hit_dice": "19d10 + 114",
+    "experience_points": 7200,
     "data": {
       "ability_scores": {
         "charisma": 20,
@@ -18379,6 +18719,10 @@
     "challenge_rating": 3.0,
     "size": "Medium",
     "monster_type": "Monstrosity",
+    "armor_class": 14,
+    "hit_points": 52,
+    "hit_dice": "8d8 + 16",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 14,
@@ -18578,6 +18922,10 @@
     "challenge_rating": 0.25,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 10,
+    "hit_points": 15,
+    "hit_dice": "2d10 + 4",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -18735,6 +19083,10 @@
     "challenge_rating": 17.0,
     "size": "Gargantuan",
     "monster_type": "Dragon",
+    "armor_class": 20,
+    "hit_points": 356,
+    "hit_dice": "23d20 + 115",
+    "experience_points": 18000,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -18978,6 +19330,10 @@
     "challenge_rating": 0.25,
     "size": "Small",
     "monster_type": "Fiend",
+    "armor_class": 11,
+    "hit_points": 18,
+    "hit_dice": "4d6 + 4",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -19180,6 +19536,10 @@
     "challenge_rating": 6.0,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 19,
+    "hit_points": 123,
+    "hit_dice": "13d10 + 52",
+    "experience_points": 2300,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -19434,6 +19794,10 @@
     "challenge_rating": 2.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 13,
+    "hit_points": 44,
+    "hit_dice": "8d8 + 8",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -19667,6 +20031,10 @@
     "challenge_rating": 1.0,
     "size": "Medium",
     "monster_type": "Fey",
+    "armor_class": 16,
+    "hit_points": 22,
+    "hit_dice": "5d8",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -19921,6 +20289,10 @@
     "challenge_rating": 0.5,
     "size": "Small",
     "monster_type": "Elemental",
+    "armor_class": 12,
+    "hit_points": 17,
+    "hit_dice": "5d6",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -20139,6 +20511,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 4,
+    "hit_dice": "1d6 + 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -20277,6 +20653,10 @@
     "challenge_rating": 5.0,
     "size": "Large",
     "monster_type": "Elemental",
+    "armor_class": 17,
+    "hit_points": 147,
+    "hit_dice": "14d10 + 70",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -20524,6 +20904,10 @@
     "challenge_rating": 11.0,
     "size": "Large",
     "monster_type": "Elemental",
+    "armor_class": 17,
+    "hit_points": 212,
+    "hit_dice": "17d10 + 119",
+    "experience_points": 7200,
     "data": {
       "ability_scores": {
         "charisma": 19,
@@ -20768,6 +21152,10 @@
     "challenge_rating": 4.0,
     "size": "Huge",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 76,
+    "hit_dice": "8d12 + 24",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -20951,6 +21339,10 @@
     "challenge_rating": 0.25,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 10,
+    "hit_points": 11,
+    "hit_dice": "2d10",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -21110,6 +21502,10 @@
     "challenge_rating": 12.0,
     "size": "Medium",
     "monster_type": "Fiend",
+    "armor_class": 18,
+    "hit_points": 178,
+    "hit_dice": "21d8 + 84",
+    "experience_points": 8400,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -21348,6 +21744,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Monstrosity",
+    "armor_class": 13,
+    "hit_points": 44,
+    "hit_dice": "8d8 + 8",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -21596,6 +21996,10 @@
     "challenge_rating": 4.0,
     "size": "Large",
     "monster_type": "Giant",
+    "armor_class": 12,
+    "hit_points": 85,
+    "hit_dice": "10d10 + 30",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -21809,6 +22213,10 @@
     "challenge_rating": 5.0,
     "size": "Large",
     "monster_type": "Elemental",
+    "armor_class": 13,
+    "hit_points": 93,
+    "hit_dice": "11d10 + 33",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -22044,6 +22452,10 @@
     "challenge_rating": 9.0,
     "size": "Huge",
     "monster_type": "Giant",
+    "armor_class": 18,
+    "hit_points": 162,
+    "hit_dice": "13d12 + 78",
+    "experience_points": 5000,
     "data": {
       "ability_scores": {
         "charisma": 13,
@@ -22263,6 +22675,10 @@
     "challenge_rating": 5.0,
     "size": "Medium",
     "monster_type": "Construct",
+    "armor_class": 9,
+    "hit_points": 127,
+    "hit_dice": "15d8 + 60",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -22494,6 +22910,10 @@
     "challenge_rating": 0.125,
     "size": "Small",
     "monster_type": "Monstrosity",
+    "armor_class": 14,
+    "hit_points": 5,
+    "hit_dice": "2d4",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -22636,6 +23056,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 1,
+    "hit_dice": "1d4 - 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -22784,6 +23208,10 @@
     "challenge_rating": 8.0,
     "size": "Huge",
     "monster_type": "Giant",
+    "armor_class": 15,
+    "hit_points": 149,
+    "hit_dice": "13d12 + 65",
+    "experience_points": 3900,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -23019,6 +23447,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Elemental",
+    "armor_class": 15,
+    "hit_points": 67,
+    "hit_dice": "9d8 + 27",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -23221,6 +23653,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Ooze",
+    "armor_class": 6,
+    "hit_points": 63,
+    "hit_dice": "6d10 + 30",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 1,
@@ -23430,6 +23866,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Undead",
+    "armor_class": 13,
+    "hit_points": 36,
+    "hit_dice": "8d8",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -23656,6 +24096,10 @@
     "challenge_rating": 4.0,
     "size": "Medium",
     "monster_type": "Undead",
+    "armor_class": 11,
+    "hit_points": 45,
+    "hit_dice": "10d8",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 17,
@@ -23952,6 +24396,10 @@
     "challenge_rating": 1.0,
     "size": "Medium",
     "monster_type": "Undead",
+    "armor_class": 12,
+    "hit_points": 22,
+    "hit_dice": "5d8",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -24181,6 +24629,10 @@
     "challenge_rating": 7.0,
     "size": "Huge",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 168,
+    "hit_dice": "16d12 + 64",
+    "experience_points": 2900,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -24385,6 +24837,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 15,
+    "hit_dice": "2d8 + 6",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -24550,6 +25006,10 @@
     "challenge_rating": 0.25,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 22,
+    "hit_dice": "4d10",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -24708,6 +25168,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 42,
+    "hit_dice": "5d10 + 15",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -24870,6 +25334,10 @@
     "challenge_rating": 0.25,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 14,
+    "hit_points": 9,
+    "hit_dice": "2d6 + 2",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -25028,6 +25496,10 @@
     "challenge_rating": 2.0,
     "size": "Huge",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 60,
+    "hit_dice": "8d12 + 8",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -25214,6 +25686,10 @@
     "challenge_rating": 0.125,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 15,
+    "hit_points": 13,
+    "hit_dice": "3d8",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -25379,6 +25855,10 @@
     "challenge_rating": 5.0,
     "size": "Huge",
     "monster_type": "Beast",
+    "armor_class": 14,
+    "hit_points": 85,
+    "hit_dice": "9d12 + 27",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -25592,6 +26072,10 @@
     "challenge_rating": 1.0,
     "size": "Large",
     "monster_type": "Celestial",
+    "armor_class": 13,
+    "hit_points": 26,
+    "hit_dice": "4d10 + 4",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -25790,6 +26274,10 @@
     "challenge_rating": 2.0,
     "size": "Huge",
     "monster_type": "Celestial",
+    "armor_class": 14,
+    "hit_points": 42,
+    "hit_dice": "5d12 + 10",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -25979,6 +26467,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 4,
+    "hit_dice": "1d6 + 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -26125,6 +26617,10 @@
     "challenge_rating": 0.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 19,
+    "hit_dice": "3d10 + 3",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -26247,6 +26743,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 18,
+    "hit_dice": "4d8",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -26430,6 +26930,10 @@
     "challenge_rating": 0.5,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 19,
+    "hit_dice": "3d10 + 3",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -26590,6 +27094,10 @@
     "challenge_rating": 1.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 45,
+    "hit_dice": "6d10 + 12",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -26765,6 +27273,10 @@
     "challenge_rating": 0.25,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 19,
+    "hit_dice": "3d10 + 3",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -26928,6 +27440,10 @@
     "challenge_rating": 1.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 45,
+    "hit_dice": "7d10 + 7",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 4,
@@ -27110,6 +27626,10 @@
     "challenge_rating": 0.25,
     "size": "Large",
     "monster_type": "Celestial",
+    "armor_class": 12,
+    "hit_points": 19,
+    "hit_dice": "3d10 + 3",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -27319,6 +27839,10 @@
     "challenge_rating": 0.125,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 7,
+    "hit_dice": "2d6",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 4,
@@ -27462,6 +27986,10 @@
     "challenge_rating": 3.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 15,
+    "hit_points": 52,
+    "hit_dice": "7d10 + 14",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -27667,6 +28195,10 @@
     "challenge_rating": 0.5,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 14,
+    "hit_points": 16,
+    "hit_dice": "3d10",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -27843,6 +28375,10 @@
     "challenge_rating": 5.0,
     "size": "Huge",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 92,
+    "hit_dice": "8d12 + 40",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -27999,6 +28535,10 @@
     "challenge_rating": 1.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 14,
+    "hit_points": 26,
+    "hit_dice": "4d10 + 4",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 4,
@@ -28185,6 +28725,10 @@
     "challenge_rating": 1.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 39,
+    "hit_dice": "6d10 + 6",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -28365,6 +28909,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 14,
+    "hit_points": 11,
+    "hit_dice": "2d8 + 2",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -28525,6 +29073,10 @@
     "challenge_rating": 1.0,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 10,
+    "hit_points": 25,
+    "hit_dice": "3d10 + 9",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -28701,6 +29253,10 @@
     "challenge_rating": 0.5,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 22,
+    "hit_dice": "5d8",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -28864,6 +29420,10 @@
     "challenge_rating": 0.125,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 9,
+    "hit_dice": "2d8",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -29026,6 +29586,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 11,
+    "hit_dice": "2d8 + 2",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 4,
@@ -29192,6 +29756,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Aberration",
+    "armor_class": 9,
+    "hit_points": 52,
+    "hit_dice": "7d8 + 21",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -29375,6 +29943,10 @@
     "challenge_rating": 9.0,
     "size": "Large",
     "monster_type": "Fiend",
+    "armor_class": 17,
+    "hit_points": 189,
+    "hit_dice": "18d10 + 90",
+    "experience_points": 5000,
     "data": {
       "ability_scores": {
         "charisma": 16,
@@ -29612,6 +30184,10 @@
     "challenge_rating": 5.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 16,
+    "hit_points": 112,
+    "hit_dice": "15d8 + 45",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -29817,6 +30393,10 @@
     "challenge_rating": 0.5,
     "size": "Medium",
     "monster_type": "Fiend",
+    "armor_class": 15,
+    "hit_points": 27,
+    "hit_dice": "6d8",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -30025,6 +30605,10 @@
     "challenge_rating": 0.0,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 10,
+    "hit_points": 4,
+    "hit_dice": "1d8",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -30163,6 +30747,10 @@
     "challenge_rating": 1.0,
     "size": "Small",
     "monster_type": "Fey",
+    "armor_class": 17,
+    "hit_points": 21,
+    "hit_dice": "6d6",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -30407,6 +30995,10 @@
     "challenge_rating": 0.125,
     "size": "Small",
     "monster_type": "Fey",
+    "armor_class": 12,
+    "hit_points": 7,
+    "hit_dice": "2d6",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -30590,6 +31182,10 @@
     "challenge_rating": 0.25,
     "size": "Small",
     "monster_type": "Fey",
+    "armor_class": 15,
+    "hit_points": 10,
+    "hit_dice": "3d6",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -30808,6 +31404,10 @@
     "challenge_rating": 3.0,
     "size": "Medium",
     "monster_type": "Dragon",
+    "armor_class": 17,
+    "hit_points": 60,
+    "hit_dice": "8d8 + 24",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 16,
@@ -31028,6 +31628,10 @@
     "challenge_rating": 5.0,
     "size": "Large",
     "monster_type": "Construct",
+    "armor_class": 19,
+    "hit_points": 114,
+    "hit_dice": "12d10 + 48",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -31216,6 +31820,10 @@
     "challenge_rating": 0.5,
     "size": "Medium",
     "monster_type": "Ooze",
+    "armor_class": 9,
+    "hit_points": 22,
+    "hit_dice": "3d8 + 9",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 2,
@@ -31398,6 +32006,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Dragon",
+    "armor_class": 17,
+    "hit_points": 38,
+    "hit_dice": "7d8 + 7",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 13,
@@ -31613,6 +32225,10 @@
     "challenge_rating": 3.0,
     "size": "Medium",
     "monster_type": "Fey",
+    "armor_class": 17,
+    "hit_points": 82,
+    "hit_dice": "11d8 + 33",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 14,
@@ -31827,6 +32443,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Aberration",
+    "armor_class": 14,
+    "hit_points": 54,
+    "hit_dice": "12d8",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -32035,6 +32655,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 12,
+    "hit_points": 59,
+    "hit_dice": "7d10 + 21",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -32208,6 +32832,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Aberration",
+    "armor_class": 11,
+    "hit_points": 11,
+    "hit_dice": "2d8 + 2",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -32370,6 +32998,10 @@
     "challenge_rating": 0.125,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 16,
+    "hit_points": 11,
+    "hit_dice": "2d8 + 2",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -32535,6 +33167,10 @@
     "challenge_rating": 4.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 18,
+    "hit_points": 75,
+    "hit_dice": "10d8 + 30",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 13,
@@ -32749,6 +33385,10 @@
     "challenge_rating": 10.0,
     "size": "Large",
     "monster_type": "Celestial",
+    "armor_class": 18,
+    "hit_points": 136,
+    "hit_dice": "16d10 + 48",
+    "experience_points": 5900,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -32989,6 +33629,10 @@
     "challenge_rating": 5.0,
     "size": "Medium",
     "monster_type": "Dragon",
+    "armor_class": 18,
+    "hit_points": 105,
+    "hit_dice": "14d8 + 42",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 14,
@@ -33208,6 +33852,10 @@
     "challenge_rating": 1.0,
     "size": "Medium",
     "monster_type": "Monstrosity",
+    "armor_class": 11,
+    "hit_points": 38,
+    "hit_dice": "7d8 + 7",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 13,
@@ -33385,6 +34033,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 1,
+    "hit_dice": "1d4 - 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -33523,6 +34175,10 @@
     "challenge_rating": 3.0,
     "size": "Medium",
     "monster_type": "Fiend",
+    "armor_class": 15,
+    "hit_points": 58,
+    "hit_dice": "9d8 + 18",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -33727,6 +34383,10 @@
     "challenge_rating": 8.0,
     "size": "Large",
     "monster_type": "Fiend",
+    "armor_class": 18,
+    "hit_points": 157,
+    "hit_dice": "15d10 + 75",
+    "experience_points": 3900,
     "data": {
       "ability_scores": {
         "charisma": 13,
@@ -33952,6 +34612,10 @@
     "challenge_rating": 5.0,
     "size": "Huge",
     "monster_type": "Giant",
+    "armor_class": 13,
+    "hit_points": 105,
+    "hit_dice": "10d12 + 40",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -34165,6 +34829,10 @@
     "challenge_rating": 1.0,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 11,
+    "hit_points": 26,
+    "hit_dice": "4d10 + 4",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -34343,6 +35011,10 @@
     "challenge_rating": 4.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 14,
+    "hit_points": 82,
+    "hit_dice": "11d10 + 22",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 4,
@@ -34521,6 +35193,10 @@
     "challenge_rating": 3.0,
     "size": "Medium",
     "monster_type": "Fey",
+    "armor_class": 17,
+    "hit_points": 58,
+    "hit_dice": "9d8 + 18",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 13,
@@ -34742,6 +35418,10 @@
     "challenge_rating": 0.5,
     "size": "Medium",
     "monster_type": "Fey",
+    "armor_class": 18,
+    "hit_points": 11,
+    "hit_dice": "2d8 + 2",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 9,
@@ -34950,6 +35630,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Construct",
+    "armor_class": 13,
+    "hit_points": 4,
+    "hit_dice": "1d4 + 2",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -35111,6 +35795,10 @@
     "challenge_rating": 11.0,
     "size": "Large",
     "monster_type": "Fiend",
+    "armor_class": 18,
+    "hit_points": 199,
+    "hit_dice": "19d10 + 95",
+    "experience_points": 7200,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -35359,6 +36047,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 45,
+    "hit_dice": "6d10 + 12",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 4,
@@ -35502,6 +36194,10 @@
     "challenge_rating": 8.0,
     "size": "Huge",
     "monster_type": "Monstrosity",
+    "armor_class": 15,
+    "hit_points": 184,
+    "hit_dice": "16d12 + 80",
+    "experience_points": 3900,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -35688,6 +36384,10 @@
     "challenge_rating": 0.0,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 5,
+    "hit_dice": "1d8 + 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -35852,6 +36552,10 @@
     "challenge_rating": 14.0,
     "size": "Large",
     "monster_type": "Fiend",
+    "armor_class": 18,
+    "hit_points": 228,
+    "hit_dice": "24d10 + 96",
+    "experience_points": 11500,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -36110,6 +36814,10 @@
     "challenge_rating": 0.5,
     "size": "Small",
     "monster_type": "Elemental",
+    "armor_class": 11,
+    "hit_points": 21,
+    "hit_dice": "6d6",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -36332,6 +37040,10 @@
     "challenge_rating": 1.0,
     "size": "Small",
     "monster_type": "Fiend",
+    "armor_class": 13,
+    "hit_points": 21,
+    "hit_dice": "6d4 + 6",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 14,
@@ -36555,6 +37267,10 @@
     "challenge_rating": 4.0,
     "size": "Medium",
     "monster_type": "Fiend",
+    "armor_class": 15,
+    "hit_points": 66,
+    "hit_dice": "12d8 + 12",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 20,
@@ -36799,6 +37515,10 @@
     "challenge_rating": 6.0,
     "size": "Large",
     "monster_type": "Elemental",
+    "armor_class": 14,
+    "hit_points": 97,
+    "hit_dice": "13d10 + 26",
+    "experience_points": 2300,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -37045,6 +37765,10 @@
     "challenge_rating": 16.0,
     "size": "Large",
     "monster_type": "Construct",
+    "armor_class": 20,
+    "hit_points": 252,
+    "hit_dice": "24d10 + 120",
+    "experience_points": 15000,
     "data": {
       "ability_scores": {
         "charisma": 1,
@@ -37323,6 +38047,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 3,
+    "hit_dice": "1d6",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -37483,6 +38211,10 @@
     "challenge_rating": 3.0,
     "size": "Huge",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 90,
+    "hit_dice": "12d12 + 12",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -37649,6 +38381,10 @@
     "challenge_rating": 3.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 18,
+    "hit_points": 52,
+    "hit_dice": "8d8 + 16",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -37873,6 +38609,10 @@
     "challenge_rating": 0.125,
     "size": "Small",
     "monster_type": "Dragon",
+    "armor_class": 14,
+    "hit_points": 7,
+    "hit_dice": "3d6 - 3",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -38050,6 +38790,10 @@
     "challenge_rating": 23.0,
     "size": "Gargantuan",
     "monster_type": "Monstrosity",
+    "armor_class": 18,
+    "hit_points": 481,
+    "hit_dice": "26d20 + 208",
+    "experience_points": 50000,
     "data": {
       "ability_scores": {
         "charisma": 20,
@@ -38349,6 +39093,10 @@
     "challenge_rating": 4.0,
     "size": "Large",
     "monster_type": "Fiend",
+    "armor_class": 13,
+    "hit_points": 97,
+    "hit_dice": "13d10 + 26",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 16,
@@ -38573,6 +39321,10 @@
     "challenge_rating": 0.0,
     "size": "Medium",
     "monster_type": "Fiend",
+    "armor_class": 9,
+    "hit_points": 9,
+    "hit_dice": "2d8",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -38768,6 +39520,10 @@
     "challenge_rating": 21.0,
     "size": "Medium",
     "monster_type": "Undead",
+    "armor_class": 20,
+    "hit_points": 315,
+    "hit_dice": "42d8 + 126",
+    "experience_points": 33000,
     "data": {
       "ability_scores": {
         "charisma": 16,
@@ -39161,6 +39917,10 @@
     "challenge_rating": 1.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 22,
+    "hit_dice": "4d10",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -39356,6 +40116,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 10,
+    "hit_points": 2,
+    "hit_dice": "1d4",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -39497,6 +40261,10 @@
     "challenge_rating": 6.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 15,
+    "hit_points": 81,
+    "hit_dice": "18d8",
+    "experience_points": 2300,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -39722,6 +40490,10 @@
     "challenge_rating": 0.5,
     "size": "Small",
     "monster_type": "Elemental",
+    "armor_class": 11,
+    "hit_points": 18,
+    "hit_dice": "4d6 + 4",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -39927,6 +40699,10 @@
     "challenge_rating": 0.5,
     "size": "Small",
     "monster_type": "Elemental",
+    "armor_class": 14,
+    "hit_points": 13,
+    "hit_dice": "3d6 + 3",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -40113,6 +40889,10 @@
     "challenge_rating": 6.0,
     "size": "Huge",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 126,
+    "hit_dice": "11d12 + 55",
+    "experience_points": 2300,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -40296,6 +41076,10 @@
     "challenge_rating": 3.0,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 14,
+    "hit_points": 68,
+    "hit_dice": "8d10 + 24",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -40508,6 +41292,10 @@
     "challenge_rating": 16.0,
     "size": "Large",
     "monster_type": "Fiend",
+    "armor_class": 16,
+    "hit_points": 220,
+    "hit_dice": "21d10 + 105",
+    "experience_points": 15000,
     "data": {
       "ability_scores": {
         "charisma": 20,
@@ -40765,6 +41553,10 @@
     "challenge_rating": 0.125,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 5,
+    "hit_dice": "1d8 + 1",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -40924,6 +41716,10 @@
     "challenge_rating": 6.0,
     "size": "Medium",
     "monster_type": "Monstrosity",
+    "armor_class": 15,
+    "hit_points": 127,
+    "hit_dice": "17d8 + 51",
+    "experience_points": 2300,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -41190,6 +41986,10 @@
     "challenge_rating": 0.125,
     "size": "Medium",
     "monster_type": "Elemental",
+    "armor_class": 11,
+    "hit_points": 11,
+    "hit_dice": "2d8 + 2",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -41364,6 +42164,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 13,
+    "hit_points": 45,
+    "hit_dice": "6d10 + 12",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 9,
@@ -41621,6 +42425,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Monstrosity",
+    "armor_class": 12,
+    "hit_points": 58,
+    "hit_dice": "9d8 + 18",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -41821,6 +42629,10 @@
     "challenge_rating": 3.0,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 14,
+    "hit_points": 85,
+    "hit_dice": "10d10 + 30",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 9,
@@ -42025,6 +42837,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Undead",
+    "armor_class": 12,
+    "hit_points": 45,
+    "hit_dice": "6d10 + 12",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -42237,6 +43053,10 @@
     "challenge_rating": 0.125,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 10,
+    "hit_points": 11,
+    "hit_dice": "2d8 + 2",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -42399,6 +43219,10 @@
     "challenge_rating": 3.0,
     "size": "Small",
     "monster_type": "Undead",
+    "armor_class": 11,
+    "hit_points": 58,
+    "hit_dice": "9d8 + 18",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -42618,6 +43442,10 @@
     "challenge_rating": 15.0,
     "size": "Small",
     "monster_type": "Undead",
+    "armor_class": 17,
+    "hit_points": 187,
+    "hit_dice": "25d8 + 75",
+    "experience_points": 13000,
     "data": {
       "ability_scores": {
         "charisma": 16,
@@ -42954,6 +43782,10 @@
     "challenge_rating": 13.0,
     "size": "Large",
     "monster_type": "Fiend",
+    "armor_class": 18,
+    "hit_points": 184,
+    "hit_dice": "16d10 + 96",
+    "experience_points": 10000,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -43209,6 +44041,10 @@
     "challenge_rating": 5.0,
     "size": "Medium",
     "monster_type": "Fiend",
+    "armor_class": 17,
+    "hit_points": 112,
+    "hit_dice": "15d8 + 45",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 16,
@@ -43465,6 +44301,10 @@
     "challenge_rating": 3.0,
     "size": "Large",
     "monster_type": "Fiend",
+    "armor_class": 13,
+    "hit_points": 68,
+    "hit_dice": "8d10 + 24",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -43667,6 +44507,10 @@
     "challenge_rating": 0.125,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 15,
+    "hit_points": 9,
+    "hit_dice": "2d8",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 16,
@@ -43847,6 +44691,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Ooze",
+    "armor_class": 8,
+    "hit_points": 52,
+    "hit_dice": "7d10 + 14",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 1,
@@ -44066,6 +44914,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 3,
+    "hit_dice": "1d6",
+    "experience_points": 10,
     "data": {
       "ability_scores": {
         "charisma": -3,
@@ -44252,6 +45104,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Giant",
+    "armor_class": 11,
+    "hit_points": 68,
+    "hit_dice": "8d10 + 24",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -44455,6 +45311,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Undead",
+    "armor_class": 8,
+    "hit_points": 85,
+    "hit_dice": "9d10 + 36",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -44642,6 +45502,10 @@
     "challenge_rating": 7.0,
     "size": "Large",
     "monster_type": "Fiend",
+    "armor_class": 17,
+    "hit_points": 119,
+    "hit_dice": "14d10 + 42",
+    "experience_points": 2900,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -44913,6 +45777,10 @@
     "challenge_rating": 5.0,
     "size": "Large",
     "monster_type": "Aberration",
+    "armor_class": 14,
+    "hit_points": 104,
+    "hit_dice": "11d10 + 44",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -45131,6 +45999,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 1,
+    "hit_dice": "1d4 - 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -45275,6 +46147,10 @@
     "challenge_rating": 3.0,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 13,
+    "hit_points": 59,
+    "hit_dice": "7d10 + 21",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -45448,6 +46324,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 13,
+    "hit_dice": "3d8",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -45622,6 +46502,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Celestial",
+    "armor_class": 12,
+    "hit_points": 59,
+    "hit_dice": "7d10 + 21",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 13,
@@ -45803,6 +46687,10 @@
     "challenge_rating": 3.0,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 14,
+    "hit_points": 45,
+    "hit_dice": "7d10 + 7",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -46002,6 +46890,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 1,
+    "hit_dice": "1d4 - 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 2,
@@ -46143,6 +47035,10 @@
     "challenge_rating": 1.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 14,
+    "hit_points": 33,
+    "hit_dice": "6d8 + 6",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 14,
@@ -46332,6 +47228,10 @@
     "challenge_rating": 6.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 17,
+    "hit_points": 84,
+    "hit_dice": "13d8 + 26",
+    "experience_points": 2300,
     "data": {
       "ability_scores": {
         "charisma": 17,
@@ -46572,6 +47472,10 @@
     "challenge_rating": 20.0,
     "size": "Large",
     "monster_type": "Fiend",
+    "armor_class": 21,
+    "hit_points": 337,
+    "hit_dice": "27d10 + 189",
+    "experience_points": 25000,
     "data": {
       "ability_scores": {
         "charisma": 24,
@@ -46874,6 +47778,10 @@
     "challenge_rating": 16.0,
     "size": "Large",
     "monster_type": "Celestial",
+    "armor_class": 19,
+    "hit_points": 262,
+    "hit_dice": "21d10 + 147",
+    "experience_points": 15000,
     "data": {
       "ability_scores": {
         "charisma": 25,
@@ -47108,6 +48016,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 68,
+    "hit_dice": "8d10 + 24",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -47274,6 +48186,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 42,
+    "hit_dice": "5d10 + 15",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -47453,6 +48369,10 @@
     "challenge_rating": 0.125,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 10,
+    "hit_points": 11,
+    "hit_dice": "2d8 + 2",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -47610,6 +48530,10 @@
     "challenge_rating": 2.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 13,
+    "hit_points": 38,
+    "hit_dice": "7d8 + 7",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 13,
@@ -47854,6 +48778,10 @@
     "challenge_rating": 0.25,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 13,
+    "hit_points": 11,
+    "hit_dice": "2d8 + 2",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -48084,6 +49012,10 @@
     "challenge_rating": 0.25,
     "size": "Small",
     "monster_type": "Dragon",
+    "armor_class": 14,
+    "hit_points": 10,
+    "hit_dice": "3d4 + 3",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -48287,6 +49219,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 13,
+    "hit_dice": "3d8",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -48452,6 +49388,10 @@
     "challenge_rating": 15.0,
     "size": "Gargantuan",
     "monster_type": "Monstrosity",
+    "armor_class": 18,
+    "hit_points": 247,
+    "hit_dice": "15d20 + 90",
+    "experience_points": 13000,
     "data": {
       "ability_scores": {
         "charisma": 4,
@@ -48676,6 +49616,10 @@
     "challenge_rating": 1.0,
     "size": "Small",
     "monster_type": "Fiend",
+    "armor_class": 13,
+    "hit_points": 25,
+    "hit_dice": "10d4",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -48916,6 +49860,10 @@
     "challenge_rating": 13.0,
     "size": "Medium",
     "monster_type": "Fiend",
+    "armor_class": 17,
+    "hit_points": 221,
+    "hit_dice": "26d8 + 104",
+    "experience_points": 10000,
     "data": {
       "ability_scores": {
         "charisma": 20,
@@ -49139,6 +50087,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 10,
+    "hit_points": 1,
+    "hit_dice": "1d4 - 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 4,
@@ -49282,6 +50234,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 2,
+    "hit_dice": "1d4",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -49425,6 +50381,10 @@
     "challenge_rating": 4.0,
     "size": "Medium",
     "monster_type": "Dragon",
+    "armor_class": 17,
+    "hit_points": 75,
+    "hit_dice": "10d8 + 30",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -49630,6 +50590,10 @@
     "challenge_rating": 0.5,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 22,
+    "hit_dice": "4d8 + 4",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 4,
@@ -49799,6 +50763,10 @@
     "challenge_rating": 11.0,
     "size": "Huge",
     "monster_type": "Monstrosity",
+    "armor_class": 17,
+    "hit_points": 195,
+    "hit_dice": "17d12 + 85",
+    "experience_points": 7200,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -49984,6 +50952,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 45,
+    "hit_dice": "6d10 + 12",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -50141,6 +51113,10 @@
     "challenge_rating": 0.25,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 13,
+    "hit_dice": "2d10 + 2",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -50298,6 +51274,10 @@
     "challenge_rating": 11.0,
     "size": "Gargantuan",
     "monster_type": "Monstrosity",
+    "armor_class": 15,
+    "hit_points": 248,
+    "hit_dice": "16d20 + 80",
+    "experience_points": 7200,
     "data": {
       "ability_scores": {
         "charisma": 9,
@@ -50522,6 +51502,10 @@
     "challenge_rating": 5.0,
     "size": "Large",
     "monster_type": "Aberration",
+    "armor_class": 20,
+    "hit_points": 93,
+    "hit_dice": "11d10 + 33",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -50727,6 +51711,10 @@
     "challenge_rating": 0.5,
     "size": "Medium",
     "monster_type": "Monstrosity",
+    "armor_class": 14,
+    "hit_points": 33,
+    "hit_dice": "6d8 + 6",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -50941,6 +51929,10 @@
     "challenge_rating": 2.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 52,
+    "hit_dice": "7d10 + 14",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -51132,6 +52124,10 @@
     "challenge_rating": 0.5,
     "size": "Medium",
     "monster_type": "Fiend",
+    "armor_class": 12,
+    "hit_points": 22,
+    "hit_dice": "4d8 + 4",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 9,
@@ -51340,6 +52336,10 @@
     "challenge_rating": 5.0,
     "size": "Large",
     "monster_type": "Elemental",
+    "armor_class": 15,
+    "hit_points": 90,
+    "hit_dice": "12d10 + 24",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -51540,6 +52540,10 @@
     "challenge_rating": 0.5,
     "size": "Medium",
     "monster_type": "Fey",
+    "armor_class": 13,
+    "hit_points": 31,
+    "hit_dice": "7d8",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 14,
@@ -51735,6 +52739,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 1,
+    "hit_dice": "1d4 - 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 2,
@@ -51870,6 +52878,10 @@
     "challenge_rating": 0.5,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 13,
+    "hit_points": 16,
+    "hit_dice": "3d8 + 3",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -52086,6 +53098,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Fey",
+    "armor_class": 14,
+    "hit_points": 52,
+    "hit_dice": "7d8 + 21",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 13,
@@ -52298,6 +53314,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 1,
+    "hit_dice": "1d4 - 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 2,
@@ -52442,6 +53462,10 @@
     "challenge_rating": 0.5,
     "size": "Medium",
     "monster_type": "Undead",
+    "armor_class": 12,
+    "hit_points": 27,
+    "hit_dice": "5d8 + 5",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -52690,6 +53714,10 @@
     "challenge_rating": 5.0,
     "size": "Large",
     "monster_type": "Plant",
+    "armor_class": 15,
+    "hit_points": 110,
+    "hit_dice": "13d10 + 39",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -52904,6 +53932,10 @@
     "challenge_rating": 7.0,
     "size": "Large",
     "monster_type": "Construct",
+    "armor_class": 17,
+    "hit_points": 142,
+    "hit_dice": "15d10 + 60",
+    "experience_points": 2900,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -53130,6 +54162,10 @@
     "challenge_rating": 0.0,
     "size": "Medium",
     "monster_type": "Plant",
+    "armor_class": 5,
+    "hit_points": 13,
+    "hit_dice": "3d8",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 1,
@@ -53265,6 +54301,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Dragon",
+    "armor_class": 17,
+    "hit_points": 45,
+    "hit_dice": "6d8 + 18",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -53479,6 +54519,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Undead",
+    "armor_class": 14,
+    "hit_points": 13,
+    "hit_dice": "2d8 + 4",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -53691,6 +54735,10 @@
     "challenge_rating": 21.0,
     "size": "Large",
     "monster_type": "Celestial",
+    "armor_class": 21,
+    "hit_points": 297,
+    "hit_dice": "22d10 + 176",
+    "experience_points": 33000,
     "data": {
       "ability_scores": {
         "charisma": 30,
@@ -53976,6 +55024,10 @@
     "challenge_rating": 1.0,
     "size": "Medium",
     "monster_type": "Undead",
+    "armor_class": 12,
+    "hit_points": 22,
+    "hit_dice": "5d8",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -54217,6 +55269,10 @@
     "challenge_rating": 11.0,
     "size": "Large",
     "monster_type": "Celestial",
+    "armor_class": 17,
+    "hit_points": 170,
+    "hit_dice": "20d10 + 60",
+    "experience_points": 7200,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -54491,6 +55547,10 @@
     "challenge_rating": 17.0,
     "size": "Large",
     "monster_type": "Celestial",
+    "armor_class": 17,
+    "hit_points": 199,
+    "hit_dice": "19d10 + 95",
+    "experience_points": 18000,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -54764,6 +55824,10 @@
     "challenge_rating": 1.0,
     "size": "Small",
     "monster_type": "Celestial",
+    "armor_class": 13,
+    "hit_points": 24,
+    "hit_dice": "7d4 + 7",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -54971,6 +56035,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 1,
+    "hit_dice": "1d4 - 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 2,
@@ -55118,6 +56186,10 @@
     "challenge_rating": 8.0,
     "size": "Large",
     "monster_type": "Fiend",
+    "armor_class": 17,
+    "hit_points": 135,
+    "hit_dice": "18d10 + 36",
+    "experience_points": 3900,
     "data": {
       "ability_scores": {
         "charisma": 16,
@@ -55366,6 +56438,10 @@
     "challenge_rating": 0.25,
     "size": "Small",
     "monster_type": "Fey",
+    "armor_class": 15,
+    "hit_points": 10,
+    "hit_dice": "4d4",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -55582,6 +56658,10 @@
     "challenge_rating": 1.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 12,
+    "hit_points": 27,
+    "hit_dice": "6d8",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 16,
@@ -55801,6 +56881,10 @@
     "challenge_rating": 0.25,
     "size": "Small",
     "monster_type": "Elemental",
+    "armor_class": 10,
+    "hit_points": 17,
+    "hit_dice": "5d6",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -56010,6 +57094,10 @@
     "challenge_rating": 0.125,
     "size": "Small",
     "monster_type": "Monstrosity",
+    "armor_class": 13,
+    "hit_points": 5,
+    "hit_dice": "2d4",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -56168,6 +57256,10 @@
     "challenge_rating": 7.0,
     "size": "Huge",
     "monster_type": "Giant",
+    "armor_class": 17,
+    "hit_points": 126,
+    "hit_dice": "11d12 + 55",
+    "experience_points": 2900,
     "data": {
       "ability_scores": {
         "charisma": 9,
@@ -56399,6 +57491,10 @@
     "challenge_rating": 10.0,
     "size": "Large",
     "monster_type": "Construct",
+    "armor_class": 18,
+    "hit_points": 220,
+    "hit_dice": "21d10 + 105",
+    "experience_points": 5900,
     "data": {
       "ability_scores": {
         "charisma": 1,
@@ -56669,6 +57765,10 @@
     "challenge_rating": 13.0,
     "size": "Huge",
     "monster_type": "Giant",
+    "armor_class": 16,
+    "hit_points": 230,
+    "hit_dice": "20d12 + 100",
+    "experience_points": 10000,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -56941,6 +58041,10 @@
     "challenge_rating": 4.0,
     "size": "Medium",
     "monster_type": "Fiend",
+    "armor_class": 15,
+    "hit_points": 71,
+    "hit_dice": "13d8 + 13",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 20,
@@ -57195,6 +58299,10 @@
     "challenge_rating": 0.25,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 11,
+    "hit_dice": "2d10",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 4,
@@ -57358,6 +58466,10 @@
     "challenge_rating": 3.0,
     "size": "Medium",
     "monster_type": "Undead",
+    "armor_class": 12,
+    "hit_points": 49,
+    "hit_dice": "11d8",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 4,
@@ -57581,6 +58693,10 @@
     "challenge_rating": 0.5,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 19,
+    "hit_dice": "3d8 + 6",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 1,
@@ -57748,6 +58864,10 @@
     "challenge_rating": 1.0,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 28,
+    "hit_dice": "8d8 - 8",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 2,
@@ -57893,6 +59013,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 10,
+    "hit_points": 14,
+    "hit_dice": "4d8 - 4",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -58056,6 +59180,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 11,
+    "hit_dice": "2d8 + 2",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -58237,6 +59365,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 14,
+    "hit_points": 36,
+    "hit_dice": "8d8",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -58400,6 +59532,10 @@
     "challenge_rating": 30.0,
     "size": "Gargantuan",
     "monster_type": "Monstrosity",
+    "armor_class": 25,
+    "hit_points": 697,
+    "hit_dice": "34d20 + 340",
+    "experience_points": 155000,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -58746,6 +59882,10 @@
     "challenge_rating": 1.0,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 30,
+    "hit_dice": "4d10 + 8",
+    "experience_points": 200,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -58919,6 +60059,10 @@
     "challenge_rating": 0.5,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 12,
+    "hit_points": 32,
+    "hit_dice": "5d8 + 10",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -59122,6 +60266,10 @@
     "challenge_rating": 4.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 16,
+    "hit_points": 82,
+    "hit_dice": "11d8 + 33",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -59338,6 +60486,10 @@
     "challenge_rating": 9.0,
     "size": "Huge",
     "monster_type": "Plant",
+    "armor_class": 16,
+    "hit_points": 138,
+    "hit_dice": "12d12 + 60",
+    "experience_points": 5000,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -59580,6 +60732,10 @@
     "challenge_rating": 5.0,
     "size": "Huge",
     "monster_type": "Beast",
+    "armor_class": 14,
+    "hit_points": 114,
+    "hit_dice": "12d12 + 36",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -59750,6 +60906,10 @@
     "challenge_rating": 5.0,
     "size": "Large",
     "monster_type": "Giant",
+    "armor_class": 15,
+    "hit_points": 94,
+    "hit_dice": "9d10 + 45",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -59950,6 +61110,10 @@
     "challenge_rating": 0.5,
     "size": "Small",
     "monster_type": "Giant",
+    "armor_class": 13,
+    "hit_points": 14,
+    "hit_dice": "4d6",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 1,
@@ -60116,6 +61280,10 @@
     "challenge_rating": 8.0,
     "size": "Huge",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 136,
+    "hit_dice": "13d12 + 52",
+    "experience_points": 3900,
     "data": {
       "ability_scores": {
         "charisma": 9,
@@ -60323,6 +61491,10 @@
     "challenge_rating": 5.0,
     "size": "Large",
     "monster_type": "Celestial",
+    "armor_class": 12,
+    "hit_points": 97,
+    "hit_dice": "13d10 + 26",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 16,
@@ -60626,6 +61798,10 @@
     "challenge_rating": 13.0,
     "size": "Small",
     "monster_type": "Undead",
+    "armor_class": 16,
+    "hit_points": 195,
+    "hit_dice": "23d8 + 92",
+    "experience_points": 10000,
     "data": {
       "ability_scores": {
         "charisma": 18,
@@ -60896,6 +62072,10 @@
     "challenge_rating": 3.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 15,
+    "hit_points": 65,
+    "hit_dice": "10d8 + 20",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 14,
@@ -61100,6 +62280,10 @@
     "challenge_rating": 5.0,
     "size": "Small",
     "monster_type": "Undead",
+    "armor_class": 16,
+    "hit_points": 90,
+    "hit_dice": "12d8 + 36",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -61319,6 +62503,10 @@
     "challenge_rating": 0.125,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 5,
+    "hit_dice": "2d4",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -61477,6 +62665,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Plant",
+    "armor_class": 5,
+    "hit_points": 18,
+    "hit_dice": "4d8",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 1,
@@ -61647,6 +62839,10 @@
     "challenge_rating": 6.0,
     "size": "Large",
     "monster_type": "Fiend",
+    "armor_class": 15,
+    "hit_points": 152,
+    "hit_dice": "16d10 + 64",
+    "experience_points": 2300,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -61888,6 +63084,10 @@
     "challenge_rating": 0.0,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 10,
+    "hit_points": 5,
+    "hit_dice": "1d8 + 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 4,
@@ -62053,6 +63253,10 @@
     "challenge_rating": 0.5,
     "size": "Large",
     "monster_type": "Beast",
+    "armor_class": 11,
+    "hit_points": 19,
+    "hit_dice": "3d10 + 3",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 7,
@@ -62210,6 +63414,10 @@
     "challenge_rating": 0.5,
     "size": "Large",
     "monster_type": "Undead",
+    "armor_class": 13,
+    "hit_points": 22,
+    "hit_dice": "3d10 + 6",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 5,
@@ -62381,6 +63589,10 @@
     "challenge_rating": 0.125,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 13,
+    "hit_points": 9,
+    "hit_dice": "2d8",
+    "experience_points": 25,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -62549,6 +63761,10 @@
     "challenge_rating": 3.0,
     "size": "Small",
     "monster_type": "Humanoid",
+    "armor_class": 17,
+    "hit_points": 65,
+    "hit_dice": "10d8 + 20",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -62776,6 +63992,10 @@
     "challenge_rating": 5.0,
     "size": "Large",
     "monster_type": "Elemental",
+    "armor_class": 14,
+    "hit_points": 114,
+    "hit_dice": "12d10 + 48",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -63025,6 +64245,10 @@
     "challenge_rating": 0.0,
     "size": "Small",
     "monster_type": "Beast",
+    "armor_class": 13,
+    "hit_points": 1,
+    "hit_dice": "1d4 - 1",
+    "experience_points": 0,
     "data": {
       "ability_scores": {
         "charisma": 3,
@@ -63165,6 +64389,10 @@
     "challenge_rating": 5.0,
     "size": "Small",
     "monster_type": "Monstrosity",
+    "armor_class": 15,
+    "hit_points": 135,
+    "hit_dice": "18d8 + 54",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -63427,6 +64655,10 @@
     "challenge_rating": 4.0,
     "size": "Small",
     "monster_type": "Monstrosity",
+    "armor_class": 15,
+    "hit_points": 97,
+    "hit_dice": "15d8 + 30",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -63688,6 +64920,10 @@
     "challenge_rating": 2.0,
     "size": "Small",
     "monster_type": "Monstrosity",
+    "armor_class": 13,
+    "hit_points": 60,
+    "hit_dice": "11d8 + 11",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -63951,6 +65187,10 @@
     "challenge_rating": 4.0,
     "size": "Small",
     "monster_type": "Monstrosity",
+    "armor_class": 12,
+    "hit_points": 120,
+    "hit_dice": "16d8 + 48",
+    "experience_points": 1100,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -64226,6 +65466,10 @@
     "challenge_rating": 3.0,
     "size": "Small",
     "monster_type": "Monstrosity",
+    "armor_class": 15,
+    "hit_points": 71,
+    "hit_dice": "11d8 + 22",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 10,
@@ -64493,6 +65737,10 @@
     "challenge_rating": 2.0,
     "size": "Medium",
     "monster_type": "Dragon",
+    "armor_class": 16,
+    "hit_points": 32,
+    "hit_dice": "5d8 + 10",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -64704,6 +65952,10 @@
     "challenge_rating": 3.0,
     "size": "Medium",
     "monster_type": "Undead",
+    "armor_class": 14,
+    "hit_points": 82,
+    "hit_dice": "11d8 + 33",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -64955,6 +66207,10 @@
     "challenge_rating": 2.0,
     "size": "Small",
     "monster_type": "Undead",
+    "armor_class": 19,
+    "hit_points": 27,
+    "hit_dice": "11d4",
+    "experience_points": 450,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -65218,6 +66474,10 @@
     "challenge_rating": 3.0,
     "size": "Large",
     "monster_type": "Monstrosity",
+    "armor_class": 13,
+    "hit_points": 75,
+    "hit_dice": "10d10 + 20",
+    "experience_points": 700,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -65415,6 +66675,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Beast",
+    "armor_class": 12,
+    "hit_points": 11,
+    "hit_dice": "2d8 + 2",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -65580,6 +66844,10 @@
     "challenge_rating": 0.5,
     "size": "Large",
     "monster_type": "Fey",
+    "armor_class": 13,
+    "hit_points": 26,
+    "hit_dice": "4d10 + 4",
+    "experience_points": 100,
     "data": {
       "ability_scores": {
         "charisma": 8,
@@ -65745,6 +67013,10 @@
     "challenge_rating": 5.0,
     "size": "Small",
     "monster_type": "Undead",
+    "armor_class": 13,
+    "hit_points": 67,
+    "hit_dice": "9d8 + 27",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -65991,6 +67263,10 @@
     "challenge_rating": 6.0,
     "size": "Large",
     "monster_type": "Dragon",
+    "armor_class": 14,
+    "hit_points": 127,
+    "hit_dice": "15d10 + 45",
+    "experience_points": 2300,
     "data": {
       "ability_scores": {
         "charisma": 6,
@@ -66199,6 +67475,10 @@
     "challenge_rating": 5.0,
     "size": "Medium",
     "monster_type": "Elemental",
+    "armor_class": 19,
+    "hit_points": 84,
+    "hit_dice": "8d8 + 48",
+    "experience_points": 1800,
     "data": {
       "ability_scores": {
         "charisma": 11,
@@ -66454,6 +67734,10 @@
     "challenge_rating": 7.0,
     "size": "Large",
     "monster_type": "Dragon",
+    "armor_class": 18,
+    "hit_points": 127,
+    "hit_dice": "15d10 + 45",
+    "experience_points": 2900,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -66669,6 +67953,10 @@
     "challenge_rating": 9.0,
     "size": "Large",
     "monster_type": "Dragon",
+    "armor_class": 18,
+    "hit_points": 152,
+    "hit_dice": "16d10 + 64",
+    "experience_points": 5000,
     "data": {
       "ability_scores": {
         "charisma": 17,
@@ -66879,6 +68167,10 @@
     "challenge_rating": 6.0,
     "size": "Large",
     "monster_type": "Dragon",
+    "armor_class": 17,
+    "hit_points": 110,
+    "hit_dice": "13d10 + 39",
+    "experience_points": 2300,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -67100,6 +68392,10 @@
     "challenge_rating": 8.0,
     "size": "Large",
     "monster_type": "Dragon",
+    "armor_class": 17,
+    "hit_points": 142,
+    "hit_dice": "15d10 + 60",
+    "experience_points": 3900,
     "data": {
       "ability_scores": {
         "charisma": 17,
@@ -67326,6 +68622,10 @@
     "challenge_rating": 7.0,
     "size": "Large",
     "monster_type": "Dragon",
+    "armor_class": 17,
+    "hit_points": 119,
+    "hit_dice": "14d10 + 42",
+    "experience_points": 2900,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -67547,6 +68847,10 @@
     "challenge_rating": 10.0,
     "size": "Large",
     "monster_type": "Dragon",
+    "armor_class": 18,
+    "hit_points": 178,
+    "hit_dice": "17d10 + 85",
+    "experience_points": 5900,
     "data": {
       "ability_scores": {
         "charisma": 20,
@@ -67774,6 +69078,10 @@
     "challenge_rating": 8.0,
     "size": "Large",
     "monster_type": "Dragon",
+    "armor_class": 18,
+    "hit_points": 136,
+    "hit_dice": "16d10 + 48",
+    "experience_points": 3900,
     "data": {
       "ability_scores": {
         "charisma": 15,
@@ -67995,6 +69303,10 @@
     "challenge_rating": 10.0,
     "size": "Large",
     "monster_type": "Dragon",
+    "armor_class": 18,
+    "hit_points": 178,
+    "hit_dice": "17d10 + 85",
+    "experience_points": 5900,
     "data": {
       "ability_scores": {
         "charisma": 19,
@@ -68205,6 +69517,10 @@
     "challenge_rating": 9.0,
     "size": "Large",
     "monster_type": "Dragon",
+    "armor_class": 18,
+    "hit_points": 168,
+    "hit_dice": "16d10 + 80",
+    "experience_points": 5000,
     "data": {
       "ability_scores": {
         "charisma": 19,
@@ -68428,6 +69744,10 @@
     "challenge_rating": 6.0,
     "size": "Large",
     "monster_type": "Dragon",
+    "armor_class": 17,
+    "hit_points": 123,
+    "hit_dice": "13d10 + 52",
+    "experience_points": 2300,
     "data": {
       "ability_scores": {
         "charisma": 12,
@@ -68644,6 +69964,10 @@
     "challenge_rating": 0.25,
     "size": "Medium",
     "monster_type": "Undead",
+    "armor_class": 8,
+    "hit_points": 15,
+    "hit_dice": "2d8 + 6",
+    "experience_points": 50,
     "data": {
       "ability_scores": {
         "charisma": 5,

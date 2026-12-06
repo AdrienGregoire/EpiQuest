@@ -15,6 +15,7 @@
       ],
       "tool_proficiency": "Calligrapher's Supplies",
       "feat": "Magic Initiate (Cleric)",
+      "feat_slug": "magic-initiate",
       "starting_equipment": [
         {
           "label": "A",
@@ -76,6 +77,7 @@
       ],
       "tool_proficiency": "Thieves' Tools",
       "feat": "Alert",
+      "feat_slug": "alert",
       "starting_equipment": [
         {
           "label": "A",
@@ -132,6 +134,7 @@
       ],
       "tool_proficiency": "Calligrapher's Supplies",
       "feat": "Magic Initiate (Wizard)",
+      "feat_slug": "magic-initiate",
       "starting_equipment": [
         {
           "label": "A",
@@ -188,6 +191,7 @@
       ],
       "tool_proficiency": "Choose one kind of Gaming Set",
       "feat": "Savage Attacker",
+      "feat_slug": "savage-attacker",
       "starting_equipment": [
         {
           "label": "A",

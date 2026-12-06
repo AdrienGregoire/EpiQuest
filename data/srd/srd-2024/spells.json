@@ -8,6 +8,11 @@
     "range": "90 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -131,6 +136,12 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -218,6 +229,15 @@
     "range": "30 feet",
     "duration": "8 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -355,6 +375,12 @@
     "range": "30 feet",
     "duration": "8 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "ranger",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -409,6 +435,12 @@
     "range": "Self",
     "duration": "1 hour",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -463,6 +495,13 @@
     "range": "30 feet",
     "duration": "24 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -602,6 +641,13 @@
     "range": "30 feet",
     "duration": "24 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "bard",
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -731,6 +777,11 @@
     "range": "30 feet",
     "duration": "24 hours",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -781,6 +832,12 @@
     "range": "10 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -896,6 +953,13 @@
     "range": "120 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -995,6 +1059,11 @@
     "range": "Self",
     "duration": "1 hour",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -1045,6 +1114,12 @@
     "range": "Self",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -1099,6 +1174,13 @@
     "range": "60 feet",
     "duration": "10 days",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -1157,6 +1239,11 @@
     "range": "30 feet",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -1207,6 +1294,12 @@
     "range": "120 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -1302,6 +1395,11 @@
     "range": "Touch",
     "duration": "until dispelled",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -1352,6 +1450,12 @@
     "range": "90 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [],
@@ -1408,6 +1512,11 @@
     "range": "Touch",
     "duration": "24 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -1458,6 +1567,13 @@
     "range": "10 feet",
     "duration": "until dispelled",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -1516,6 +1632,13 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -1574,6 +1697,12 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -1630,6 +1759,12 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -1684,6 +1819,13 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "warlock"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -1823,6 +1965,15 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "paladin",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -1940,6 +2091,12 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -1994,6 +2151,11 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -2044,6 +2206,14 @@
     "range": "150 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -2108,6 +2278,13 @@
     "range": "Touch",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -2229,6 +2406,11 @@
     "range": "90 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -2281,6 +2463,11 @@
     "range": "90 feet",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -2333,6 +2520,12 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -2468,6 +2661,14 @@
     "range": "30 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -2583,6 +2784,14 @@
     "range": "120 feet",
     "duration": "1 minute",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -2716,6 +2925,12 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -2770,6 +2985,12 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [],
@@ -2824,6 +3045,12 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -2961,6 +3188,11 @@
     "range": "120 feet",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -3074,6 +3306,12 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -3128,6 +3366,12 @@
     "range": "150 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -3184,6 +3428,15 @@
     "range": "30 feet",
     "duration": "1 hour",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -3301,6 +3554,15 @@
     "range": "30 feet",
     "duration": "1 hour",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -3448,6 +3710,13 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -3539,6 +3808,12 @@
     "range": "90 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -3674,6 +3949,13 @@
     "range": "150 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -3765,6 +4047,14 @@
     "range": "1 mile",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -3827,6 +4117,11 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -3877,6 +4172,12 @@
     "range": "120 feet",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -3974,6 +4275,13 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -4032,6 +4340,13 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -4171,6 +4486,11 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -4221,6 +4541,12 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -4275,6 +4601,14 @@
     "range": "Self",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -4337,6 +4671,11 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -4387,6 +4726,13 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -4488,6 +4834,14 @@
     "range": "90 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -4601,6 +4955,12 @@
     "range": "60 feet",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -4718,6 +5078,11 @@
     "range": "90 feet",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -4789,6 +5154,12 @@
     "range": "60 feet",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -4884,6 +5255,11 @@
     "range": "60 feet",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -4967,6 +5343,12 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -5072,6 +5454,12 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -5179,6 +5567,12 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -5235,6 +5629,12 @@
     "range": "Touch",
     "duration": "7 days",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -5291,6 +5691,11 @@
     "range": "Self",
     "duration": "10 days",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -5341,6 +5746,13 @@
     "range": "Touch",
     "duration": "until dispelled",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -5399,6 +5811,13 @@
     "range": "300 feet",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -5457,6 +5876,13 @@
     "range": "Self",
     "duration": "8 hours",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -5515,6 +5941,13 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -5573,6 +6006,12 @@
     "range": "30 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -5627,6 +6066,12 @@
     "range": "30 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -5762,6 +6207,13 @@
     "range": "10 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -5851,6 +6303,12 @@
     "range": "30 feet",
     "duration": "special",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -5946,6 +6404,15 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -6093,6 +6560,13 @@
     "range": "120 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -6151,6 +6625,13 @@
     "range": "60 feet",
     "duration": "10 minutes",
     "components": "V, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -6209,6 +6690,14 @@
     "range": "Touch",
     "duration": "8 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -6271,6 +6760,15 @@
     "range": "60 feet",
     "duration": "1 hour",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger",
+      "sorcerer"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -6337,6 +6835,12 @@
     "range": "Touch",
     "duration": "8 hours",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -6391,6 +6895,12 @@
     "range": "150 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -6468,6 +6978,13 @@
     "range": "60 feet",
     "duration": "1 hour",
     "components": "S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -6526,6 +7043,12 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -6580,6 +7103,18 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": true,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -6658,6 +7193,14 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": true,
+    "classes": [
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -6720,6 +7263,13 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -6778,6 +7328,14 @@
     "range": "500 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -6842,6 +7400,13 @@
     "range": "Self",
     "duration": "1 hour",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -6900,6 +7465,12 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -6987,6 +7558,12 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [],
@@ -7041,6 +7618,18 @@
     "range": "120 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -7190,6 +7779,11 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -7242,6 +7836,13 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -7300,6 +7901,11 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -7352,6 +7958,11 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -7485,6 +8096,11 @@
     "range": "30 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -7535,6 +8151,13 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -7644,6 +8267,14 @@
     "range": "60 feet",
     "duration": "1 hour",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -7717,6 +8348,13 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -7816,6 +8454,12 @@
     "range": "Touch",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -7941,6 +8585,13 @@
     "range": "Special",
     "duration": "8 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -8001,6 +8652,11 @@
     "range": "30 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -8051,6 +8707,13 @@
     "range": "500 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "sorcerer"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -8111,6 +8774,11 @@
     "range": "120 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "warlock"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -8194,6 +8862,13 @@
     "range": "30 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -8252,6 +8927,16 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -8393,6 +9078,14 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -8455,6 +9148,11 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -8588,6 +9286,12 @@
     "range": "90 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -8642,6 +9346,12 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "warlock"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -8696,6 +9406,15 @@
     "range": "Self",
     "duration": "8 hours",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -8785,6 +9504,13 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -8843,6 +9569,14 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -8905,6 +9639,11 @@
     "range": "120 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -8955,6 +9694,12 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [],
@@ -9009,6 +9754,11 @@
     "range": "30 feet",
     "duration": "8 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -9061,6 +9811,12 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -9196,6 +9952,14 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -9258,6 +10022,13 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -9316,6 +10087,11 @@
     "range": "10 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -9366,6 +10142,11 @@
     "range": "30 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -9487,6 +10268,13 @@
     "range": "Self",
     "duration": "1 day",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -9545,6 +10333,13 @@
     "range": "120 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -9603,6 +10398,13 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -9663,6 +10465,12 @@
     "range": "120 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -9750,6 +10558,13 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [],
@@ -9811,6 +10626,13 @@
     "range": "150 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "sorcerer"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -9871,6 +10693,12 @@
     "range": "150 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -9988,6 +10816,12 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -10115,6 +10949,11 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -10209,6 +11048,13 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -10340,6 +11186,13 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -10398,6 +11251,11 @@
     "range": "30 feet",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -10448,6 +11306,13 @@
     "range": "Touch",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -10567,6 +11432,14 @@
     "range": "120 feet",
     "duration": "1 hour",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -10710,6 +11583,11 @@
     "range": "Touch",
     "duration": "1 day",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -10762,6 +11640,13 @@
     "range": "100 feet",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -10820,6 +11705,14 @@
     "range": "Touch",
     "duration": "8 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [],
@@ -10882,6 +11775,14 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -10997,6 +11898,12 @@
     "range": "300 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -11053,6 +11960,13 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -11174,6 +12088,14 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -11236,6 +12158,15 @@
     "range": "60 feet",
     "duration": "30 days",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -11325,6 +12256,13 @@
     "range": "Touch",
     "duration": "10 days",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "cleric",
+      "paladin",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -11383,6 +12321,11 @@
     "range": "60 feet",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -11484,6 +12427,12 @@
     "range": "Self",
     "duration": "1 hour",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "warlock"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -11538,6 +12487,12 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -11623,6 +12578,13 @@
     "range": "Touch",
     "duration": "until dispelled or triggered",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -11742,6 +12704,12 @@
     "range": "Self",
     "duration": "24 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -11796,6 +12764,12 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -11850,6 +12824,13 @@
     "range": "Touch",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -11908,6 +12889,15 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -11974,6 +12964,11 @@
     "range": "30 feet",
     "duration": "8 hours",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -12026,6 +13021,12 @@
     "range": "Touch",
     "duration": "24 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -12080,6 +13081,12 @@
     "range": "Touch",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -12134,6 +13141,11 @@
     "range": "120 feet",
     "duration": "1 round",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -12267,6 +13279,14 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -12329,6 +13349,11 @@
     "range": "Touch",
     "duration": "until dispelled",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -12379,6 +13404,14 @@
     "range": "300 feet",
     "duration": "24 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -12441,6 +13474,11 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -12493,6 +13531,12 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -12547,6 +13591,12 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -12632,6 +13682,13 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -12771,6 +13828,12 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -12898,6 +13961,11 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "warlock"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -13031,6 +14099,13 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -13091,6 +14166,12 @@
     "range": "Touch",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -13226,6 +14307,11 @@
     "range": "90 feet",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "warlock"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -13359,6 +14445,13 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -13498,6 +14591,14 @@
     "range": "90 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -13601,6 +14702,16 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -13742,6 +14853,11 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [],
@@ -13792,6 +14908,11 @@
     "range": "90 feet",
     "duration": "1 hour",
     "components": "V",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "ranger"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -13915,6 +15036,14 @@
     "range": "120 feet",
     "duration": "1 minute",
     "components": "S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -13977,6 +15106,13 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -14119,6 +15255,13 @@
     "range": "300 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -14231,6 +15374,12 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -14285,6 +15434,13 @@
     "range": "Touch",
     "duration": "10 days",
     "components": "S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -14343,6 +15499,12 @@
     "range": "30 feet",
     "duration": "until dispelled",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -14397,6 +15559,13 @@
     "range": "150 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -14457,6 +15626,11 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -14590,6 +15764,13 @@
     "range": "300 feet",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "sorcerer"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -14691,6 +15872,11 @@
     "range": "Touch",
     "duration": "until dispelled",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -14741,6 +15927,14 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -14874,6 +16068,12 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [],
@@ -14928,6 +16128,14 @@
     "range": "Touch",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -15071,6 +16279,13 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -15129,6 +16344,13 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -15187,6 +16409,15 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -15253,6 +16484,12 @@
     "range": "60 feet",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -15307,6 +16544,14 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -15369,6 +16614,12 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -15486,6 +16737,13 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "bard",
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -15544,6 +16802,16 @@
     "range": "Self",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -15614,6 +16882,16 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -15684,6 +16962,14 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "ranger",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -15827,6 +17113,12 @@
     "range": "Touch",
     "duration": "8 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -15881,6 +17173,14 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -15943,6 +17243,14 @@
     "range": "10 feet",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "paladin",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -16066,6 +17374,11 @@
     "range": "Self",
     "duration": "until dispelled",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -16116,6 +17429,12 @@
     "range": "120 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -16253,6 +17572,12 @@
     "range": "30 feet",
     "duration": "until dispelled",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -16307,6 +17632,14 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "paladin",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -16440,6 +17773,12 @@
     "range": "300 feet",
     "duration": "24 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -16494,6 +17833,14 @@
     "range": "120 feet",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -16617,6 +17964,13 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -16716,6 +18070,11 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -16766,6 +18125,12 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -16881,6 +18246,13 @@
     "range": "60 feet",
     "duration": "24 hours",
     "components": "V, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -16970,6 +18342,11 @@
     "range": "60 feet",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -17020,6 +18397,13 @@
     "range": "Touch",
     "duration": "8 hours",
     "components": "V, S",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "cleric",
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -17080,6 +18464,15 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -17146,6 +18539,14 @@
     "range": "120 feet",
     "duration": "1 round",
     "components": "S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -17208,6 +18609,12 @@
     "range": "1 mile",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -17265,6 +18672,12 @@
     "range": "Touch",
     "duration": "24 hours",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -17321,6 +18734,13 @@
     "range": "120 feet",
     "duration": "1 hour",
     "components": "S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -17452,6 +18872,14 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -17514,6 +18942,13 @@
     "range": "Sight",
     "duration": "10 days",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -17572,6 +19007,14 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [],
@@ -17634,6 +19077,13 @@
     "range": "Self",
     "duration": "1 hour",
     "components": "S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [],
@@ -17692,6 +19142,13 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -17750,6 +19207,12 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -17845,6 +19308,11 @@
     "range": "120 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -17968,6 +19436,13 @@
     "range": "120 feet",
     "duration": "2 hours",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -18026,6 +19501,13 @@
     "range": "Touch",
     "duration": "8 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "ranger",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -18084,6 +19566,12 @@
     "range": "Self",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -18138,6 +19626,11 @@
     "range": "30 feet",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -18188,6 +19681,13 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -18248,6 +19748,12 @@
     "range": "120 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -18355,6 +19861,11 @@
     "range": "30 feet",
     "duration": "1 hour",
     "components": "V, S",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -18405,6 +19916,11 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -18455,6 +19971,15 @@
     "range": "60 feet",
     "duration": "24 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -18562,6 +20087,15 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -18628,6 +20162,13 @@
     "range": "150 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -18686,6 +20227,14 @@
     "range": "30 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -18781,6 +20330,14 @@
     "range": "60 feet",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -18843,6 +20400,12 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -18897,6 +20460,14 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -18961,6 +20532,14 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -19023,6 +20602,12 @@
     "range": "30 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -19148,6 +20733,14 @@
     "range": "10 feet",
     "duration": "1 hour",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -19210,6 +20803,13 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -19274,6 +20874,12 @@
     "range": "60 feet",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -19335,6 +20941,11 @@
     "range": "120 feet",
     "duration": "24 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -19436,6 +21047,11 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -19519,6 +21135,12 @@
     "range": "120 feet",
     "duration": "until dispelled",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -19573,6 +21195,12 @@
     "range": "500 miles",
     "duration": "1 day",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -19627,6 +21255,15 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -19693,6 +21330,15 @@
     "range": "Touch",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "paladin",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [],
@@ -19759,6 +21405,14 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -19823,6 +21477,13 @@
     "range": "10 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "cleric",
+      "druid",
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -19881,6 +21542,13 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -19939,6 +21607,12 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [],
@@ -19993,6 +21667,12 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -20080,6 +21760,12 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -20217,6 +21903,13 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -20275,6 +21968,11 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -20325,6 +22023,14 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "paladin",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -20387,6 +22093,11 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -20437,6 +22148,12 @@
     "range": "Touch",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -20491,6 +22208,12 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -20545,6 +22268,13 @@
     "range": "100 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -20603,6 +22333,14 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "paladin",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -20665,6 +22403,11 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -20715,6 +22458,11 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -20798,6 +22546,11 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [],
@@ -20848,6 +22601,12 @@
     "range": "120 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -20975,6 +22734,15 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -21041,6 +22809,11 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -21174,6 +22947,11 @@
     "range": "Touch",
     "duration": "until dispelled",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -21224,6 +23002,13 @@
     "range": "Self",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -21282,6 +23067,13 @@
     "range": "30 feet",
     "duration": "8 hours",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -21340,6 +23132,13 @@
     "range": "Unlimited",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -21398,6 +23197,11 @@
     "range": "Touch",
     "duration": "until dispelled",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -21448,6 +23252,12 @@
     "range": "Self",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -21502,6 +23312,13 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -21633,6 +23450,12 @@
     "range": "Self",
     "duration": "1 round",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -21687,6 +23510,12 @@
     "range": "60 feet",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -21741,6 +23570,11 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -21824,6 +23658,11 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "paladin"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -21947,6 +23786,12 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -22034,6 +23879,13 @@
     "range": "120 feet",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": true,
+    "classes": [
+      "bard",
+      "cleric",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -22094,6 +23946,13 @@
     "range": "60 feet",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -22152,6 +24011,11 @@
     "range": "Touch",
     "duration": "until dispelled",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -22202,6 +24066,13 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -22260,6 +24131,13 @@
     "range": "150 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -22318,6 +24196,13 @@
     "range": "120 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -22376,6 +24261,11 @@
     "range": "120 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -22457,6 +24347,12 @@
     "range": "15 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -22542,6 +24438,14 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "bard",
+      "druid",
+      "ranger",
+      "warlock"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -22604,6 +24508,13 @@
     "range": "10 feet",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -22662,6 +24573,13 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -22720,6 +24638,13 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -22849,6 +24774,12 @@
     "range": "150 feet",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -22905,6 +24836,11 @@
     "range": "Self",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -23019,6 +24955,11 @@
     "range": "60 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -23142,6 +25083,12 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -23229,6 +25176,13 @@
     "range": "90 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -23287,6 +25241,13 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -23345,6 +25306,14 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -23409,6 +25378,11 @@
     "range": "1 mile",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -23461,6 +25435,14 @@
     "range": "30 feet",
     "duration": "8 hours",
     "components": "V, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -23523,6 +25505,11 @@
     "range": "60 feet",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -23614,6 +25601,14 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -23678,6 +25673,14 @@
     "range": "150 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -23742,6 +25745,14 @@
     "range": "Touch",
     "duration": "until dispelled or triggered",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "druid",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -23804,6 +25815,12 @@
     "range": "60 feet",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -23858,6 +25875,12 @@
     "range": "30 feet",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -23912,6 +25935,13 @@
     "range": "10 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -23970,6 +26000,14 @@
     "range": "10 feet",
     "duration": "1 round",
     "components": "V, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -24032,6 +26070,11 @@
     "range": "30 feet",
     "duration": "1 minute",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -24082,6 +26125,14 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -24227,6 +26278,12 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -24281,6 +26338,12 @@
     "range": "Self",
     "duration": "8 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "bard",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -24335,6 +26398,15 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -24401,6 +26473,11 @@
     "range": "10 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -24451,6 +26528,12 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -24505,6 +26588,13 @@
     "range": "30 feet",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -24563,6 +26653,12 @@
     "range": "Touch",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -24617,6 +26713,15 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -24683,6 +26788,14 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -24778,6 +26891,11 @@
     "range": "1 mile",
     "duration": "6 rounds",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -24830,6 +26948,13 @@
     "range": "60 feet",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "bard",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -24888,6 +27013,13 @@
     "range": "Self",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -25009,6 +27141,11 @@
     "range": "60 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard"
+    ],
     "data": {
       "attack_roll": true,
       "casting_options": [
@@ -25092,6 +27229,12 @@
     "range": "150 feet",
     "duration": "instantaneous",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -25199,6 +27342,13 @@
     "range": "120 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -25310,6 +27460,11 @@
     "range": "120 feet",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -25360,6 +27515,11 @@
     "range": "120 feet",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -25445,6 +27605,13 @@
     "range": "120 feet",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -25505,6 +27672,11 @@
     "range": "120 feet",
     "duration": "10 minutes",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [
@@ -25589,6 +27761,12 @@
     "range": "Touch",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric",
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -25643,6 +27821,14 @@
     "range": "30 feet",
     "duration": "24 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "druid",
+      "ranger",
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -25705,6 +27891,14 @@
     "range": "30 feet",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": true,
+    "classes": [
+      "cleric",
+      "druid",
+      "ranger",
+      "sorcerer"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -25767,6 +27961,12 @@
     "range": "60 feet",
     "duration": "1 hour",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -25823,6 +28023,12 @@
     "range": "120 feet",
     "duration": "1 minute",
     "components": "V, S",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "warlock",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -25879,6 +28085,11 @@
     "range": "30 feet",
     "duration": "8 hours",
     "components": "V, S, M",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "druid"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -25931,6 +28142,12 @@
     "range": "120 feet",
     "duration": "1 minute",
     "components": "V, S, M",
+    "concentration": true,
+    "ritual": false,
+    "classes": [
+      "druid",
+      "ranger"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -25987,6 +28204,12 @@
     "range": "Self",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "sorcerer",
+      "wizard"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -26043,6 +28266,11 @@
     "range": "5 feet",
     "duration": "instantaneous",
     "components": "V",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "cleric"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
@@ -26093,6 +28321,13 @@
     "range": "60 feet",
     "duration": "10 minutes",
     "components": "V, S",
+    "concentration": false,
+    "ritual": false,
+    "classes": [
+      "bard",
+      "cleric",
+      "paladin"
+    ],
     "data": {
       "attack_roll": false,
       "casting_options": [],
