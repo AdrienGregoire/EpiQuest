@@ -1,0 +1,85 @@
+/*
+** EPITECH PROJECT, 2026
+** App.kt
+** File description:
+** Root Compose Multiplatform application
+*/
+
+package com.epiquest.mobile
+
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material3.CircularProgressIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import com.epiquest.mobile.api.ApiClient
+import com.epiquest.mobile.api.AuthRepository
+import com.epiquest.mobile.auth.AuthController
+import com.epiquest.mobile.auth.AuthUiState
+import com.epiquest.mobile.ui.HomeScreen
+import com.epiquest.mobile.ui.LoginScreen
+import com.epiquest.mobile.ui.RegisterScreen
+
+@Composable
+fun App() {
+    val scope = rememberCoroutineScope()
+    val controller = remember(scope) {
+        val client = ApiClient()
+        val repo = AuthRepository(client)
+        AuthController(repo, scope)
+    }
+
+    var showRegister by remember { mutableStateOf(false) }
+
+    LaunchedEffect(controller) {
+        controller.checkSession()
+    }
+
+    MaterialTheme {
+        when (val state = controller.uiState) {
+            AuthUiState.Loading -> {
+                Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    CircularProgressIndicator()
+                }
+            }
+            AuthUiState.Unauthenticated -> {
+                if (showRegister) {
+                    RegisterScreen(
+                        isSubmitting = controller.isSubmitting,
+                        errorMessage = controller.errorMessage,
+                        onRegister = controller::register,
+                        onNavigateToLogin = {
+                            controller.clearError()
+                            showRegister = false
+                        },
+                    )
+                } else {
+                    LoginScreen(
+                        isSubmitting = controller.isSubmitting,
+                        errorMessage = controller.errorMessage,
+                        onLogin = controller::login,
+                        onNavigateToRegister = {
+                            controller.clearError()
+                            showRegister = true
+                        },
+                    )
+                }
+            }
+            is AuthUiState.Authenticated -> {
+                HomeScreen(
+                    user = state.user,
+                    isSubmitting = controller.isSubmitting,
+                    onLogout = controller::logout,
+                )
+            }
+        }
+    }
+}
