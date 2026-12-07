@@ -37,6 +37,7 @@ nav:
     - Backend API: developer/api.md
     - Maps and vision: developer/maps.md
     - Rules engine: project/rules.md
+    - Generic effect format: project/effects.md
     - Database Schema: project/database/Schema.md
     - SRD importer: project/srd/IMPORTER.md
     - Benchmarks:
@@ -45,6 +46,8 @@ nav:
   - Developer:
     - Introduction: developer/introduction.md
     - Build and run: developer/build.md
+  - Decisions:
+    - ADR 0001 Generic effect format: project/decisions/0001-generic-effect-format.md
   - Project Information:
     - Attribution: ATTRIBUTION.md
     - Changelog: CHANGELOG.md

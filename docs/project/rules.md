@@ -20,7 +20,7 @@ An action's structured description is expected to cover:
   modifiers, and half damage where applicable;
 - duration and whether concentration is required.
 
-The exact data schema remains to be designed and documented. Unusual or unsupported effects must remain available for the game master to handle manually rather than being silently misinterpreted.
+This schema is defined in the [generic effect format](effects.md) (see also [ADR 0001](decisions/0001-generic-effect-format.md)). Unusual or unsupported effects must remain available for the game master to handle manually rather than being silently misinterpreted.
 
 ### The server is authoritative
 
@@ -56,7 +56,7 @@ The brief additionally calls out concentration, death saving throws, and tempora
 | SRD character data | The importer includes class and subclass data, backgrounds, species, and class progression data through level 5. Having this data in the database does not itself validate a character or apply level-up rules. |
 | `crates/dice` | Implements dice-expression parsing, rolling, and probability analysis. This is a dice engine, not a character or combat rules engine. |
 | `crates/api` | Exposes account, campaign, map, dice-roll, and dice-probability operations. It does not expose character-creation, level-up, encounter, or combat-resolution operations. |
-| `crates/rules` | Workspace placeholder; it currently contains no rules-engine implementation. |
+| `crates/rules` | Defines and validates the [generic effect format](effects.md) (actions, targeting, resolution, effects, formulas) with tested examples. It does not resolve actions yet. |
 
 Consequently, character choice validation, derived-stat calculation, level-up processing, encounter difficulty, generic effect interpretation, combat previews and cancellation, and a combat journal are not implemented by this repository. Database tables for characters, encounters, and combats are persistence foundations; they do not imply those gameplay workflows exist.
 
