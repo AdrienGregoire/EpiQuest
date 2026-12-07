@@ -167,6 +167,57 @@ pub struct MapCellEntry {
     pub cell: MapCell,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum MapEdgeOrientation {
+    Horizontal,
+    Vertical,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum DoorState {
+    Open,
+    #[default]
+    Closed,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "kind", rename_all = "lowercase")]
+pub enum MapEdge {
+    Wall,
+    Door {
+        #[serde(default)]
+        state: DoorState,
+    },
+}
+
+impl MapEdge {
+    #[must_use]
+    pub fn blocks_movement(self) -> bool {
+        !matches!(
+            self,
+            MapEdge::Door {
+                state: DoorState::Open
+            }
+        )
+    }
+
+    #[must_use]
+    pub fn blocks_sight(self) -> bool {
+        self.blocks_movement()
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MapEdgeEntry {
+    pub x: i32,
+    pub y: i32,
+    pub orientation: MapEdgeOrientation,
+    #[serde(flatten)]
+    pub edge: MapEdge,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct CreateMapRequest {
     pub name: String,
@@ -181,6 +232,7 @@ pub struct UpdateMapRequest {
     pub name: Option<String>,
     pub background_url: Option<String>,
     pub cells: Option<Vec<MapCellEntry>>,
+    pub walls: Option<Vec<MapEdgeEntry>>,
 }
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
@@ -206,6 +258,7 @@ pub struct MapResponse {
     pub grid_size: i32,
     pub background_url: Option<String>,
     pub cells: Vec<MapCellEntry>,
+    pub walls: Vec<MapEdgeEntry>,
     pub created_at: DateTime<chrono::Utc>,
     pub updated_at: DateTime<chrono::Utc>,
 }
@@ -296,5 +349,56 @@ mod tests {
         assert_eq!((entry.x, entry.y, entry.cell.terrain), (2, 3, 4));
         assert!(entry.cell.blocks_movement);
         assert!(!entry.cell.blocks_sight);
+    }
+
+    #[test]
+    fn test_map_edge_entries_use_flat_wall_and_door_shapes() {
+        let wall: MapEdgeEntry =
+            serde_json::from_str(r#"{"x":2,"y":3,"orientation":"vertical","kind":"wall"}"#)
+                .unwrap();
+        let closed_door: MapEdgeEntry =
+            serde_json::from_str(r#"{"x":2,"y":3,"orientation":"vertical","kind":"door"}"#)
+                .unwrap();
+        let open_door: MapEdgeEntry = serde_json::from_str(
+            r#"{"x":2,"y":3,"orientation":"vertical","kind":"door","state":"open"}"#,
+        )
+        .unwrap();
+
+        assert_eq!(wall.edge, MapEdge::Wall);
+        assert_eq!(
+            closed_door.edge,
+            MapEdge::Door {
+                state: DoorState::Closed
+            }
+        );
+        assert_eq!(
+            open_door.edge,
+            MapEdge::Door {
+                state: DoorState::Open
+            }
+        );
+        assert!(
+            serde_json::from_str::<MapEdgeEntry>(
+                r#"{"x":2,"y":3,"orientation":"vertical","kind":"window"}"#
+            )
+            .is_err()
+        );
+    }
+
+    #[test]
+    fn test_open_doors_do_not_block_but_walls_and_closed_doors_do() {
+        let open_door = MapEdge::Door {
+            state: DoorState::Open,
+        };
+        let closed_door = MapEdge::Door {
+            state: DoorState::Closed,
+        };
+
+        assert!(!open_door.blocks_movement());
+        assert!(!open_door.blocks_sight());
+        assert!(MapEdge::Wall.blocks_movement());
+        assert!(MapEdge::Wall.blocks_sight());
+        assert!(closed_door.blocks_movement());
+        assert!(closed_door.blocks_sight());
     }
 }

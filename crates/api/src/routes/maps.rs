@@ -119,7 +119,11 @@ pub async fn update_map(
     Path((_, map_id)): Path<(String, String)>,
     Json(payload): Json<UpdateMapRequest>,
 ) -> Result<Json<MapResponse>, AppError> {
-    if payload.name.is_none() && payload.background_url.is_none() && payload.cells.is_none() {
+    if payload.name.is_none()
+        && payload.background_url.is_none()
+        && payload.cells.is_none()
+        && payload.walls.is_none()
+    {
         return Err(AppError::Validation("Nothing to update".to_string()));
     }
     let current = find_map(&pool, ctx.campaign.id, &map_id).await?;
@@ -137,6 +141,20 @@ pub async fn update_map(
                 .map_err(|e| AppError::Validation(e.to_string()))
         })
         .transpose()?;
+    let walls = payload
+        .walls
+        .map(|entries| {
+            MapGrid::from_map_data(
+                current.width,
+                current.height,
+                current.grid_size,
+                &[],
+                &entries,
+            )
+            .map(|grid| grid.to_edge_entries())
+            .map_err(|e| AppError::Validation(e.to_string()))
+        })
+        .transpose()?;
     let updated = Map::update(
         &pool,
         ctx.campaign.id,
@@ -144,6 +162,7 @@ pub async fn update_map(
         name.as_deref(),
         background_url.as_deref(),
         cells.as_deref(),
+        walls.as_deref(),
     )
     .await?
     .ok_or_else(|| AppError::NotFound("Map not found".to_string()))?;

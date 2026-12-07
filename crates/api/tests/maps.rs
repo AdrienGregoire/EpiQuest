@@ -50,6 +50,7 @@ async fn test_create_map_applies_defaults_and_trims_name() {
     assert_eq!(map["campaign_id"], campaign_id.as_str());
     assert_eq!(map["grid_size"], 70);
     assert_eq!(map["cells"], json!([]));
+    assert_eq!(map["walls"], json!([]));
 }
 
 #[tokio::test]
@@ -140,12 +141,119 @@ async fn test_update_map_cells_name_and_background() {
     assert_eq!(updated["background_url"], "https://cdn.test/crypt.png");
     assert_eq!(updated["cells"].as_array().unwrap().len(), 1);
     assert_eq!(updated["cells"][0]["blocks_sight"], true);
+    assert_eq!(updated["walls"], json!([]));
 
     let cleared = json!({ "background_url": "" });
     let response = call(&app, "PATCH", &uri, Some(cleared), Some(&token)).await;
     let body = json_body(response).await;
     assert!(body["background_url"].is_null());
     assert_eq!(body["cells"].as_array().unwrap().len(), 1);
+}
+
+#[tokio::test]
+async fn test_update_map_walls_and_doors() {
+    let app = create_app(setup_test_pool().await);
+    let token = register_and_login(&app).await;
+    let campaign_id = create_campaign(&app, &token).await;
+    let map = create_map(&app, &token, &campaign_id).await;
+    let uri = map_uri(&campaign_id, &map);
+    let walls = json!([
+        { "x": 1, "y": 0, "orientation": "vertical", "kind": "wall" },
+        { "x": 0, "y": 1, "orientation": "horizontal", "kind": "door", "state": "closed" }
+    ]);
+
+    let updated = call(
+        &app,
+        "PATCH",
+        &uri,
+        Some(json!({
+            "cells": [{ "x": 1, "y": 1, "terrain": 2 }],
+            "walls": walls
+        })),
+        Some(&token),
+    )
+    .await;
+
+    assert_eq!(updated.status(), StatusCode::OK);
+    let body = json_body(updated).await;
+    assert_eq!(body["walls"].as_array().unwrap().len(), 2);
+    assert_eq!(
+        body["walls"],
+        json!([
+            {
+                "x": 0,
+                "y": 1,
+                "orientation": "horizontal",
+                "kind": "door",
+                "state": "closed"
+            },
+            { "x": 1, "y": 0, "orientation": "vertical", "kind": "wall" }
+        ])
+    );
+    assert_eq!(body["cells"][0]["terrain"], 2);
+
+    let updated_cells = call(
+        &app,
+        "PATCH",
+        &uri,
+        Some(json!({ "cells": [{ "x": 2, "y": 2, "terrain": 3 }] })),
+        Some(&token),
+    )
+    .await;
+    assert_eq!(updated_cells.status(), StatusCode::OK);
+    let body = json_body(updated_cells).await;
+    assert_eq!(body["walls"].as_array().unwrap().len(), 2);
+    assert_eq!(body["cells"][0]["terrain"], 3);
+
+    let opened = call(
+        &app,
+        "PATCH",
+        &uri,
+        Some(json!({
+            "walls": [
+                { "x": 0, "y": 1, "orientation": "horizontal", "kind": "door", "state": "open" }
+            ]
+        })),
+        Some(&token),
+    )
+    .await;
+
+    assert_eq!(opened.status(), StatusCode::OK);
+    let body = json_body(opened).await;
+    assert_eq!(
+        body["walls"],
+        json!([
+            { "x": 0, "y": 1, "orientation": "horizontal", "kind": "door", "state": "open" }
+        ])
+    );
+    assert_eq!(body["cells"][0]["terrain"], 3);
+}
+
+#[tokio::test]
+async fn test_update_map_rejects_wall_edges_outside_map() {
+    let app = create_app(setup_test_pool().await);
+    let token = register_and_login(&app).await;
+    let campaign_id = create_campaign(&app, &token).await;
+    let map = create_map(&app, &token, &campaign_id).await;
+    let uri = map_uri(&campaign_id, &map);
+    let outside = json!({
+        "walls": [
+            { "x": 10, "y": 0, "orientation": "horizontal", "kind": "wall" }
+        ]
+    });
+
+    let response = call(&app, "PATCH", &uri, Some(outside), Some(&token)).await;
+
+    assert_eq!(response.status(), StatusCode::UNPROCESSABLE_ENTITY);
+
+    let unknown_kind = json!({
+        "walls": [
+            { "x": 0, "y": 0, "orientation": "vertical", "kind": "window" }
+        ]
+    });
+    let response = call(&app, "PATCH", &uri, Some(unknown_kind), Some(&token)).await;
+
+    assert_eq!(response.status(), StatusCode::UNPROCESSABLE_ENTITY);
 }
 
 #[tokio::test]

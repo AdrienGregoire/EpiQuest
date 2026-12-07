@@ -7,7 +7,7 @@
 
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use shared::{MapCellEntry, MapResponse, MapSummary};
+use shared::{MapCellEntry, MapEdgeEntry, MapResponse, MapSummary};
 use sqlx::{FromRow, PgPool, types::Json};
 use uuid::Uuid;
 
@@ -17,6 +17,8 @@ use crate::grid::{GridError, MapGrid};
 pub struct MapData {
     #[serde(default)]
     pub cells: Vec<MapCellEntry>,
+    #[serde(default)]
+    pub walls: Vec<MapEdgeEntry>,
 }
 
 #[derive(Debug, Clone, FromRow)]
@@ -105,6 +107,7 @@ impl Map {
         name: Option<&str>,
         background_url: Option<&str>,
         cells: Option<&[MapCellEntry]>,
+        walls: Option<&[MapEdgeEntry]>,
     ) -> Result<Option<Map>, sqlx::Error> {
         sqlx::query_as::<_, Map>(
             r#"
@@ -116,8 +119,11 @@ impl Map {
                     ELSE $4::text
                 END,
                 data = CASE
-                    WHEN $5::jsonb IS NULL THEN data
-                    ELSE jsonb_set(data, '{cells}', $5::jsonb)
+                    WHEN $5::jsonb IS NOT NULL AND $6::jsonb IS NOT NULL
+                        THEN jsonb_set(jsonb_set(data, '{cells}', $5::jsonb), '{walls}', $6::jsonb)
+                    WHEN $5::jsonb IS NOT NULL THEN jsonb_set(data, '{cells}', $5::jsonb)
+                    WHEN $6::jsonb IS NOT NULL THEN jsonb_set(data, '{walls}', $6::jsonb)
+                    ELSE data
                 END,
                 updated_at = NOW()
             WHERE id = $1 AND campaign_id = $2
@@ -130,6 +136,7 @@ impl Map {
         .bind(name)
         .bind(background_url)
         .bind(cells.map(Json))
+        .bind(walls.map(Json))
         .fetch_optional(pool)
         .await
     }
@@ -145,7 +152,13 @@ impl Map {
     }
 
     pub fn grid(&self) -> Result<MapGrid, GridError> {
-        MapGrid::from_entries(self.width, self.height, self.grid_size, &self.data.0.cells)
+        MapGrid::from_map_data(
+            self.width,
+            self.height,
+            self.grid_size,
+            &self.data.0.cells,
+            &self.data.0.walls,
+        )
     }
 }
 
@@ -176,6 +189,7 @@ impl From<Map> for MapResponse {
             grid_size: map.grid_size,
             background_url: map.background_url,
             cells: map.data.0.cells,
+            walls: map.data.0.walls,
             created_at: map.created_at,
             updated_at: map.updated_at,
         }
@@ -214,7 +228,7 @@ mod tests {
     fn test_unknown_keys_in_data_are_ignored() {
         let map = map_with(serde_json::json!({
             "cells": [{ "x": 1, "y": 1, "blocks_sight": true }],
-            "walls": [[0, 0, "E"]]
+            "future_property": [[0, 0, "E"]]
         }));
         let cell = map.grid().unwrap().cell(crate::grid::Point { x: 1, y: 1 });
 
@@ -225,6 +239,7 @@ mod tests {
                 ..MapCell::default()
             })
         );
+        assert!(map.data.0.walls.is_empty());
     }
 
     #[test]
