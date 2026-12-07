@@ -141,6 +141,8 @@ impl Open5eClient {
             conditions: normalize::conditions(&conditions, document)?,
             feats,
             rules: normalize::rules(&rulesets, document)?,
+            // Filled by `mapper::map_snapshot`, which needs the overrides.
+            actions: Vec::new(),
         })
     }
 }

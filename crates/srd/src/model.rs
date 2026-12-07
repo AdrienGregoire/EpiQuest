@@ -9,7 +9,7 @@ use serde::{Deserialize, Serialize};
 use serde_json::Value;
 use std::collections::{BTreeMap, HashSet};
 
-pub const FORMAT_VERSION: u32 = 3;
+pub const FORMAT_VERSION: u32 = 4;
 
 pub const MAX_LEVEL: i16 = 5;
 
@@ -236,6 +236,36 @@ pub struct Rule {
     pub description: String,
 }
 
+/// How much of an SRD entry the mapper could express in the effect format.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Coverage {
+    /// Every mechanic of the text is in `action`.
+    Full,
+    /// `action` is usable but some of the text is not modelled (see `notes`):
+    /// the GM completes it during play.
+    Partial,
+    /// Nothing the engine can resolve: description only, handled by the GM.
+    Manual,
+    /// Written or corrected by hand in `data/srd/overrides/`.
+    Curated,
+}
+
+/// A spell, weapon or monster action converted to the generic effect format.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+pub struct MappedAction {
+    /// `spell:fireball`, `weapon:dagger:thrown`, `monster:goblin-warrior:scimitar`.
+    pub slug: String,
+    pub source_kind: rules::effect::SourceKind,
+    pub source_slug: String,
+    pub name: String,
+    pub coverage: Coverage,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub notes: Vec<String>,
+    /// `None` when coverage is `manual`.
+    pub action: Option<rules::Action>,
+}
+
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct FileEntry {
     pub count: usize,
@@ -268,6 +298,7 @@ pub struct Snapshot {
     pub conditions: Vec<Condition>,
     pub feats: Vec<Feat>,
     pub rules: Vec<Rule>,
+    pub actions: Vec<MappedAction>,
 }
 
 fn check_slugs<'a>(
@@ -472,10 +503,50 @@ impl Snapshot {
         self.validate_classes(&items, &mut errors);
         self.validate_origins(&items, &mut errors);
         self.validate_catalog(&mut errors);
+        self.validate_actions(&mut errors);
         if errors.is_empty() {
             Ok(())
         } else {
             Err(errors)
+        }
+    }
+
+    fn validate_actions(&self, errors: &mut Vec<String>) {
+        use rules::effect::SourceKind;
+
+        let spells: HashSet<&str> = self.spells.iter().map(|s| s.slug.as_str()).collect();
+        let items: HashSet<&str> = self.items.iter().map(|i| i.slug.as_str()).collect();
+        let monsters: HashSet<&str> = self.monsters.iter().map(|m| m.slug.as_str()).collect();
+        let mut seen = HashSet::new();
+
+        for a in &self.actions {
+            let owner = format!("action '{}'", a.slug);
+            let source_exists = match a.source_kind {
+                SourceKind::Spell => spells.contains(a.source_slug.as_str()),
+                SourceKind::Weapon | SourceKind::Item => items.contains(a.source_slug.as_str()),
+                SourceKind::Monster => monsters.contains(a.source_slug.as_str()),
+                SourceKind::Feature => true,
+            };
+
+            if !seen.insert(a.slug.as_str()) || a.slug.len() > 200 || a.name.len() > 150 {
+                errors.push(format!("{owner}: duplicate or too long slug/name"));
+            }
+            if !source_exists {
+                errors.push(format!("{owner}: unknown source '{}'", a.source_slug));
+            }
+            match (&a.action, a.coverage) {
+                (None, Coverage::Manual) => {}
+                (None, _) | (Some(_), Coverage::Manual) => {
+                    errors.push(format!("{owner}: action must be empty exactly when manual"))
+                }
+                (Some(action), _) => {
+                    if let Err(errs) = action.validate() {
+                        for e in errs {
+                            errors.push(format!("{owner}: {e}"));
+                        }
+                    }
+                }
+            }
         }
     }
 

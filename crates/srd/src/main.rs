@@ -7,7 +7,7 @@
 
 use sqlx::postgres::PgPoolOptions;
 use srd::open5e::{DEFAULT_BASE_URL, Open5eClient};
-use srd::{ImportOptions, ImportOutcome, KindReport, snapshot};
+use srd::{ImportOptions, ImportOutcome, KindReport, mapper, snapshot};
 use std::collections::BTreeMap;
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -22,6 +22,7 @@ Commands:
   fetch    Download from Open5e and write a snapshot      (network)
   verify   Check snapshot checksums and content            (offline)
   import   Import the snapshot into PostgreSQL             (offline)
+  map      Re-map spells, weapons, monster actions to effects (offline)
   rehash   Recompute manifest after hand-editing SRD files (offline)
   status   Show last imported checksum vs snapshot         (offline)
 
@@ -29,6 +30,7 @@ Options:
   --document <key>   SRD document key        [default: srd-2024]
   --dir <path>       Snapshot directory      [default: data/srd/<document>]
   --base-url <url>   Open5e API base URL     [default: https://api.open5e.com/v2]
+  --overrides <path> Hand-written actions    [default: data/srd/overrides/<document>/actions]
   --force            import: re-run even if this checksum is already imported
   --dry-run          import: run in a transaction, then roll back
 
@@ -39,6 +41,7 @@ struct Args {
     document: String,
     dir: PathBuf,
     base_url: String,
+    overrides: PathBuf,
     options: ImportOptions,
 }
 
@@ -47,6 +50,7 @@ fn parse_args() -> Result<Args, String> {
     let command = argv.next().ok_or("missing command")?;
     let mut document = DEFAULT_DOCUMENT.to_string();
     let mut dir = None;
+    let mut overrides = None;
     let mut base_url = DEFAULT_BASE_URL.to_string();
     let mut options = ImportOptions::default();
 
@@ -57,20 +61,48 @@ fn parse_args() -> Result<Args, String> {
             "--document" => document = value()?,
             "--dir" => dir = Some(PathBuf::from(value()?)),
             "--base-url" => base_url = value()?,
+            "--overrides" => overrides = Some(PathBuf::from(value()?)),
             "--force" => options.force = true,
             "--dry-run" => options.dry_run = true,
             other => return Err(format!("unknown option '{other}'")),
         }
     }
     let dir = dir.unwrap_or_else(|| PathBuf::from(DEFAULT_ROOT).join(&document));
+    let overrides = overrides.unwrap_or_else(|| {
+        PathBuf::from(DEFAULT_ROOT)
+            .join("overrides")
+            .join(&document)
+            .join("actions")
+    });
 
     Ok(Args {
         command,
         document,
         dir,
         base_url,
+        overrides,
         options,
     })
+}
+
+fn print_coverage(actions: &[srd::model::MappedAction]) {
+    use srd::model::Coverage;
+
+    println!(
+        "{:<10} {:>6} {:>8} {:>7} {:>8} {:>6}",
+        "actions", "full", "partial", "manual", "curated", "total"
+    );
+    for (kind, counts) in mapper::coverage_report(actions) {
+        let n = |c: Coverage| counts.get(&c).copied().unwrap_or(0);
+        println!(
+            "{kind:<10} {:>6} {:>8} {:>7} {:>8} {:>6}",
+            n(Coverage::Full),
+            n(Coverage::Partial),
+            n(Coverage::Manual),
+            n(Coverage::Curated),
+            counts.values().sum::<usize>()
+        );
+    }
 }
 
 fn print_reports(reports: &BTreeMap<String, KindReport>) {
@@ -101,8 +133,10 @@ async fn run(args: Args) -> Result<(), Box<dyn std::error::Error>> {
     match args.command.as_str() {
         "fetch" => {
             let client = Open5eClient::new(&args.base_url)?;
-            let fetched = client.fetch_snapshot(&args.document).await?;
+            let mut fetched = client.fetch_snapshot(&args.document).await?;
 
+            fetched.actions =
+                mapper::map_snapshot(&fetched, &mapper::overrides::load(&args.overrides)?)?;
             fetched.validate().map_err(srd::SrdError::Validation)?;
             let manifest = snapshot::write(&fetched, &args.dir)?;
             println!("snapshot {} -> {}", manifest.checksum, args.dir.display());
@@ -116,6 +150,16 @@ async fn run(args: Args) -> Result<(), Box<dyn std::error::Error>> {
                     println!("  - {line}");
                 }
             }
+            print_coverage(&fetched.actions);
+        }
+        "map" => {
+            let mut snap = snapshot::read(&args.dir)?;
+
+            snap.actions = mapper::map_snapshot(&snap, &mapper::overrides::load(&args.overrides)?)?;
+            snap.validate().map_err(srd::SrdError::Validation)?;
+            let manifest = snapshot::write(&snap, &args.dir)?;
+            println!("snapshot {} -> {}", manifest.checksum, args.dir.display());
+            print_coverage(&snap.actions);
         }
         "verify" => {
             let snap = snapshot::read(&args.dir)?;
