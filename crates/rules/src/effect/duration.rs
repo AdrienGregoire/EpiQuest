@@ -11,18 +11,10 @@ use serde::{Deserialize, Serialize};
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Duration {
     Instantaneous,
-    Rounds {
-        count: u32,
-    },
-    Minutes {
-        count: u32,
-    },
-    Hours {
-        count: u32,
-    },
-    UntilRest {
-        rest: Rest,
-    },
+    Rounds { count: u32 },
+    Minutes { count: u32 },
+    Hours { count: u32 },
+    UntilRest { rest: Rest },
     UntilDispelled,
     Special,
 }

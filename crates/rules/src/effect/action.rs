@@ -53,7 +53,9 @@ fn one() -> u32 {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Cost {
-    SpellSlot { level: u8 },
+    SpellSlot {
+        level: u8,
+    },
     Uses {
         resource: String,
         #[serde(default = "one")]
@@ -73,7 +75,9 @@ pub enum AttackKind {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Resolution {
-    Automatic { effects: Vec<Effect> },
+    Automatic {
+        effects: Vec<Effect>,
+    },
     Attack {
         attack: AttackKind,
         bonus: Formula,

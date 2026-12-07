@@ -73,26 +73,12 @@ pub enum Targeting {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "shape", rename_all = "snake_case", deny_unknown_fields)]
 pub enum AreaShape {
-    Sphere {
-        radius_ft: u32,
-    },
-    Cone {
-        length_ft: u32,
-    },
-    Line {
-        length_ft: u32,
-        width_ft: u32,
-    },
-    Cube {
-        size_ft: u32,
-    },
-    Cylinder {
-        radius_ft: u32,
-        height_ft: u32,
-    },
-    Emanation {
-        distance_ft: u32,
-    },
+    Sphere { radius_ft: u32 },
+    Cone { length_ft: u32 },
+    Line { length_ft: u32, width_ft: u32 },
+    Cube { size_ft: u32 },
+    Cylinder { radius_ft: u32, height_ft: u32 },
+    Emanation { distance_ft: u32 },
 }
 
 impl AreaShape {

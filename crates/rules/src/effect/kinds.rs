@@ -73,9 +73,7 @@ impl ModifierTarget {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "kind", rename_all = "snake_case", deny_unknown_fields)]
 pub enum ModifierValue {
-    Bonus {
-        formula: Formula,
-    },
+    Bonus { formula: Formula },
     Advantage,
     Disadvantage,
 }
@@ -96,7 +94,7 @@ fn is_false(value: &bool) -> bool {
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(tag = "type", rename_all = "snake_case", deny_unknown_fields)]
 pub enum Effect {
-     Damage {
+    Damage {
         formula: Formula,
         damage_type: DamageType,
         #[serde(default, skip_serializing_if = "Option::is_none")]

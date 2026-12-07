@@ -5,7 +5,6 @@
  ** validate.rs
  */
 
-
 use super::action::{Action, Cost, EFFECT_FORMAT_VERSION, Resolution, SourceKind};
 use super::duration::Duration;
 use super::formula::Formula;
