@@ -276,6 +276,16 @@ impl Checker {
                         self.error(&path, "uses need a resource and an amount of at least 1");
                     }
                 }
+                Cost::Recharge { min_roll } => {
+                    if !(2..=6).contains(min_roll) {
+                        self.error(&path, "recharge min_roll must be between 2 and 6");
+                    }
+                }
+                Cost::PerDay { uses } => {
+                    if *uses == 0 {
+                        self.error(&path, "per_day uses must be at least 1");
+                    }
+                }
             }
         }
     }

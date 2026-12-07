@@ -41,6 +41,7 @@ pub enum Activation {
     Action,
     BonusAction,
     Reaction,
+    LegendaryAction,
     Free,
     Minute,
     Hour,
@@ -60,6 +61,12 @@ pub enum Cost {
         resource: String,
         #[serde(default = "one")]
         amount: u32,
+    },
+    Recharge {
+        min_roll: u8,
+    },
+    PerDay {
+        uses: u32,
     },
 }
 
