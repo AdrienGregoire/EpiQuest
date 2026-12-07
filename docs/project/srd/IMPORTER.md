@@ -1,7 +1,8 @@
 # SRD importer
 
 Fills the global catalog (`classes`, `class_levels`, `subclasses`, `backgrounds`,
-`species`, `spells`, `items`, `monsters`) from the SRD 5.2 (CC-BY-4.0, see `docs/ATTRIBUTION.md`).
+`species`, `spells`, `class_spells`, `items`, `monsters`, `conditions`, `feats`,
+`rules`) from the SRD 5.2 (CC-BY-4.0, see `docs/ATTRIBUTION.md`).
 
 ## Principle: two separate phases
 
@@ -15,7 +16,10 @@ Open5e v2 ──── srd-import fetch ────▶ data/srd/srd-2024/ ─�
                                       ├── species.json
                                       ├── spells.json
                                       ├── items.json
-                                      └── monsters.json
+                                      ├── monsters.json
+                                      ├── conditions.json
+                                      ├── feats.json
+                                      └── rules.json
 ```
 
 - **`fetch`** is the only command that touches the network. It normalizes
@@ -83,7 +87,8 @@ Any edit made without `rehash` is rejected by `verify` / `import` (checksum mism
   `document.key`: `magicitems` ignores `document__key` and returns SRD 5.1 entries.
 - Slug = Open5e key without the `<document>_` prefix (`srd-2024_fireball` → `fireball`).
 - Endpoints for character creation: `classes` (classes + subclasses), `backgrounds`, `species`.
-- Spells, items, monsters: `data` keeps the full Open5e entry, minus `key`, `document`, `crossreferences`.
+- Spells, items, monsters: `data` keeps the full Open5e entry, minus `key`, `document`, `crossreferences`;
+  the fields needed for queries are also real columns (see below).
 - Classes, subclasses, backgrounds, species: `data` is **our typed format**
   (`ClassData`, `SubclassData`, `BackgroundData`, `SpeciesData`), not the raw entry.
 - Species `speed` / `sizes` are parsed from the `SPEED` / `SIZE` traits.
@@ -115,6 +120,28 @@ Parsing lives in `crates/srd/src/creation.rs`:
   Generic lines (`Holy Symbol`, `Musical Instrument of your choice`) get `choices`.
 - `srd-import fetch` lists the lines that could not be linked. With SRD 5.2 there
   are 5, all missing from the Open5e catalog (`Spellbook`, `Arcane Focus (orb)`…).
+
+## Spells, magic items, monsters, conditions, feats, rules
+
+| Data | Source in Open5e | Result |
+|------|------------------|--------|
+| Spell lists | spell `classes` | `class_spells` (8 classes, e.g. 218 Wizard spells) |
+| Concentration / ritual | spell flags | `spells.concentration`, `spells.ritual` |
+| Magic items | `magicitems` (760, including variants such as `+1 Longsword`) | `items` with `is_magic`, `rarity`, `requires_attunement` |
+| Monster stats | `armor_class`, `hit_points`, `hit_dice`, `experience_points` | `monsters` columns (full stat block stays in `data`) |
+| Conditions | `conditions` of the **`core`** document, description of `srd-2024` | `conditions` (15) |
+| Feats | `feats` | `feats` (17), linked from `backgrounds.data.feat_slug` |
+| Rules glossary | `rulesets` and their nested `rules` | `rules` (11 chapters, 67 sections) |
+
+- Conditions are not attached to `srd-2024` in Open5e: they belong to its `core`
+  document with one description per source. Only those with a `srd-2024`
+  description are kept.
+- Rule order uses the position in the list, because Open5e `index` values are
+  not unique (`Exploration` has two sections with index 3).
+- `class_spells` follows the same rule as `class_levels`: rewritten for a spell
+  only when the spell changed (or on `--force`).
+- Validation rejects a spell referencing an unknown class, a background
+  referencing an unknown feat and attunement on a mundane item.
 
 ## Known limits
 

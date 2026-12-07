@@ -1,0 +1,20 @@
+{
+  "format_version": 1,
+  "name": "Magic Missile",
+  "source": { "kind": "spell", "slug": "magic-missile", "spell_level": 1 },
+  "activation": "action",
+  "cost": [{ "kind": "spell_slot", "level": 1 }],
+  "range": { "kind": "feet", "normal": 120 },
+  "targeting": {
+    "kind": "multiple",
+    "count": 3,
+    "per_slot_level": 1,
+    "same_target_allowed": true
+  },
+  "resolution": {
+    "kind": "automatic",
+    "effects": [{ "type": "damage", "formula": "1d4 + 1", "damage_type": "force" }]
+  },
+  "duration": { "kind": "instantaneous" },
+  "description": "You create three glowing darts of magical force. Each dart strikes a creature of your choice that you can see within range."
+}

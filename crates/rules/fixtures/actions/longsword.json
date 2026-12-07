@@ -1,0 +1,16 @@
+{
+  "format_version": 1,
+  "name": "Longsword",
+  "source": { "kind": "weapon", "slug": "longsword" },
+  "activation": "action",
+  "range": { "kind": "feet", "normal": 5 },
+  "targeting": { "kind": "single" },
+  "resolution": {
+    "kind": "attack",
+    "attack": "melee_weapon",
+    "bonus": "@prof + @str",
+    "on_hit": [{ "type": "damage", "formula": "1d8 + @str", "damage_type": "slashing" }]
+  },
+  "duration": { "kind": "instantaneous" },
+  "description": "Melee weapon attack with a longsword (Versatile: 1d10 with two hands)."
+}

@@ -1,0 +1,18 @@
+{
+  "format_version": 1,
+  "name": "Fire Bolt",
+  "source": { "kind": "spell", "slug": "fire-bolt", "spell_level": 0 },
+  "activation": "action",
+  "range": { "kind": "feet", "normal": 120 },
+  "targeting": { "kind": "single" },
+  "resolution": {
+    "kind": "attack",
+    "attack": "ranged_spell",
+    "bonus": "@spell_attack",
+    "on_hit": [
+      { "type": "damage", "formula": "1d10", "damage_type": "fire", "cantrip_scaling": true }
+    ]
+  },
+  "duration": { "kind": "instantaneous" },
+  "description": "You hurl a mote of fire at a creature or an object within range."
+}

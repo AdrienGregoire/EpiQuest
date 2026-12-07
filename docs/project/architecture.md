@@ -13,7 +13,7 @@ The backend is a Cargo workspace under `crates/`:
 | `api` | Axum HTTP API, authentication, campaign and map routes, persistence models, and database migrations. |
 | `shared` | Request and response types shared by backend crates. |
 | `dice` | Dice notation and rolling logic used by the game. |
-| `rules` | Rules crate in the workspace; its implementation is currently minimal. |
+| `rules` | Rules engine; currently the [generic effect format](effects.md) for spells, attacks and features, and its validation. |
 | `srd` | `srd-import` command for fetching, verifying, and importing SRD snapshots. |
 
 The API uses Tokio for asynchronous execution and SQLx to connect to PostgreSQL. Database migrations are stored in `crates/api/migrations` and are applied when the API starts.
