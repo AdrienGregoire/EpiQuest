@@ -19,7 +19,8 @@ Open5e v2 ──── srd-import fetch ────▶ data/srd/srd-2024/ ─�
                                       ├── monsters.json
                                       ├── conditions.json
                                       ├── feats.json
-                                      └── rules.json
+                                      ├── rules.json
+                                      └── actions.json         (effect format, see MAPPER.md)
 ```
 
 - **`fetch`** is the only command that touches the network. It normalizes
@@ -38,6 +39,7 @@ cargo run -p srd -- import --dry-run # report what would change, then roll back
 cargo run -p srd -- import --force   # re-run even if checksum already imported
 cargo run -p srd -- status           # snapshot checksum vs last DB import
 cargo run -p srd -- rehash           # after hand-editing SRD files
+cargo run -p srd -- map              # re-map spells, weapons, monster actions (offline)
 ```
 
 Options: `--document srd-2024` (default), `--dir <path>`, `--base-url <url>`.
@@ -142,6 +144,12 @@ Parsing lives in `crates/srd/src/creation.rs`:
   only when the spell changed (or on `--force`).
 - Validation rejects a spell referencing an unknown class, a background
   referencing an unknown feat and attunement on a mundane item.
+
+## Actions in the effect format
+
+`fetch` and `map` convert spells, weapons and monster actions into the
+[generic effect format](../effects.md) (`actions.json`, table `srd_actions`).
+See the [SRD mapper](MAPPER.md).
 
 ## Known limits
 

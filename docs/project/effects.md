@@ -75,8 +75,8 @@ SRD data (the interface converts: 1 square = 5 ft = 1.5 m).
 | `format_version` | yes | `1`. Bumped on breaking changes of the format. |
 | `name` | yes | Display name. |
 | `source` | yes | `{ kind, slug?, spell_level? }`. `kind`: `spell`, `weapon`, `feature`, `item`, `monster`. `slug` points to the SRD catalog (`spells.slug`…). `spell_level` is required for spells (`0` = cantrip) and forbidden otherwise. |
-| `activation` | yes | `action`, `bonus_action`, `reaction`, `free`, `minute`, `hour`. |
-| `cost` | no | List of `{ "kind": "spell_slot", "level": 3 }` (minimum slot; a higher slot upcasts) or `{ "kind": "uses", "resource": "second-wind", "amount": 1 }`. |
+| `activation` | yes | `action`, `bonus_action`, `reaction`, `legendary_action`, `free`, `minute`, `hour`. |
+| `cost` | no | List of `{ "kind": "spell_slot", "level": 3 }` (minimum slot; a higher slot upcasts) `{ "kind": "uses", "resource": "second-wind", "amount": 1 }`, `{ "kind": "recharge", "min_roll": 5 }` (monster "Recharge 5-6") or `{ "kind": "per_day", "uses": 3 }` ("3/Day"). |
 | `range` | yes | `{ "kind": "self" }`, `touch`, `{ "kind": "feet", "normal": 80, "long": 320 }`, `sight`, `unlimited`. |
 | `targeting` | yes | See [Targeting](#targeting). |
 | `resolution` | yes | See [Resolution](#resolution). |
@@ -164,6 +164,7 @@ may reference variables of the creature using the action:
 | `@spell_mod` | Spellcasting ability modifier |
 | `@spell_attack` | Spell attack bonus (`@prof + @spell_mod`) |
 | `@spell_dc` | Spell save DC (`8 + @prof + @spell_mod`) |
+| `@finesse` | Higher of `@str` and `@dex` (Finesse weapons) |
 
 Examples: `"8d6"`, `"2d8 + @spell_mod"`, `"1d10 + @level"`, `"@prof + @str"`.
 Validation replaces each variable by `0` and parses the result with the dice
@@ -262,3 +263,6 @@ cases stay in `description` and are applied by the GM with a manual effect:
 
 See the [decision record](decisions/0001-generic-effect-format.md) for the
 reasons behind the main choices.
+
+The SRD entries are converted to this format by the
+[SRD mapper](srd/MAPPER.md).

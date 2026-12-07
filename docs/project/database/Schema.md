@@ -1,7 +1,7 @@
 # Field dictionary EpiQuest
 
 PostgreSQL schema documentation.
-Migrations: `crates/api/migrations/0001` → `0013`.
+Migrations: `crates/api/migrations/0001` → `0014`.
 
 ## Conventions
 | Rule | Detail |
@@ -404,6 +404,27 @@ Indexes: `spells_school_idx`, `items_is_magic_rarity_idx (is_magic, rarity)`, `m
 
 ---
 
+## SRD actions `0014`
+
+### `srd_actions` `0014`
+Spells, weapons and monster actions in the [generic effect format](../effects.md),
+produced by the [SRD mapper](../srd/MAPPER.md).
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID | PK | Identifier |
+| slug | VARCHAR(200) | UNIQUE NOT NULL | `spell:fireball`, `weapon:dagger:thrown`, `monster:goblin-warrior:scimitar` |
+| source_kind | VARCHAR(20) | NOT NULL | `spell`, `weapon`, `monster` |
+| source_slug | VARCHAR(150) | NOT NULL | Slug in `spells`, `items` or `monsters` |
+| name | VARCHAR(150) | NOT NULL | Display name |
+| coverage | VARCHAR(10) | NOT NULL, CHECK | `full`, `partial`, `manual`, `curated` |
+| action | JSONB | NULL exactly when `manual` | The action (effect format) |
+| notes | JSONB | NOT NULL DEFAULT '[]' | What is not modelled, and why |
+| source_document / content_hash | VARCHAR | NULL | Importer metadata |
+| created_at / updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Timestamps |
+Index: `srd_actions_source_idx (source_kind, source_slug)`
+
+---
+
 ## Ticket entity → table mapping
 | Entity | Table |
 |--------|-------|
@@ -416,6 +437,7 @@ Indexes: `spells_school_idx`, `items_is_magic_rarity_idx (is_magic, rarity)`, `m
 | spell | `spells`, `class_spells` |
 | item / magic item | `items` (`is_magic`) |
 | monster | `monsters` |
+| action (spell, attack, monster action) | `srd_actions` |
 | condition | `conditions` |
 | feat | `feats` |
 | rule | `rules` |
