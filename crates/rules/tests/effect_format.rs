@@ -290,3 +290,25 @@ fn every_error_is_reported_at_once() {
     fireball["concentration"] = json!(true);
     assert_eq!(errors(fireball).len(), 3);
 }
+
+#[test]
+fn monster_costs_and_legendary_actions() {
+    let mut scimitar = fixture("goblin-scimitar");
+
+    scimitar["activation"] = json!("legendary_action");
+    scimitar["cost"] = json!([
+        { "kind": "recharge", "min_roll": 5 },
+        { "kind": "per_day", "uses": 3 }
+    ]);
+    assert!(errors(scimitar.clone()).is_empty());
+    scimitar["cost"] = json!([{ "kind": "recharge", "min_roll": 7 }]);
+    assert_error(scimitar, "recharge min_roll must be between 2 and 6");
+}
+
+#[test]
+fn finesse_variable_is_known() {
+    let mut sword = fixture("longsword");
+
+    sword["resolution"]["bonus"] = json!("@prof + @finesse");
+    assert!(errors(sword).is_empty());
+}

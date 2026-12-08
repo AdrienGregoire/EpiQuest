@@ -8,9 +8,9 @@
 use serde_json::json;
 use sqlx::{PgPool, postgres::PgPoolOptions};
 use srd::model::{
-    Background, BackgroundData, Class, ClassData, ClassLevel, Condition, EquipmentEntry,
-    EquipmentOption, Feat, FeatData, Feature, Item, LevelFeature, Monster, Rule, SkillChoice,
-    Species, SpeciesData, Spell, Subclass, SubclassData,
+    Background, BackgroundData, Class, ClassData, ClassLevel, Condition, Coverage, EquipmentEntry,
+    EquipmentOption, Feat, FeatData, Feature, Item, LevelFeature, MappedAction, Monster, Rule,
+    SkillChoice, Species, SpeciesData, Spell, Subclass, SubclassData,
 };
 use srd::{FORMAT_VERSION, ImportOptions, ImportOutcome, MAX_LEVEL, Manifest, Snapshot, snapshot};
 use std::collections::BTreeMap;
@@ -206,6 +206,43 @@ fn fixture() -> Snapshot {
             name: "The Order of Combat".into(),
             description: "Initiative.".into(),
         }],
+        actions: vec![
+            MappedAction {
+                slug: format!("spell:{}", s("fireball")),
+                source_kind: rules::effect::SourceKind::Spell,
+                source_slug: s("fireball"),
+                name: "Fireball".into(),
+                coverage: Coverage::Full,
+                notes: vec![],
+                action: Some(
+                    serde_json::from_value(json!({
+                        "format_version": 1,
+                        "name": "Fireball",
+                        "source": { "kind": "spell", "slug": s("fireball"), "spell_level": 3 },
+                        "activation": "action",
+                        "cost": [{ "kind": "spell_slot", "level": 3 }],
+                        "range": { "kind": "feet", "normal": 150 },
+                        "targeting": { "kind": "area", "area": { "shape": "sphere", "radius_ft": 20 } },
+                        "resolution": {
+                            "kind": "saving_throw", "ability": "dex", "dc": "@spell_dc",
+                            "on_fail": [{ "type": "damage", "formula": "8d6", "damage_type": "fire" }],
+                            "on_success": [{ "type": "half_damage" }]
+                        },
+                        "duration": { "kind": "instantaneous" }
+                    }))
+                    .unwrap(),
+                ),
+            },
+            MappedAction {
+                slug: format!("monster:{}:multiattack", s("rat")),
+                source_kind: rules::effect::SourceKind::Monster,
+                source_slug: s("rat"),
+                name: "Multiattack".into(),
+                coverage: Coverage::Manual,
+                notes: vec!["multiattack".into()],
+                action: None,
+            },
+        ],
     }
 }
 
@@ -240,13 +277,13 @@ fn tampered_file_is_rejected() {
     let dir = std::env::temp_dir().join(format!("srd-test-{}", uuid::Uuid::new_v4()));
 
     snapshot::write(&fixture(), &dir).unwrap();
-    std::fs::write(dir.join("spells.json"), "[]\n").unwrap();
+    std::fs::write(dir.join("conditions.json"), "[]\n").unwrap();
     assert!(matches!(
         snapshot::read(&dir),
         Err(srd::SrdError::ChecksumMismatch { .. })
     ));
     snapshot::rehash(&dir).unwrap();
-    assert!(snapshot::read(&dir).unwrap().spells.is_empty());
+    assert!(snapshot::read(&dir).unwrap().conditions.is_empty());
     std::fs::remove_dir_all(&dir).ok();
 }
 
@@ -260,7 +297,13 @@ async fn import_is_replayable() {
             .await
             .unwrap(),
     );
-    assert!(first.values().all(|r| r.inserted == 1 && r.updated == 0));
+    // One row of each kind, two mapped actions.
+    assert!(
+        first
+            .iter()
+            .all(|(kind, r)| r.inserted == r.total
+                && r.total == if kind == "actions" { 2 } else { 1 })
+    );
 
     let second = srd::import(&pool, &snap, ImportOptions::default())
         .await
@@ -272,7 +315,11 @@ async fn import_is_replayable() {
         ..Default::default()
     };
     let forced = reports(srd::import(&pool, &snap, force).await.unwrap());
-    assert!(forced.values().all(|r| r.unchanged == 1 && r.inserted == 0));
+    assert!(
+        forced
+            .values()
+            .all(|r| r.unchanged == r.total && r.inserted == 0)
+    );
 
     let cr: f64 =
         sqlx::query_scalar("SELECT challenge_rating::float8 FROM monsters WHERE slug = $1")
@@ -340,6 +387,8 @@ async fn removed_entry_is_reported_stale() {
         .await
         .unwrap();
     snap.monsters.clear();
+    snap.actions
+        .retain(|a| a.source_kind != rules::effect::SourceKind::Monster);
     let snap = round_trip(&snap);
     let r = reports(
         srd::import(&pool, &snap, ImportOptions::default())
@@ -575,4 +624,52 @@ fn background_with_unknown_feat_is_rejected() {
     snap.backgrounds[0].data.feat_slug = Some("nope".into());
     let errors = snap.validate().unwrap_err();
     assert!(errors.iter().any(|e| e.contains("unknown feat 'nope'")));
+}
+
+#[tokio::test]
+async fn mapped_actions_are_imported() {
+    let pool = setup_pool().await;
+    let snap = round_trip(&fixture());
+    let r = reports(
+        srd::import(&pool, &snap, ImportOptions::default())
+            .await
+            .unwrap(),
+    );
+
+    assert_eq!(r["actions"].inserted, 2);
+    let rows: Vec<(String, String, Option<serde_json::Value>)> = sqlx::query_as(
+        "SELECT slug, coverage, action FROM srd_actions WHERE source_slug = ANY($1) ORDER BY slug",
+    )
+    .bind(vec![
+        snap.spells[0].slug.clone(),
+        snap.monsters[0].slug.clone(),
+    ])
+    .fetch_all(&pool)
+    .await
+    .unwrap();
+
+    assert_eq!(rows.len(), 2);
+    let (_, coverage, action) = rows
+        .iter()
+        .find(|(s, _, _)| s.starts_with("monster:"))
+        .unwrap();
+    assert_eq!((coverage.as_str(), action), ("manual", &None));
+    let (_, coverage, action) = rows
+        .iter()
+        .find(|(s, _, _)| s.starts_with("spell:"))
+        .unwrap();
+    assert_eq!(coverage, "full");
+    assert_eq!(
+        action.as_ref().unwrap()["resolution"]["dc"],
+        json!("@spell_dc")
+    );
+}
+
+#[test]
+fn action_of_unknown_source_is_rejected() {
+    let mut snap = fixture();
+
+    snap.actions[0].source_slug = "nope".into();
+    let errors = snap.validate().unwrap_err();
+    assert!(errors.iter().any(|e| e.contains("unknown source 'nope'")));
 }

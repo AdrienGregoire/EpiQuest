@@ -8,7 +8,7 @@
 use serde::{Deserialize, Serialize};
 use std::fmt;
 
-pub const VARIABLES: [(&str, &str); 11] = [
+pub const VARIABLES: [(&str, &str); 12] = [
     ("str", "Strength modifier"),
     ("dex", "Dexterity modifier"),
     ("con", "Constitution modifier"),
@@ -23,6 +23,10 @@ pub const VARIABLES: [(&str, &str); 11] = [
     ("spell_mod", "Spellcasting ability modifier"),
     ("spell_attack", "Spell attack bonus (prof + spell_mod)"),
     ("spell_dc", "Spell save DC (8 + prof + spell_mod)"),
+    (
+        "finesse",
+        "Higher of the Strength and Dexterity modifiers (Finesse weapons)",
+    ),
 ];
 
 #[derive(Debug, Clone, PartialEq, Eq, Hash, Serialize, Deserialize)]

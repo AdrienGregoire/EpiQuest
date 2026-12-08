@@ -15,7 +15,7 @@ use std::fs;
 use std::path::Path;
 
 pub const MANIFEST_FILE: &str = "manifest.json";
-pub const KINDS: [&str; 10] = [
+pub const KINDS: [&str; 11] = [
     "classes",
     "subclasses",
     "backgrounds",
@@ -26,6 +26,7 @@ pub const KINDS: [&str; 10] = [
     "conditions",
     "feats",
     "rules",
+    "actions",
 ];
 
 pub fn to_hex(bytes: &[u8]) -> String {
@@ -94,6 +95,7 @@ fn encoded_files(snapshot: &Snapshot) -> Vec<(&'static str, usize, Vec<u8>)> {
         ),
         ("feats", snapshot.feats.len(), encode(&snapshot.feats)),
         ("rules", snapshot.rules.len(), encode(&snapshot.rules)),
+        ("actions", snapshot.actions.len(), encode(&snapshot.actions)),
     ]
 }
 
@@ -190,6 +192,7 @@ pub fn read(dir: &Path) -> Result<Snapshot> {
         conditions: read_kind(dir, "conditions", &manifest)?,
         feats: read_kind(dir, "feats", &manifest)?,
         rules: read_kind(dir, "rules", &manifest)?,
+        actions: read_kind(dir, "actions", &manifest)?,
         manifest,
     };
     snapshot.validate().map_err(SrdError::Validation)?;

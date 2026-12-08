@@ -40,6 +40,7 @@ nav:
     - Generic effect format: project/effects.md
     - Database Schema: project/database/Schema.md
     - SRD importer: project/srd/IMPORTER.md
+    - SRD mapper: project/srd/MAPPER.md
     - Benchmarks:
       - Backend: project/benchmarks/backend_benchmark.md
       - Database: project/benchmarks/database_benchmark.md
@@ -48,6 +49,7 @@ nav:
     - Build and run: developer/build.md
   - Decisions:
     - ADR 0001 Generic effect format: project/decisions/0001-generic-effect-format.md
+    - ADR 0002 SRD effect mapper: project/decisions/0002-srd-effect-mapper.md
   - Project Information:
     - Attribution: ATTRIBUTION.md
     - Changelog: CHANGELOG.md

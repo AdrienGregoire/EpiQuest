@@ -8,6 +8,7 @@
 pub mod creation;
 pub mod error;
 pub mod importer;
+pub mod mapper;
 pub mod model;
 pub mod normalize;
 pub mod open5e;
