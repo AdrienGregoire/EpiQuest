@@ -5,7 +5,6 @@
  ** spells.rs
  */
 
-
 use super::{Draft, scaling, text};
 use crate::model::{MappedAction, Spell};
 use regex::Regex;

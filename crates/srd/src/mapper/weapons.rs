@@ -5,7 +5,6 @@
  ** weapons.rs
  */
 
-
 use super::{Draft, text};
 use crate::model::{Item, MappedAction};
 use regex::Regex;
