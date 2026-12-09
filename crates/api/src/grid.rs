@@ -5,7 +5,8 @@
  ** map grid - pure domain model (no database access)
  */
 
-use shared::{MapCell, MapCellEntry};
+use shared::{MapCell, MapCellEntry, MapEdge, MapEdgeEntry, MapEdgeOrientation};
+use std::collections::BTreeMap;
 use thiserror::Error;
 
 pub const MAX_DIMENSION: i32 = 200;
@@ -29,6 +30,16 @@ pub enum GridError {
 
     #[error("Cell ({}, {}) is outside the map", .0.x, .0.y)]
     OutOfBounds(Point),
+
+    #[error("Map edge ({0}, {1}) with {2:?} orientation is outside the map")]
+    OutOfBoundsEdge(i32, i32, MapEdgeOrientation),
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord)]
+struct EdgeKey {
+    x: i32,
+    y: i32,
+    orientation: MapEdgeOrientation,
 }
 
 pub fn validate_dimensions(width: i32, height: i32, grid_size: i32) -> Result<(), GridError> {
@@ -49,6 +60,7 @@ pub struct MapGrid {
     height: i32,
     grid_size: i32,
     cells: Vec<MapCell>,
+    edges: BTreeMap<EdgeKey, MapEdge>,
 }
 
 impl MapGrid {
@@ -59,6 +71,7 @@ impl MapGrid {
             height,
             grid_size,
             cells: vec![MapCell::default(); width as usize * height as usize],
+            edges: BTreeMap::new(),
         })
     }
 
@@ -68,9 +81,19 @@ impl MapGrid {
         grid_size: i32,
         entries: &[MapCellEntry],
     ) -> Result<Self, GridError> {
+        Self::from_map_data(width, height, grid_size, entries, &[])
+    }
+
+    pub fn from_map_data(
+        width: i32,
+        height: i32,
+        grid_size: i32,
+        cells: &[MapCellEntry],
+        edges: &[MapEdgeEntry],
+    ) -> Result<Self, GridError> {
         let mut grid = Self::new(width, height, grid_size)?;
 
-        for entry in entries {
+        for entry in cells {
             grid.set_cell(
                 Point {
                     x: entry.x,
@@ -78,6 +101,31 @@ impl MapGrid {
                 },
                 entry.cell,
             )?;
+        }
+        for entry in edges {
+            let in_bounds = match entry.orientation {
+                MapEdgeOrientation::Horizontal => {
+                    (0..grid.width).contains(&entry.x) && (0..=grid.height).contains(&entry.y)
+                }
+                MapEdgeOrientation::Vertical => {
+                    (0..=grid.width).contains(&entry.x) && (0..grid.height).contains(&entry.y)
+                }
+            };
+            if !in_bounds {
+                return Err(GridError::OutOfBoundsEdge(
+                    entry.x,
+                    entry.y,
+                    entry.orientation,
+                ));
+            }
+            grid.edges.insert(
+                EdgeKey {
+                    x: entry.x,
+                    y: entry.y,
+                    orientation: entry.orientation,
+                },
+                entry.edge,
+            );
         }
         Ok(grid)
     }
@@ -96,6 +144,19 @@ impl MapGrid {
             }
         }
         entries
+    }
+
+    #[must_use]
+    pub fn to_edge_entries(&self) -> Vec<MapEdgeEntry> {
+        self.edges
+            .iter()
+            .map(|(key, edge)| MapEdgeEntry {
+                x: key.x,
+                y: key.y,
+                orientation: key.orientation,
+                edge: *edge,
+            })
+            .collect()
     }
 
     #[must_use]
@@ -138,6 +199,33 @@ impl MapGrid {
     }
 
     #[must_use]
+    pub fn edge_between(&self, from: Point, to: Point) -> Option<MapEdge> {
+        if !self.in_bounds(from) || !self.in_bounds(to) {
+            return None;
+        }
+        let (x, y, orientation) = match (to.x - from.x, to.y - from.y) {
+            (0, -1) => (from.x, from.y, MapEdgeOrientation::Horizontal),
+            (0, 1) => (from.x, to.y, MapEdgeOrientation::Horizontal),
+            (-1, 0) => (from.x, from.y, MapEdgeOrientation::Vertical),
+            (1, 0) => (to.x, from.y, MapEdgeOrientation::Vertical),
+            _ => return None,
+        };
+        self.edges.get(&EdgeKey { x, y, orientation }).copied()
+    }
+
+    #[must_use]
+    pub fn movement_blocked_between(&self, from: Point, to: Point) -> bool {
+        self.edge_between(from, to)
+            .is_some_and(MapEdge::blocks_movement)
+    }
+
+    #[must_use]
+    pub fn sight_blocked_between(&self, from: Point, to: Point) -> bool {
+        self.edge_between(from, to)
+            .is_some_and(MapEdge::blocks_sight)
+    }
+
+    #[must_use]
     pub fn neighbors(&self, p: Point, diagonals: bool) -> Vec<Point> {
         const ORTHOGONAL: [(i32, i32); 4] = [(0, -1), (1, 0), (0, 1), (-1, 0)];
         const DIAGONAL: [(i32, i32); 4] = [(1, -1), (1, 1), (-1, 1), (-1, -1)];
@@ -173,6 +261,7 @@ impl MapGrid {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use shared::DoorState;
 
     fn p(x: i32, y: i32) -> Point {
         Point { x, y }
@@ -183,6 +272,15 @@ mod tests {
             blocks_movement: true,
             blocks_sight: true,
             ..MapCell::default()
+        }
+    }
+
+    fn edge(x: i32, y: i32, orientation: MapEdgeOrientation, edge: MapEdge) -> MapEdgeEntry {
+        MapEdgeEntry {
+            x,
+            y,
+            orientation,
+            edge,
         }
     }
 
@@ -286,5 +384,82 @@ mod tests {
         let grid = MapGrid::from_entries(2, 2, 70, &entries).unwrap();
 
         assert!(grid.to_entries().is_empty());
+    }
+
+    #[test]
+    fn test_walls_and_closed_doors_block_movement_and_sight() {
+        let edges = [
+            edge(1, 0, MapEdgeOrientation::Vertical, MapEdge::Wall),
+            edge(
+                0,
+                1,
+                MapEdgeOrientation::Horizontal,
+                MapEdge::Door {
+                    state: DoorState::Closed,
+                },
+            ),
+        ];
+        let grid = MapGrid::from_map_data(2, 2, 70, &[], &edges).unwrap();
+
+        assert!(grid.movement_blocked_between(p(0, 0), p(1, 0)));
+        assert!(grid.sight_blocked_between(p(1, 0), p(0, 0)));
+        assert!(grid.movement_blocked_between(p(0, 0), p(0, 1)));
+        assert!(grid.sight_blocked_between(p(0, 1), p(0, 0)));
+        assert!(!grid.movement_blocked_between(p(0, 0), p(1, 1)));
+    }
+
+    #[test]
+    fn test_open_door_does_not_block_movement_or_sight() {
+        let edges = [edge(
+            1,
+            0,
+            MapEdgeOrientation::Vertical,
+            MapEdge::Door {
+                state: DoorState::Open,
+            },
+        )];
+        let grid = MapGrid::from_map_data(2, 1, 70, &[], &edges).unwrap();
+
+        assert!(!grid.movement_blocked_between(p(0, 0), p(1, 0)));
+        assert!(!grid.sight_blocked_between(p(0, 0), p(1, 0)));
+    }
+
+    #[test]
+    fn test_wall_edges_are_validated_and_round_trip_sparsely() {
+        let edges = [
+            edge(0, 0, MapEdgeOrientation::Horizontal, MapEdge::Wall),
+            edge(2, 1, MapEdgeOrientation::Vertical, MapEdge::Wall),
+        ];
+        let grid = MapGrid::from_map_data(2, 2, 70, &[], &edges).unwrap();
+
+        assert_eq!(grid.to_edge_entries(), edges);
+        assert_eq!(
+            MapGrid::from_map_data(
+                2,
+                2,
+                70,
+                &[],
+                &[edge(2, 1, MapEdgeOrientation::Horizontal, MapEdge::Wall)]
+            ),
+            Err(GridError::OutOfBoundsEdge(
+                2,
+                1,
+                MapEdgeOrientation::Horizontal
+            ))
+        );
+        assert_eq!(
+            MapGrid::from_map_data(
+                2,
+                2,
+                70,
+                &[],
+                &[edge(1, 2, MapEdgeOrientation::Vertical, MapEdge::Wall)]
+            ),
+            Err(GridError::OutOfBoundsEdge(
+                1,
+                2,
+                MapEdgeOrientation::Vertical
+            ))
+        );
     }
 }

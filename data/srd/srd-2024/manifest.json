@@ -1,12 +1,16 @@
 {
-  "format_version": 3,
+  "format_version": 4,
   "document": "srd-2024",
   "document_name": "System Reference Document 5.2",
   "source": "open5e",
   "source_url": "https://api.open5e.com/v2",
   "license": "CC-BY-4.0",
-  "generated_at": "2026-12-01T17:42:37.190940356+00:00",
+  "generated_at": "2026-12-07T15:21:55.380169858+00:00",
   "files": {
+    "actions": {
+      "count": 1380,
+      "sha256": "d532b8b7110de579164eab270f96c59398e675e1d7db35fb20be558b410ecc6c"
+    },
     "backgrounds": {
       "count": 4,
       "sha256": "fab5c5781915fb5579799372293179f440d989d44c1b35f81814243248e841af"
@@ -48,5 +52,5 @@
       "sha256": "5fd9b6d171b0217b671a308728423a2c378ad2c4908bde62cff7335a9ffc99a5"
     }
   },
-  "checksum": "27e13b74de4bf71e2f760e9cb5709c94b73996595d68779a3f1ba80c5954626a"
+  "checksum": "d2e7ddd762490bf9d9146de3fef07923b8cca6b5b92be570e640fecb86d84c48"
 }

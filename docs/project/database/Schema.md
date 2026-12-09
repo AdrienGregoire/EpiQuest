@@ -1,10 +1,9 @@
-# Field dictionary
+# Field dictionary EpiQuest
 
 PostgreSQL schema documentation.
-Migrations: `crates/api/migrations/0001` → `0012`.
+Migrations: `crates/api/migrations/0001` → `0014`.
 
 ## Conventions
-
 | Rule | Detail |
 |------|--------|
 | PK | `id UUID PRIMARY KEY DEFAULT gen_random_uuid()` |
@@ -14,7 +13,6 @@ Migrations: `crates/api/migrations/0001` → `0012`.
 | Cascade | deleting a campaign removes related entities |
 
 ## Relations
-
     users
      └── campaigns (gm_id)
            ├── campaign_members / campaign_invites
@@ -29,15 +27,16 @@ Migrations: `crates/api/migrations/0001` → `0012`.
     Global catalog:
       classes
        ├── class_levels (1 → 5)
-       └── subclasses
-      backgrounds, species, spells, items, monsters
+       ├── subclasses
+       └── class_spells → spells
+      backgrounds (→ feats by data.feat_slug), species, items, monsters,
+      conditions, feats, rules
 
 ---
 
 ## Existing tables
 
 ### `users` `0001`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -47,7 +46,6 @@ Migrations: `crates/api/migrations/0001` → `0012`.
 | created_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Created at |
 
 ### `sessions` `0002`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -58,7 +56,6 @@ Migrations: `crates/api/migrations/0001` → `0012`.
 | revoked_at | TIMESTAMPTZ | NULL | Revocation time |
 
 ### `campaigns` `0003`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -69,15 +66,12 @@ Migrations: `crates/api/migrations/0001` → `0012`.
 | updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Updated at |
 
 ### `campaign_members` / `campaign_invites` `0004`
-
 Members use a composite PK (`campaign_id` + `user_id`). Invites use a unique `code`.
 
 ---
 
 ## SRD catalog
-
 ### `classes` `0005`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -88,7 +82,6 @@ Members use a composite PK (`campaign_id` + `user_id`). Invites use a unique `co
 | created_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Created at |
 
 ### `species` `0005`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -100,7 +93,6 @@ Members use a composite PK (`campaign_id` + `user_id`). Invites use a unique `co
 | created_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Created at |
 
 ### `spells` `0006`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -117,7 +109,6 @@ Members use a composite PK (`campaign_id` + `user_id`). Invites use a unique `co
 Index: `spells_level_idx (level)`
 
 ### `items` `0006`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -130,7 +121,6 @@ Index: `spells_level_idx (level)`
 Index: `items_item_type_idx (item_type)`
 
 ### `monsters` `0006`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -142,13 +132,10 @@ Index: `items_item_type_idx (item_type)`
 | data | JSONB | NOT NULL DEFAULT '{}' | Full stat block |
 | created_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Created at |
 Index: `monsters_cr_idx (challenge_rating)`
-
 ---
-
 ## Character
 
 ### `characters` `0007`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -167,7 +154,6 @@ Index: `monsters_cr_idx (challenge_rating)`
 Indexes: `characters_campaign_id_idx`, `characters_owner_id_idx`
 
 ### `character_spells` `0007`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | character_id | UUID | FK → characters CASCADE, PK | Character |
@@ -175,19 +161,16 @@ Indexes: `characters_campaign_id_idx`, `characters_owner_id_idx`
 | prepared | BOOLEAN | NOT NULL DEFAULT false | Prepared |
 
 ### `character_items` `0007`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | character_id | UUID | FK → characters CASCADE, PK | Character |
 | item_id | UUID | FK → items CASCADE, PK | Item |
 | quantity | INTEGER | NOT NULL DEFAULT 1 | Quantity |
-
 ---
 
 ## Map / VTT
 
 ### `maps` `0008`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -197,15 +180,12 @@ Indexes: `characters_campaign_id_idx`, `characters_owner_id_idx`
 | height | INTEGER | NOT NULL | Height (cells) |
 | grid_size | INTEGER | NOT NULL DEFAULT 70 | Pixels per cell |
 | background_url | TEXT | NULL | Background image |
-| data | JSONB | NOT NULL DEFAULT '{}' | Sparse `cells` today; walls, fog… later |
+| data | JSONB | NOT NULL DEFAULT '{}' | Walls, fog… |
 | created_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Created at |
 | updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Updated at |
 Index: `maps_campaign_id_idx`
 
-`maps.data` currently holds `{"cells": [{"x", "y", "terrain", "blocks_movement", "blocks_sight"}]}`, listing only the cells that differ from the default. `{}` is a valid empty map.
-
 ### `map_layers` `0008`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -219,7 +199,6 @@ Index: `maps_campaign_id_idx`
 Index: `map_layers_map_id_idx`
 
 ### `pawns` `0008`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -237,13 +216,11 @@ Index: `map_layers_map_id_idx`
 | created_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Created at |
 | updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Updated at |
 Index: `pawns_map_id_idx`
-
 ---
 
 ## Encounter / combat / roll
 
 ### `encounters` `0009`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -257,7 +234,6 @@ Index: `pawns_map_id_idx`
 Index: `encounters_campaign_id_idx`
 
 ### `combats` `0009`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -273,7 +249,6 @@ Index: `encounters_campaign_id_idx`
 Indexes: `combats_campaign_id_idx`, `combats_encounter_id_idx`
 
 ### `rolls` `0009`, `0010`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -288,14 +263,12 @@ Indexes: `combats_campaign_id_idx`, `combats_encounter_id_idx`
 | data | JSONB | NOT NULL DEFAULT '{}' | Dice breakdown |
 | created_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Roll time |
 Indexes: `rolls_campaign_id_idx`, `rolls_combat_id_idx`, `rolls_campaign_history_idx` (campaign_id, created_at DESC, id DESC)
-
 ---
 
 ## SRD import `0011`
 
 ### `srd_imports` `0011`
-
-One row per successful import (see `docs/project/srd/IMPORTER.md`).
+One row per successful import (see `docs/srd/IMPORTER.md`).
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -308,7 +281,6 @@ One row per successful import (see `docs/project/srd/IMPORTER.md`).
 Index: `srd_imports_document_idx (document, imported_at DESC)`
 
 ### Columns added to `classes`, `species`, `spells`, `items`, `monsters` `0011`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | source_document | VARCHAR(50) | NULL | SRD document that produced the row (NULL = not imported) |
@@ -318,12 +290,10 @@ Index: `srd_imports_document_idx (document, imported_at DESC)`
 ---
 
 ## Character creation data `0012`
-
-Filled by the SRD importer (see `docs/project/srd/IMPORTER.md`), levels 1 → 5.
+Filled by the SRD importer (see `docs/srd/IMPORTER.md`), levels 1 → 5.
 JSON shapes are the structs of `crates/srd/src/model.rs`.
 
 ### `backgrounds` `0012`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -335,7 +305,6 @@ JSON shapes are the structs of `crates/srd/src/model.rs`.
 | created_at / updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Timestamps |
 
 ### `subclasses` `0012`
-
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
 | id | UUID | PK | Identifier |
@@ -349,7 +318,6 @@ JSON shapes are the structs of `crates/srd/src/model.rs`.
 Index: `subclasses_class_id_idx (class_id)`
 
 ### `class_levels` `0012`
-
 Class progression table, PK (`class_id`, `level`).
 | Field | Type | Constraints | Description |
 |-------|------|-------------|-------------|
@@ -361,7 +329,6 @@ Class progression table, PK (`class_id`, `level`).
 | features | JSONB | NOT NULL DEFAULT '[]' | Features gained at this level `[{name, desc, detail?}]` |
 
 ### `classes.data` / `species.data` since `0012`
-
 - `classes.data` = `ClassData`: caster_type, primary_ability, saving_throws,
   skills `{count, from}`, weapon_proficiencies, armor_training, tool_proficiencies,
   hit points text, starting_equipment, feature_options.
@@ -371,8 +338,94 @@ Class progression table, PK (`class_id`, `level`).
 
 ---
 
-## Ticket entity → table mapping
+## Remaining SRD `0013`
+Filled by the SRD importer (see `docs/srd/IMPORTER.md`).
 
+### `conditions` `0013`
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID | PK | Identifier |
+| slug | VARCHAR(100) | UNIQUE NOT NULL | Stable key (`grappled`) |
+| name | VARCHAR(100) | NOT NULL | Display name |
+| description | TEXT | NOT NULL DEFAULT '' | SRD 5.2 rules text (markdown) |
+| data | JSONB | NOT NULL DEFAULT '{}' | Extra fields (`icon`) |
+| source_document / content_hash | VARCHAR | NULL | Importer metadata |
+| created_at / updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Timestamps |
+
+### `feats` `0013`
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID | PK | Identifier |
+| slug | VARCHAR(100) | UNIQUE NOT NULL | Stable SRD key (`alert`) |
+| name | VARCHAR(100) | NOT NULL | Display name |
+| feat_type | VARCHAR(30) | NOT NULL | `Origin`, `General`, `Fighting Style`, `Epic Boon` |
+| prerequisite | TEXT | NULL | `Level 4+`… (NULL = none) |
+| data | JSONB | NOT NULL DEFAULT '{}' | `FeatData`: desc, benefits[], repeatable |
+| source_document / content_hash | VARCHAR | NULL | Importer metadata |
+| created_at / updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Timestamps |
+Index: `feats_feat_type_idx (feat_type)`
+
+### `rules` `0013`
+Rules glossary, one row per section. `position` 0 = chapter introduction.
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID | PK | Identifier |
+| slug | VARCHAR(150) | UNIQUE NOT NULL | `combat_the-order-of-combat` |
+| chapter_slug | VARCHAR(100) | NOT NULL | `combat` |
+| chapter | VARCHAR(100) | NOT NULL | `Combat` |
+| position | SMALLINT | NOT NULL | Order inside the chapter |
+| name | VARCHAR(150) | NOT NULL | Section title |
+| description | TEXT | NOT NULL DEFAULT '' | Rules text (markdown) |
+| source_document / content_hash | VARCHAR | NULL | Importer metadata |
+| created_at / updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Timestamps |
+Index: `rules_chapter_idx (chapter_slug, position)`
+
+### `class_spells` `0013`
+Spell lists. PK (`class_id`, `spell_id`).
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| class_id | UUID | FK → classes CASCADE | Class |
+| spell_id | UUID | FK → spells CASCADE | Spell |
+Index: `class_spells_spell_id_idx (spell_id)`
+
+### Columns added in `0013`
+| Table | Field | Type | Description |
+|-------|-------|------|-------------|
+| spells | concentration | BOOLEAN NOT NULL DEFAULT false | Requires concentration |
+| spells | ritual | BOOLEAN NOT NULL DEFAULT false | Can be cast as a ritual |
+| items | is_magic | BOOLEAN NOT NULL DEFAULT false | Magic item |
+| items | requires_attunement | BOOLEAN NOT NULL DEFAULT false | Needs attunement |
+| monsters | armor_class | INTEGER NOT NULL DEFAULT 10 | AC |
+| monsters | hit_points | INTEGER NOT NULL DEFAULT 1 | Average HP |
+| monsters | hit_dice | TEXT NOT NULL DEFAULT '' | `20d10 + 40` |
+| monsters | experience_points | INTEGER NOT NULL DEFAULT 0 | XP (0 for CR 0) |
+
+Indexes: `spells_school_idx`, `items_is_magic_rarity_idx (is_magic, rarity)`, `monsters_monster_type_idx`.
+
+---
+
+## SRD actions `0014`
+
+### `srd_actions` `0014`
+Spells, weapons and monster actions in the [generic effect format](../effects.md),
+produced by the [SRD mapper](../srd/MAPPER.md).
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID | PK | Identifier |
+| slug | VARCHAR(200) | UNIQUE NOT NULL | `spell:fireball`, `weapon:dagger:thrown`, `monster:goblin-warrior:scimitar` |
+| source_kind | VARCHAR(20) | NOT NULL | `spell`, `weapon`, `monster` |
+| source_slug | VARCHAR(150) | NOT NULL | Slug in `spells`, `items` or `monsters` |
+| name | VARCHAR(150) | NOT NULL | Display name |
+| coverage | VARCHAR(10) | NOT NULL, CHECK | `full`, `partial`, `manual`, `curated` |
+| action | JSONB | NULL exactly when `manual` | The action (effect format) |
+| notes | JSONB | NOT NULL DEFAULT '[]' | What is not modelled, and why |
+| source_document / content_hash | VARCHAR | NULL | Importer metadata |
+| created_at / updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Timestamps |
+Index: `srd_actions_source_idx (source_kind, source_slug)`
+
+---
+
+## Ticket entity → table mapping
 | Entity | Table |
 |--------|-------|
 | campaign | `campaigns` |
@@ -381,9 +434,13 @@ Class progression table, PK (`class_id`, `level`).
 | subclass | `subclasses` |
 | background | `backgrounds` |
 | species | `species` |
-| spell | `spells` |
-| item | `items` |
+| spell | `spells`, `class_spells` |
+| item / magic item | `items` (`is_magic`) |
 | monster | `monsters` |
+| action (spell, attack, monster action) | `srd_actions` |
+| condition | `conditions` |
+| feat | `feats` |
+| rule | `rules` |
 | map | `maps` |
 | layer | `map_layers` |
 | pawn | `pawns` |

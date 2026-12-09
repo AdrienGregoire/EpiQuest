@@ -1,0 +1,25 @@
+{
+  "format_version": 1,
+  "name": "Fireball",
+  "source": { "kind": "spell", "slug": "fireball", "spell_level": 3 },
+  "activation": "action",
+  "cost": [{ "kind": "spell_slot", "level": 3 }],
+  "range": { "kind": "feet", "normal": 150 },
+  "targeting": {
+    "kind": "area",
+    "area": { "shape": "sphere", "radius_ft": 20 },
+    "origin": "point"
+  },
+  "resolution": {
+    "kind": "saving_throw",
+    "ability": "dex",
+    "dc": "@spell_dc",
+    "on_fail": [
+      { "type": "damage", "formula": "8d6", "damage_type": "fire", "per_slot_level": "1d6" }
+    ],
+    "on_success": [{ "type": "half_damage" }]
+  },
+  "duration": { "kind": "instantaneous" },
+  "concentration": false,
+  "description": "A bright streak flashes from you to a point you choose within range and then blossoms with a low roar into a fiery explosion."
+}

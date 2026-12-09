@@ -1,0 +1,8 @@
+{
+  "type": "custom",
+  "name": "On fire",
+  "description": "The target caught fire: it takes 1d4 fire damage at the start of each of its turns.",
+  "trigger": "start_of_turn",
+  "duration": { "kind": "rounds", "count": 2 },
+  "effects": [{ "type": "damage", "formula": "1d4", "damage_type": "fire" }]
+}

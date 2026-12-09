@@ -7,7 +7,8 @@
 
 use crate::error::Result;
 use crate::model::{
-    Background, Class, Condition, Feat, Item, Monster, Rule, Snapshot, Species, Spell, Subclass,
+    Background, Class, Condition, Feat, Item, MappedAction, Monster, Rule, Snapshot, Species,
+    Spell, Subclass,
 };
 use crate::snapshot::sha256_hex;
 use serde::Serialize;
@@ -523,6 +524,57 @@ async fn upsert_feats(
     Ok(report)
 }
 
+/// Must run after spells, items and monsters: actions point to them by slug.
+async fn upsert_actions(
+    tx: &mut Transaction<'_, Postgres>,
+    doc: &str,
+    rows: &[MappedAction],
+) -> Result<KindReport> {
+    let mut report = KindReport::default();
+
+    for row in rows {
+        let outcome: Option<bool> = sqlx::query_scalar(
+            r#"
+            INSERT INTO srd_actions (slug, source_kind, source_slug, name, coverage, action,
+                                     notes, source_document, content_hash)
+            VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9)
+            ON CONFLICT (slug) DO UPDATE SET
+                source_kind = EXCLUDED.source_kind, source_slug = EXCLUDED.source_slug,
+                name = EXCLUDED.name, coverage = EXCLUDED.coverage, action = EXCLUDED.action,
+                notes = EXCLUDED.notes, source_document = EXCLUDED.source_document,
+                content_hash = EXCLUDED.content_hash, updated_at = NOW()
+            WHERE srd_actions.content_hash IS DISTINCT FROM EXCLUDED.content_hash
+            RETURNING (xmax = 0)
+            "#,
+        )
+        .bind(&row.slug)
+        .bind(
+            json(&row.source_kind)
+                .as_str()
+                .unwrap_or_default()
+                .to_string(),
+        )
+        .bind(&row.source_slug)
+        .bind(&row.name)
+        .bind(json(&row.coverage).as_str().unwrap_or_default().to_string())
+        .bind(row.action.as_ref().map(json))
+        .bind(json(&row.notes))
+        .bind(doc)
+        .bind(row_hash(row))
+        .fetch_optional(&mut **tx)
+        .await?;
+        count(&mut report, outcome);
+    }
+    report.stale = stale(
+        tx,
+        "SELECT COUNT(*) FROM srd_actions WHERE source_document = $1 AND slug <> ALL($2)",
+        doc,
+        rows.iter().map(|r| r.slug.clone()).collect(),
+    )
+    .await?;
+    Ok(report)
+}
+
 async fn upsert_rules(
     tx: &mut Transaction<'_, Postgres>,
     doc: &str,
@@ -644,6 +696,10 @@ pub async fn import(
     reports.insert(
         "rules".into(),
         upsert_rules(&mut tx, doc, &snapshot.rules).await?,
+    );
+    reports.insert(
+        "actions".into(),
+        upsert_actions(&mut tx, doc, &snapshot.actions).await?,
     );
     if options.dry_run {
         tx.rollback().await?;

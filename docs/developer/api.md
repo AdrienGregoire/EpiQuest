@@ -45,7 +45,7 @@ The route examples below use placeholders such as `{campaign_id}` and `{map_id}`
 | `GET` | `/campaigns/{id}/maps` | Campaign member | List campaign maps. |
 | `POST` | `/campaigns/{id}/maps` | Game master | Create a map. |
 | `GET` | `/campaigns/{id}/maps/{map_id}` | Campaign member | Read a map. |
-| `PATCH` | `/campaigns/{id}/maps/{map_id}` | Game master | Update a map. |
+| `PATCH` | `/campaigns/{id}/maps/{map_id}` | Game master | Update map details, cells, walls, and door states. |
 | `DELETE` | `/campaigns/{id}/maps/{map_id}` | Game master | Delete a map. |
 | `POST` | `/campaigns/{id}/rolls` | Campaign member | Roll dice in a campaign. |
 | `GET` | `/campaigns/{id}/rolls` | Campaign member | Read visible campaign rolls. |

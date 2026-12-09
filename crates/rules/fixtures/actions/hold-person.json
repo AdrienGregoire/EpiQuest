@@ -1,0 +1,20 @@
+{
+  "format_version": 1,
+  "name": "Hold Person",
+  "source": { "kind": "spell", "slug": "hold-person", "spell_level": 2 },
+  "activation": "action",
+  "cost": [{ "kind": "spell_slot", "level": 2 }],
+  "range": { "kind": "feet", "normal": 60 },
+  "targeting": { "kind": "multiple", "count": 1, "per_slot_level": 1, "filter": "humanoid" },
+  "resolution": {
+    "kind": "saving_throw",
+    "ability": "wis",
+    "dc": "@spell_dc",
+    "on_fail": [
+      { "type": "condition", "condition": "paralyzed", "repeat_save": "end_of_turn" }
+    ]
+  },
+  "duration": { "kind": "minutes", "count": 1 },
+  "concentration": true,
+  "description": "Choose a Humanoid that you can see within range. The target must succeed on a Wisdom saving throw or have the Paralyzed condition for the duration. At the end of each of its turns, the target repeats the save, ending the spell on itself on a success."
+}
