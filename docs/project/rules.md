@@ -56,9 +56,9 @@ The brief additionally calls out concentration, death saving throws, and tempora
 | SRD character data | The importer includes class and subclass data, backgrounds, species, and class progression data through level 5. Having this data in the database does not itself validate a character or apply level-up rules. |
 | `crates/dice` | Implements dice-expression parsing, rolling, and probability analysis. This is a dice engine, not a character or combat rules engine. |
 | `crates/api` | Exposes account, campaign, map, dice-roll, and dice-probability operations. It does not expose character-creation, level-up, encounter, or combat-resolution operations. |
-| `crates/rules` | Defines and validates the [generic effect format](effects.md) (actions, targeting, resolution, effects, formulas) with tested examples. It does not resolve actions yet. |
+| `crates/rules` | Defines and validates the [generic effect format](effects.md) (actions, targeting, resolution, effects, formulas) with tested examples, and computes the [derived stats](derived-stats.md) of a character (modifiers, proficiency bonus, AC, hit points, saving throws, spellcasting, carried weight). It does not resolve actions yet. |
 
-Consequently, character choice validation, derived-stat calculation, level-up processing, encounter difficulty, generic effect interpretation, combat previews and cancellation, and a combat journal are not implemented by this repository. Database tables for characters, encounters, and combats are persistence foundations; they do not imply those gameplay workflows exist.
+Consequently, character choice validation, level-up processing, encounter difficulty, generic effect interpretation, combat previews and cancellation, and a combat journal are not implemented by this repository. Database tables for characters, encounters, and combats are persistence foundations; they do not imply those gameplay workflows exist.
 
 ## Dice, rules, and imported data are separate
 
