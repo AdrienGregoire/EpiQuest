@@ -188,7 +188,13 @@ fn load_species(species: &[Value]) -> Vec<SpeciesDef> {
                     .find(|t| str_at(t, "name") == Some(name))
                     .and_then(|t| str_at(t, "desc"))
             };
-            let lineage = find("Elven Lineage").or_else(|| find("Gnomish Lineage"));
+            // Elven Lineage lists its options in a markdown table; Gnomish
+            // Lineage lists them as "**Forest Gnome.** ... **Rock Gnome.**"
+            // bold headers, like Divine/Primal Order.
+            let lineage = find("Elven Lineage")
+                .map(parse_table_first_column)
+                .or_else(|| find("Gnomish Lineage").map(parse_bold_options));
+            let has_lineage = find("Elven Lineage").is_some() || find("Gnomish Lineage").is_some();
 
             SpeciesDef {
                 id: str_at(s, "slug").unwrap_or_default().to_string(),
@@ -201,8 +207,8 @@ fn load_species(species: &[Value]) -> Vec<SpeciesDef> {
                     .collect(),
                 traits: SpeciesTraitChoices {
                     draconic_ancestry: find("Draconic Ancestry").map(parse_table_first_column),
-                    lineage: lineage.map(parse_table_first_column),
-                    lineage_has_ability: lineage.is_some() || find("Fiendish Legacy").is_some(),
+                    lineage,
+                    lineage_has_ability: has_lineage || find("Fiendish Legacy").is_some(),
                     giant_ancestry: find("Giant Ancestry").map(parse_parenthesised_bullets),
                     fiendish_legacy: find("Fiendish Legacy").map(parse_table_first_column),
                     keen_senses: find("Keen Senses").map(parse_keen_senses),

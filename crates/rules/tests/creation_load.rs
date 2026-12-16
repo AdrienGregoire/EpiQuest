@@ -146,6 +146,20 @@ fn versatile_offers_the_four_origin_feats() {
 }
 
 #[test]
+fn gnome_offers_the_two_gnomish_lineages() {
+    // SRD 5.2, Gnome: Gnomish Lineage lists its options as "**Forest
+    // Gnome.** ... **Rock Gnome.** ...", not a table like Elven Lineage.
+    let data = rules_data();
+    let gnome = data.species("gnome").unwrap();
+
+    assert_eq!(
+        gnome.traits.lineage,
+        Some(vec!["Forest Gnome".to_string(), "Rock Gnome".to_string()])
+    );
+    assert!(gnome.traits.lineage_has_ability);
+}
+
+#[test]
 fn acolyte_and_sage_grant_magic_initiate_for_a_fixed_class() {
     // SRD 5.2, Acolyte / Sage backgrounds: "Magic Initiate (Cleric)" /
     // "Magic Initiate (Wizard)" — the class list is fixed by the background.
