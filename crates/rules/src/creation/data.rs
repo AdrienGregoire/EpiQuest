@@ -128,6 +128,10 @@ pub struct RulesData {
     pub backgrounds: Vec<BackgroundDef>,
     pub feats: Vec<FeatDef>,
     pub items: Vec<ItemDef>,
+    /// Every skill offered by a class or a background, deduplicated: the
+    /// options for a species trait that lets you pick "a skill of your
+    /// choice" (e.g. Human's Skillful).
+    pub skills: Vec<String>,
 }
 
 impl RulesData {

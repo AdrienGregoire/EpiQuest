@@ -410,12 +410,23 @@ pub fn load(source: SrdSource, features: &FeatureRules) -> Result<RulesData, Str
         .cloned()
         .ok_or("items.json: expected an array")?;
 
+    let classes = load_classes(&classes_json, features, &spells);
+    let backgrounds = load_backgrounds(&backgrounds);
+    let mut skills: Vec<String> = classes
+        .iter()
+        .flat_map(|c| c.skill_choices.iter().cloned())
+        .chain(backgrounds.iter().flat_map(|b| b.skills.iter().cloned()))
+        .collect();
+    skills.sort();
+    skills.dedup();
+
     Ok(RulesData {
         species: load_species(&species),
-        classes: load_classes(&classes_json, features, &spells),
-        backgrounds: load_backgrounds(&backgrounds),
+        classes,
+        backgrounds,
         feats: load_feats(&feats),
         items: load_items(&items)?,
+        skills,
     })
 }
 

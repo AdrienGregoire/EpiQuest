@@ -16,6 +16,25 @@ pub enum EquipmentChoice {
     Gold,
 }
 
+/// The level 1 choices offered by a species' traits (see
+/// [`super::data::SpeciesTraitChoices`] for which ones a given species
+/// actually offers). Every field is a pick of exactly 1, except when the
+/// matching trait is absent: then it is read as 0 chosen and ignored.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct SpeciesChoices {
+    pub draconic_ancestry: Vec<String>,
+    pub lineage: Vec<String>,
+    pub lineage_ability: Vec<String>,
+    pub giant_ancestry: Vec<String>,
+    pub fiendish_legacy: Vec<String>,
+    pub fiendish_legacy_ability: Vec<String>,
+    pub keen_senses: Vec<String>,
+    pub skillful: Vec<String>,
+    pub versatile: Vec<String>,
+    pub size: Vec<String>,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CreationDraft {
     pub name: String,
@@ -31,6 +50,8 @@ pub struct CreationDraft {
     pub cantrips: Vec<String>,
     #[serde(default)]
     pub spells: Vec<String>,
+    #[serde(default)]
+    pub species_choices: SpeciesChoices,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -50,4 +71,5 @@ pub struct Character {
     pub gold: u32,
     pub cantrips: Vec<String>,
     pub spells: Vec<String>,
+    pub species_choices: SpeciesChoices,
 }

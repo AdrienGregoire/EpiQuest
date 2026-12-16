@@ -9,12 +9,163 @@ use super::abilities::{
     AbilityBonuses, AbilityMethod, AbilityScores, modifier, validate_point_buy, validate_rolled,
     validate_standard_array,
 };
+use super::choices::validate_choice;
 use super::data::{BackgroundDef, ClassDef, RulesData, SpeciesDef};
-use super::draft::{Character, CreationDraft, EquipmentChoice};
+use super::draft::{Character, CreationDraft, EquipmentChoice, SpeciesChoices};
 use super::error::CreationError;
-use super::report::{CreationReport, Issue, Severity};
+use super::report::{CreationReport, Issue, PendingChoice, Severity};
 use crate::ability::Ability;
 use std::collections::HashSet;
+
+/// Runs one "pick N of these options" choice and files its issues/pending
+/// choice under `path`.
+fn push_choice(
+    issues: &mut Vec<Issue>,
+    pending: &mut Vec<PendingChoice>,
+    path: &str,
+    kind: &str,
+    chosen: &[String],
+    options: &[String],
+    count: usize,
+) {
+    let (new_issues, new_pending) = validate_choice(path, kind, chosen, options, count);
+    issues.extend(new_issues);
+    pending.extend(new_pending);
+}
+
+fn ability_names(abilities: &[Ability]) -> Vec<String> {
+    abilities.iter().map(|a| a.name().to_string()).collect()
+}
+
+/// Species traits that offer a level 1 choice: a pick for every trait the
+/// species actually has (see [`super::data::SpeciesTraitChoices`]).
+fn validate_species_choices(
+    species: &SpeciesDef,
+    data: &RulesData,
+    choices: &SpeciesChoices,
+) -> (Vec<Issue>, Vec<PendingChoice>) {
+    let mut issues = Vec::new();
+    let mut pending = Vec::new();
+    let ability_options = ability_names(&[Ability::Int, Ability::Wis, Ability::Cha]);
+
+    if let Some(options) = &species.traits.draconic_ancestry {
+        push_choice(
+            &mut issues,
+            &mut pending,
+            "species_choices.draconic_ancestry",
+            "draconic-ancestry",
+            &choices.draconic_ancestry,
+            options,
+            1,
+        );
+    }
+    if let Some(options) = &species.traits.lineage {
+        push_choice(
+            &mut issues,
+            &mut pending,
+            "species_choices.lineage",
+            "lineage",
+            &choices.lineage,
+            options,
+            1,
+        );
+        if species.traits.lineage_has_ability {
+            push_choice(
+                &mut issues,
+                &mut pending,
+                "species_choices.lineage_ability",
+                "lineage-ability",
+                &choices.lineage_ability,
+                &ability_options,
+                1,
+            );
+        }
+    }
+    if let Some(options) = &species.traits.giant_ancestry {
+        push_choice(
+            &mut issues,
+            &mut pending,
+            "species_choices.giant_ancestry",
+            "giant-ancestry",
+            &choices.giant_ancestry,
+            options,
+            1,
+        );
+    }
+    if let Some(options) = &species.traits.fiendish_legacy {
+        push_choice(
+            &mut issues,
+            &mut pending,
+            "species_choices.fiendish_legacy",
+            "fiendish-legacy",
+            &choices.fiendish_legacy,
+            options,
+            1,
+        );
+        if species.traits.lineage_has_ability {
+            push_choice(
+                &mut issues,
+                &mut pending,
+                "species_choices.fiendish_legacy_ability",
+                "fiendish-legacy-ability",
+                &choices.fiendish_legacy_ability,
+                &ability_options,
+                1,
+            );
+        }
+    }
+    if let Some(options) = &species.traits.keen_senses {
+        push_choice(
+            &mut issues,
+            &mut pending,
+            "species_choices.keen_senses",
+            "keen-senses",
+            &choices.keen_senses,
+            options,
+            1,
+        );
+    }
+    if species.traits.skillful {
+        push_choice(
+            &mut issues,
+            &mut pending,
+            "species_choices.skillful",
+            "skillful",
+            &choices.skillful,
+            &data.skills,
+            1,
+        );
+    }
+    if species.traits.versatile {
+        let origin_feats: Vec<String> = data
+            .feats
+            .iter()
+            .filter(|f| f.is_origin)
+            .map(|f| f.id.clone())
+            .collect();
+        push_choice(
+            &mut issues,
+            &mut pending,
+            "species_choices.versatile",
+            "versatile",
+            &choices.versatile,
+            &origin_feats,
+            1,
+        );
+    }
+    if species.sizes.len() > 1 {
+        push_choice(
+            &mut issues,
+            &mut pending,
+            "species_choices.size",
+            "size",
+            &choices.size,
+            &species.sizes,
+            1,
+        );
+    }
+    (issues, pending)
+}
 
 pub const MAX_NAME_LEN: usize = 100;
 const PROFICIENCY_BONUS_LEVEL_1: u8 = 2;
@@ -168,6 +319,7 @@ pub fn validate_creation_report(
     rolled: Option<[u8; 6]>,
 ) -> CreationReport {
     let mut issues = Vec::new();
+    let mut pending_choices = Vec::new();
 
     let name = draft.name.trim();
     if name.is_empty() || name.chars().count() > MAX_NAME_LEN {
@@ -185,6 +337,12 @@ pub fn validate_creation_report(
             CreationError::UnknownSpecies(draft.species_id.clone()),
             format!("unknown species: {}", draft.species_id),
         ));
+    }
+    if let Some(species) = species {
+        let (species_issues, species_pending) =
+            validate_species_choices(species, data, &draft.species_choices);
+        issues.extend(species_issues);
+        pending_choices.extend(species_pending);
     }
     let class: Option<&ClassDef> = data.class(&draft.class_id);
     if class.is_none() {
@@ -270,37 +428,39 @@ pub fn validate_creation_report(
         issues.push(Issue::error("spells", error.clone(), error.to_string()));
     }
 
-    let character = (!issues.iter().any(|i| i.severity == Severity::Error))
-        .then(|| {
-            let species = species?;
-            let class = class?;
-            let background = background?;
-            let ability_scores = ability_scores?;
-            let con_mod = modifier(ability_scores.constitution) as i32;
+    let character = (!issues.iter().any(|i| i.severity == Severity::Error)
+        && pending_choices.is_empty())
+    .then(|| {
+        let species = species?;
+        let class = class?;
+        let background = background?;
+        let ability_scores = ability_scores?;
+        let con_mod = modifier(ability_scores.constitution) as i32;
 
-            Some(Character {
-                name: name.to_string(),
-                species_id: species.id.clone(),
-                class_id: class.id.clone(),
-                background_id: background.id.clone(),
-                level: 1,
-                ability_scores,
-                saving_throws: class.saving_throws.clone(),
-                skills: skills.clone(),
-                max_hp: (class.hit_die as i32 + con_mod).max(1),
-                speed: species.speed,
-                proficiency_bonus: PROFICIENCY_BONUS_LEVEL_1,
-                equipment: equipment_items.clone(),
-                gold,
-                cantrips: draft.cantrips.clone(),
-                spells: draft.spells.clone(),
-            })
+        Some(Character {
+            name: name.to_string(),
+            species_id: species.id.clone(),
+            class_id: class.id.clone(),
+            background_id: background.id.clone(),
+            level: 1,
+            ability_scores,
+            saving_throws: class.saving_throws.clone(),
+            skills: skills.clone(),
+            max_hp: (class.hit_die as i32 + con_mod).max(1),
+            speed: species.speed,
+            proficiency_bonus: PROFICIENCY_BONUS_LEVEL_1,
+            equipment: equipment_items.clone(),
+            gold,
+            cantrips: draft.cantrips.clone(),
+            spells: draft.spells.clone(),
+            species_choices: draft.species_choices.clone(),
         })
-        .flatten();
+    })
+    .flatten();
 
     CreationReport {
         issues,
-        pending_choices: Vec::new(),
+        pending_choices,
         character,
     }
 }

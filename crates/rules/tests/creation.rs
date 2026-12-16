@@ -95,6 +95,7 @@ fn fighter_draft() -> CreationDraft {
         equipment: EquipmentChoice::Package("a".into()),
         cantrips: vec![],
         spells: vec![],
+        species_choices: Default::default(),
     }
 }
 
