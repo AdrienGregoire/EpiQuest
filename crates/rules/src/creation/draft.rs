@@ -35,6 +35,15 @@ pub struct SpeciesChoices {
     pub size: Vec<String>,
 }
 
+/// Magic Initiate, granted by some backgrounds' Origin feat: 2 cantrips and
+/// 1 level 1 spell, both from the class the background's feat names.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct MagicInitiateChoice {
+    pub cantrips: Vec<String>,
+    pub spell: Vec<String>,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CreationDraft {
     pub name: String,
@@ -52,6 +61,12 @@ pub struct CreationDraft {
     pub spells: Vec<String>,
     #[serde(default)]
     pub species_choices: SpeciesChoices,
+    /// The background's own equipment option A or B (independent from the
+    /// class's `equipment`). `None`: not chosen yet.
+    #[serde(default)]
+    pub background_equipment: Option<EquipmentChoice>,
+    #[serde(default)]
+    pub magic_initiate: MagicInitiateChoice,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]

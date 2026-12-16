@@ -8,7 +8,8 @@
 use rules::creation::MAX_NAME_LEN;
 use rules::{
     Ability, AbilityBonuses, AbilityMethod, AbilityScores, BackgroundDef, ClassDef, CreationDraft,
-    CreationError, EquipmentChoice, RulesData, SpeciesDef, SpellcastingDef, validate_creation,
+    CreationError, EquipmentChoice, RulesData, Severity, SpeciesDef, SpellcastingDef,
+    validate_creation, validate_creation_report,
 };
 
 fn scores(v: [u8; 6]) -> AbilityScores {
@@ -68,13 +69,25 @@ fn data() -> RulesData {
                 ..Default::default()
             },
         ],
-        backgrounds: vec![BackgroundDef {
-            id: "soldier".into(),
-            name: "Soldier".into(),
-            skills: strs(&["athletics", "intimidation"]),
-            ability_options: vec![Ability::Str, Ability::Dex, Ability::Con],
-            ..Default::default()
-        }],
+        backgrounds: vec![
+            BackgroundDef {
+                id: "soldier".into(),
+                name: "Soldier".into(),
+                skills: strs(&["athletics", "intimidation"]),
+                ability_options: vec![Ability::Str, Ability::Dex, Ability::Con],
+                equipment_packages: vec![("b".into(), strs(&["spear"]))],
+                starting_gold: 14,
+                ..Default::default()
+            },
+            BackgroundDef {
+                id: "sage".into(),
+                name: "Sage".into(),
+                skills: strs(&["arcana", "history"]),
+                ability_options: vec![Ability::Int, Ability::Wis, Ability::Cha],
+                magic_initiate_class: Some("wizard".into()),
+                ..Default::default()
+            },
+        ],
         ..Default::default()
     }
 }
@@ -96,6 +109,8 @@ fn fighter_draft() -> CreationDraft {
         cantrips: vec![],
         spells: vec![],
         species_choices: Default::default(),
+        background_equipment: Some(EquipmentChoice::Gold),
+        magic_initiate: Default::default(),
     }
 }
 
@@ -125,7 +140,7 @@ fn builds_a_valid_fighter() {
         strs(&["athletics", "intimidation", "perception", "survival"])
     );
     assert_eq!(c.equipment, strs(&["longsword", "shield"]));
-    assert_eq!(c.gold, 0);
+    assert_eq!(c.gold, 14);
 }
 
 #[test]
@@ -134,7 +149,7 @@ fn gold_instead_of_equipment() {
     d.equipment = EquipmentChoice::Gold;
     let c = validate_creation(&data(), &d, None).unwrap();
     assert!(c.equipment.is_empty());
-    assert_eq!(c.gold, 155);
+    assert_eq!(c.gold, 169);
 }
 
 #[test]
@@ -310,6 +325,62 @@ fn spell_rules() {
             name: "shield".into()
         })
     );
+}
+
+#[test]
+fn background_equipment_is_pending_until_chosen() {
+    // SRD 5.2, Character Creation: a background grants its own starting
+    // equipment, chosen the same way as the class's (option A or B).
+    let mut d = fighter_draft();
+    d.background_equipment = None;
+    let report = validate_creation_report(&data(), &d, None);
+    assert!(report.character.is_none());
+    assert!(
+        report
+            .pending_choices
+            .iter()
+            .any(|p| p.path == "background_equipment")
+    );
+    assert!(!report.issues.iter().any(|i| i.severity == Severity::Error));
+}
+
+#[test]
+fn background_equipment_package_is_added_to_the_class_one() {
+    let mut d = fighter_draft();
+    d.background_equipment = Some(EquipmentChoice::Package("b".into()));
+    let c = validate_creation(&data(), &d, None).unwrap();
+    assert_eq!(c.equipment, strs(&["longsword", "shield", "spear"]));
+}
+
+#[test]
+fn magic_initiate_grants_cantrips_and_a_spell_from_the_named_class() {
+    // SRD 5.2, Magic Initiate: "two cantrips of your choice from [the]
+    // class's spell list... [and] one level 1 spell... from the same list".
+    let mut d = fighter_draft();
+    d.background_id = "sage".into();
+    d.bonuses = AbilityBonuses::TwoAndOne {
+        plus_two: Ability::Int,
+        plus_one: Ability::Wis,
+    };
+    let report = validate_creation_report(&data(), &d, None);
+    assert!(
+        report
+            .pending_choices
+            .iter()
+            .any(|p| p.path == "magic_initiate.cantrips" && p.count == 2)
+    );
+    assert!(
+        report
+            .pending_choices
+            .iter()
+            .any(|p| p.path == "magic_initiate.spell" && p.count == 1)
+    );
+
+    d.magic_initiate.cantrips = strs(&["fire-bolt", "light"]);
+    d.magic_initiate.spell = strs(&["shield"]);
+    let c = validate_creation(&data(), &d, None).unwrap();
+    assert!(c.cantrips.contains(&"fire-bolt".to_string()));
+    assert!(c.spells.contains(&"shield".to_string()));
 }
 
 #[test]

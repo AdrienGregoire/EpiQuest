@@ -402,7 +402,7 @@ pub fn validate_creation_report(
             class.starting_gold,
         )
     });
-    let (equipment_items, gold) = match equipment {
+    let (mut equipment_items, mut gold) = match equipment {
         Some(Ok(resolved)) => resolved,
         Some(Err(error)) => {
             issues.push(Issue::error("equipment", error.clone(), error.to_string()));
@@ -410,6 +410,66 @@ pub fn validate_creation_report(
         }
         None => (Vec::new(), 0),
     };
+
+    if let Some(background) = background {
+        match &draft.background_equipment {
+            None => pending_choices.push(PendingChoice {
+                path: "background_equipment".to_string(),
+                kind: "background-equipment".to_string(),
+                count: 1,
+                options: background
+                    .equipment_packages
+                    .iter()
+                    .map(|(id, _)| id.clone())
+                    .chain(std::iter::once("gold".to_string()))
+                    .collect(),
+            }),
+            Some(choice) => match resolve_equipment(
+                choice,
+                &background.equipment_packages,
+                background.starting_gold,
+            ) {
+                Ok((items, bg_gold)) => {
+                    equipment_items.extend(items);
+                    gold += bg_gold;
+                }
+                Err(error) => issues.push(Issue::error(
+                    "background_equipment",
+                    error.clone(),
+                    error.to_string(),
+                )),
+            },
+        }
+    }
+
+    let mut cantrips = draft.cantrips.clone();
+    let mut spells = draft.spells.clone();
+    let magic_initiate_spellcasting = background
+        .and_then(|bg| bg.magic_initiate_class.as_ref())
+        .and_then(|class_id| data.class(class_id))
+        .and_then(|class| class.spellcasting.as_ref());
+    if let Some(sc) = magic_initiate_spellcasting {
+        push_choice(
+            &mut issues,
+            &mut pending_choices,
+            "magic_initiate.cantrips",
+            "magic-initiate-cantrips",
+            &draft.magic_initiate.cantrips,
+            &sc.cantrip_list,
+            2,
+        );
+        push_choice(
+            &mut issues,
+            &mut pending_choices,
+            "magic_initiate.spell",
+            "magic-initiate-spell",
+            &draft.magic_initiate.spell,
+            &sc.spell_list,
+            1,
+        );
+        cantrips.extend(draft.magic_initiate.cantrips.iter().cloned());
+        spells.extend(draft.magic_initiate.spell.iter().cloned());
+    }
 
     let spellcasting = class.and_then(|c| c.spellcasting.as_ref());
     let (cantrip_list, spell_list, cantrips_known, spells_prepared) = match spellcasting {
@@ -451,8 +511,8 @@ pub fn validate_creation_report(
             proficiency_bonus: PROFICIENCY_BONUS_LEVEL_1,
             equipment: equipment_items.clone(),
             gold,
-            cantrips: draft.cantrips.clone(),
-            spells: draft.spells.clone(),
+            cantrips: cantrips.clone(),
+            spells: spells.clone(),
             species_choices: draft.species_choices.clone(),
         })
     })
