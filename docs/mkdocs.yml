@@ -40,6 +40,7 @@ nav:
       - Maps and vision: developer/maps.md
       - Rules engine: project/rules.md
       - Derived stats: project/derived-stats.md
+      - Level up: project/level-up.md
       - Generic effect format: project/effects.md
       - Decisions:
         - 0001 Generic effect format: project/decisions/0001-generic-effect-format.md
@@ -50,6 +51,8 @@ nav:
       - Benchmarks:
         - Backend: project/benchmarks/backend_benchmark.md
         - Database: project/benchmarks/database_benchmark.md
+        - Frontend: project/benchmarks/frontend_benchmark.md
+        - Mobile: project/benchmarks/mobile_benchmark.md
     - Developer:
       - Introduction: developer/introduction.md
       - Build and run: developer/build.md

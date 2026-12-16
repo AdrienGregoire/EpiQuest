@@ -8,6 +8,7 @@
 pub mod ability;
 pub mod creation;
 pub mod effect;
+pub mod levelup;
 pub mod stats;
 
 pub use ability::Ability;
@@ -19,4 +20,5 @@ pub use creation::{
 pub use effect::{
     Action, EFFECT_FORMAT_VERSION, Effect, EffectError, ValidationError, validate_manual_effect,
 };
+pub use levelup::{LevelUpChoices, LevelUpError, level_up};
 pub use stats::{CharacterInput, DerivedStats, compute};

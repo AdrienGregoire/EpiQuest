@@ -50,4 +50,10 @@ pub struct Character {
     pub gold: u32,
     pub cantrips: Vec<String>,
     pub spells: Vec<String>,
+    #[serde(default)]
+    pub subclass_id: Option<String>,
+    #[serde(default)]
+    pub feats: Vec<String>,
+    #[serde(default)]
+    pub hit_point_gains: Vec<u8>,
 }
