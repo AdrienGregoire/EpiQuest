@@ -5,7 +5,6 @@
  ** apply.rs
  */
 
-
 use super::choices::{
     AbilityImprovement, HitPointGain, LevelUpChoices, LevelUpOutcome, LevelUpRequirements,
     SpellRequirements,

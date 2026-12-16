@@ -5,7 +5,6 @@
  ** srd.rs
  */
 
-
 use super::data::{ClassProgression, FeatDef, LevelDef, SpellEntry, SubclassDef};
 use crate::ability::Ability;
 use serde_json::Value;

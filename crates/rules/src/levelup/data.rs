@@ -5,7 +5,6 @@
  ** data.rs
  */
 
-
 use crate::ability::Ability;
 use serde::{Deserialize, Serialize};
 
