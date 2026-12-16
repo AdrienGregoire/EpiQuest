@@ -10,6 +10,7 @@ pub mod data;
 pub mod draft;
 pub mod error;
 pub mod load;
+pub mod report;
 pub mod validate;
 
 pub use abilities::{
@@ -24,4 +25,5 @@ pub use data::{
 pub use draft::{Character, CreationDraft, EquipmentChoice};
 pub use error::CreationError;
 pub use load::{SrdSource, load};
-pub use validate::{MAX_NAME_LEN, validate_creation, validate_skills};
+pub use report::{CreationReport, Issue, PendingChoice, Severity};
+pub use validate::{MAX_NAME_LEN, validate_creation, validate_creation_report, validate_skills};

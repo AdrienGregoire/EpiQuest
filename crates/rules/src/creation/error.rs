@@ -7,8 +7,10 @@
 
 use super::validate::MAX_NAME_LEN;
 use crate::ability::Ability;
+use serde::Serialize;
 
-#[derive(Debug, PartialEq, Eq, thiserror::Error)]
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, thiserror::Error)]
+#[serde(tag = "code", rename_all = "snake_case")]
 pub enum CreationError {
     #[error("score {0} out of range for point buy (8-15)")]
     ScoreOutOfRange(u8),
@@ -50,4 +52,18 @@ pub enum CreationError {
     DuplicateSpell { kind: &'static str, name: String },
     #[error("{kind} not on the class list: {name}")]
     SpellNotAllowed { kind: &'static str, name: String },
+    #[error("{0} is not in the spellbook")]
+    PreparedSpellNotInGrimoire(String),
+    #[error("expected {expected} for {choice}, got {got}")]
+    WrongChoiceCount {
+        choice: String,
+        expected: usize,
+        got: usize,
+    },
+    #[error("{value} is not a valid option for {choice}")]
+    ChoiceNotAllowed { choice: String, value: String },
+    #[error("duplicate choice for {choice}: {value}")]
+    DuplicateChoice { choice: String, value: String },
+    #[error("creation choices are still pending")]
+    ChoicesPending,
 }
