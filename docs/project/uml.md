@@ -26,35 +26,17 @@ The `api` crate in three layers: the HTTP layer (router, permission middleware, 
 
 ![API layers](diagrams/02-api.svg)
 
-## Data model
-
-The main tables, grouped by purpose. Only foreign keys are drawn. The full list of columns is in the [database schema](database/Schema.md).
-
-![Data model](diagrams/03-data-model.svg)
-
-## Rules and dice
-
-An action (a spell, a weapon attack, a monster action) is described by data, not code, in the [generic effect format](effects.md). The [derived stats](derived-stats.md) computation turns a `CharacterInput` into a `DerivedStats` where every value comes with its breakdown. Dice formulas are checked with the `dice` crate.
-
-![Rules and dice](diagrams/04-rules.svg)
-
 ## SRD import
 
 The `srd-import` command, step by step. See the [SRD importer](srd/IMPORTER.md) and the [SRD mapper](srd/MAPPER.md).
 
-![SRD import](diagrams/05-srd-pipeline.svg)
+![SRD import](diagrams/03-srd-pipeline.svg)
 
 ## Clients
 
 Both clients end at the same HTTP API. The web client keeps server state in TanStack Query; the mobile client keeps screen state in an `AuthController`.
 
-![Clients](diagrams/06-clients.svg)
-
-## Request flow: updating a map
-
-A game master sends `PATCH /campaigns/{id}/maps/{map_id}`. The middleware checks who the caller is, the handler checks the map, and the database is only written when everything is valid.
-
-![Request flow](diagrams/07-sequence-map-update.svg)
+![Clients](diagrams/04-clients.svg)
 
 ## Updating the diagrams
 
