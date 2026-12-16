@@ -32,6 +32,8 @@ fn data() -> RulesData {
             id: "human".into(),
             name: "Human".into(),
             speed: 30,
+            sizes: strs(&["medium"]),
+            traits: Default::default(),
         }],
         classes: vec![
             ClassDef {
@@ -44,6 +46,7 @@ fn data() -> RulesData {
                 equipment_packages: vec![("a".into(), strs(&["longsword", "shield"]))],
                 starting_gold: 155,
                 spellcasting: None,
+                ..Default::default()
             },
             ClassDef {
                 id: "wizard".into(),
@@ -57,10 +60,12 @@ fn data() -> RulesData {
                 spellcasting: Some(SpellcastingDef {
                     ability: Ability::Int,
                     cantrips_known: 3,
-                    spells_known: 2,
+                    spells_prepared: 2,
                     cantrip_list: strs(&["fire-bolt", "light", "mage-hand", "prestidigitation"]),
                     spell_list: strs(&["magic-missile", "shield", "sleep"]),
+                    grimoire_size: None,
                 }),
+                ..Default::default()
             },
         ],
         backgrounds: vec![BackgroundDef {
@@ -68,7 +73,9 @@ fn data() -> RulesData {
             name: "Soldier".into(),
             skills: strs(&["athletics", "intimidation"]),
             ability_options: vec![Ability::Str, Ability::Dex, Ability::Con],
+            ..Default::default()
         }],
+        ..Default::default()
     }
 }
 

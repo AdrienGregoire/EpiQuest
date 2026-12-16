@@ -163,7 +163,7 @@ pub fn validate_creation(
                 &sc.cantrip_list,
                 sc.cantrips_known,
             )?;
-            validate_picks("spells", &draft.spells, &sc.spell_list, sc.spells_known)?;
+            validate_picks("spells", &draft.spells, &sc.spell_list, sc.spells_prepared)?;
         }
         None => {
             validate_picks("cantrips", &draft.cantrips, &[], 0)?;
