@@ -4,9 +4,10 @@ All notable changes to the project are listed here, most recent first. The proje
 
 ## Unreleased
 
-### 15 December 2026
+### 15 to 16 December 2026
 
 - **Rules:** derived stats computation: ability modifiers, proficiency bonus, Armor Class, hit point maximum, saving throws, initiative, spellcasting (slots, save DC, attack bonus) and carried weight. Every value comes with the terms it is made of, and stat-changing SRD features are described as data. See [Derived stats](project/derived-stats.md).
+- **Maps:** line of sight from walls, closed doors and sight-blocking cells, as symmetric shadowcasting with an optional distance limit and a way to merge several viewpoints. A timing example (`los_bench`) measures it on 200 x 200 maps. See [Maps and vision](developer/maps.md).
 
 ### 7 to 9 December 2026
 

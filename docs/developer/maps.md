@@ -74,6 +74,60 @@ At runtime the backend expands the list into a dense grid (`MapGrid` in `crates/
 cargo test -p api grid
 ```
 
+## Line of sight
+
+`crates/api/src/vision/` computes which cells a viewpoint can see. Like `grid.rs`, it contains no database or HTTP code.
+
+| File | Content |
+|------|---------|
+| `mod.rs` | `VisionError` and `Visibility` (the set of seen cells) |
+| `sight_map.rs` | `SightMap` and the shadowcasting helpers |
+| `tests.rs` | Unit and property tests |
+
+### What blocks sight
+
+- A **wall** or a **closed door** on a cell edge blocks sight through that edge. An **open door** does not.
+- A cell with `blocks_sight` (a pillar, for example) is closed on all four sides: it is visible from outside, but nothing behind it is.
+- Sight does not slip diagonally past the end of a wall.
+
+### Algorithm
+
+The map is expanded to a grid of `(2 * width + 1) x (2 * height + 1)` samples. Cell centres sit on odd coordinates, cell edges between an odd and an even one, and cell corners on even coordinates. Walls and doors become opaque edge samples, and a corner is opaque as soon as one of the four edges touching it is. A symmetric shadowcasting then runs on this grid from the centre of the origin cell, one quadrant at a time, using exact fractions (no floating point). Visibility is symmetric between two cells that do not block sight: A sees B exactly when B sees A.
+
+The opacity grid is built once per map by `SightMap::new` and reused for every viewpoint. **Rebuild it when a door changes state or a map is edited.**
+
+```rust
+let sight = SightMap::new(&grid);
+let seen = sight.visible_from(origin, Some(6))?;   // radius in cells, None = unlimited
+sight.can_see(from, to, None)?;                    // one-to-one test
+party.union_with(&other)?;                         // merge several viewpoints
+```
+
+`max_distance` is a Chebyshev distance: diagonals count as one step.
+
+### Performance
+
+Measured with the `los_bench` example on a maximum-size map (200 x 200), 300 random viewpoints per scenario, fixed seed:
+
+```sh
+cargo run --release -p api --example los_bench
+```
+
+| Scenario | Build (once) | Median | p99 | Max |
+|----------|-------------:|-------:|----:|----:|
+| Open map (worst case) | 0.22 ms | 0.48 ms | 1.19 ms | 1.51 ms |
+| 5 % walls, 1 % pillars | 3.90 ms | 78 us | 157 us | 180 us |
+| 25 % walls, 5 % pillars | 5.52 ms | 70 us | 118 us | 2.47 ms |
+| Open map, 10 cells of vision | 0.23 ms | 48 us | 123 us | 1.48 ms |
+
+These figures come from one run in a Linux container with a release build; they vary with the machine, so rerun the example before quoting them elsewhere. The open map is the worst case because every cell is seen. Even there a full view stays around a millisecond, which is well within the budget of a live session.
+
+Run the tests with:
+
+```sh
+cargo test -p api vision
+```
+
 ## Access and visibility
 
 | Action | Who |
@@ -86,6 +140,6 @@ A map is always looked up **within** the campaign of the URL: asking for a map t
 ## Planned
 
 - **Hexagonal grids.** Offset coordinates would keep `width` x `height` rectangular, with a grid type stored in `maps.data` (defaulting to square) so existing maps stay valid.
-- **Line of sight and fog of war**, with the calculation time measured and documented.
+- **Fog of war**, built on the line of sight above: manual reveal by the game master and automatic reveal from the party's viewpoints.
 - **Distances and area-of-effect templates**, which depend on the grid type.
 - **Server-side filtering** of map data per role.
