@@ -1,9 +1,9 @@
 /*
-** EPITECH PROJECT, 2026
-** EpiQuest
-** File description:
-** mod.rs
-*/
+ ** EPITECH PROJECT, 2026
+ ** EpiQuest
+ ** File description:
+ ** mod.rs
+ */
 
 mod sight_map;
 #[cfg(test)]

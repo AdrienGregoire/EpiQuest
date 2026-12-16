@@ -1,9 +1,9 @@
 /*
-** EPITECH PROJECT, 2026
-** EpiQuest
-** File description:
-** sight_map.rs
-*/
+ ** EPITECH PROJECT, 2026
+ ** EpiQuest
+ ** File description:
+ ** sight_map.rs
+ */
 
 use super::{Visibility, VisionError};
 use crate::grid::{MapGrid, Point};

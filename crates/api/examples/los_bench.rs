@@ -1,9 +1,9 @@
 /*
-** EPITECH PROJECT, 2026
-** EpiQuest
-** File description:
-** los_bench.rs
-*/
+ ** EPITECH PROJECT, 2026
+ ** EpiQuest
+ ** File description:
+ ** los_bench.rs
+ */
 
 use api::{
     grid::{MAX_DIMENSION, MapGrid, Point},
