@@ -1,0 +1,29 @@
+skinparam shadowing false
+skinparam defaultFontName "Helvetica"
+skinparam defaultFontSize 13
+skinparam roundCorner 8
+skinparam ArrowColor #444444
+skinparam BackgroundColor white
+skinparam packageStyle rectangle
+skinparam package {
+  BackgroundColor #F7F8FA
+  BorderColor #9AA3AF
+  FontStyle bold
+}
+skinparam component {
+  BackgroundColor #E8F0FE
+  BorderColor #4A6FA5
+}
+skinparam class {
+  BackgroundColor #E8F0FE
+  BorderColor #4A6FA5
+  AttributeFontSize 12
+}
+skinparam database {
+  BackgroundColor #FFF4D6
+  BorderColor #B8860B
+}
+skinparam note {
+  BackgroundColor #FFFBE6
+  BorderColor #B8A04A
+}

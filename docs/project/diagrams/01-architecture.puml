@@ -1,0 +1,35 @@
+@startuml 01-architecture
+!include _style.iuml
+title EpiQuest: global architecture
+left to right direction
+
+package "Clients" {
+  component "Web client\nReact, Vite, TanStack Query\n(web/)" as Web
+  component "Mobile client\nKotlin Multiplatform, Compose\n(mobile/)" as Mobile
+}
+
+package "Backend: Cargo workspace (crates/)" {
+  component "api\nAxum, Tokio, SQLx" as Api
+  component "shared\nrequest and response types" as Shared
+  component "dice\nparse, roll, probabilities" as Dice
+  component "rules\neffect format, derived stats" as Rules
+  component "srd\nsrd-import command" as Srd
+}
+
+database "PostgreSQL" as Db
+folder "data/srd\nversioned snapshot" as Snap
+cloud "Open5e API" as Open5e
+
+Web --> Api : HTTP / JSON\nsession cookie
+Mobile --> Api : HTTP / JSON\nsession cookie
+Api --> Db : SQLx, migrations
+Api ..> Shared
+Api ..> Dice
+Rules ..> Dice
+Srd ..> Rules
+Srd ..> Dice
+Srd --> Open5e : fetch
+Srd --> Snap : write, verify
+Srd --> Db : import
+Api .[#999999].> Rules : planned
+@enduml
