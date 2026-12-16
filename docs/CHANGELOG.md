@@ -7,6 +7,7 @@ All notable changes to the project are listed here, most recent first. The proje
 ### 15 to 16 December 2026
 
 - **Rules:** derived stats computation: ability modifiers, proficiency bonus, Armor Class, hit point maximum, saving throws, initiative, spellcasting (slots, save DC, attack bonus) and carried weight. Every value comes with the terms it is made of, and stat-changing SRD features are described as data. See [Derived stats](project/derived-stats.md).
+- **Rules:** level 1 character creation validation against the real SRD 5.2 (2024) snapshot: every problem is reported at once, with the draft field it concerns, and every level 1 species, background and class feature choice (Draconic Ancestry, Elven/Gnomish Lineage, Weapon Mastery, Fighting Style, Expertise, Divine/Primal Order, Eldritch Invocations, the Wizard's grimoire, Magic Initiate…) is read from the SRD text as data, not hand-coded per species or class. Untrained armor and under-Strength Heavy armor are warnings, not errors. See [Character creation validation](project/rules.md#character-creation-validation-level-1).
 - **Maps:** line of sight from walls, closed doors and sight-blocking cells, as symmetric shadowcasting with an optional distance limit and a way to merge several viewpoints. A timing example (`los_bench`) measures it on 200 x 200 maps. See [Maps and vision](developer/maps.md).
 
 ### 7 to 9 December 2026
