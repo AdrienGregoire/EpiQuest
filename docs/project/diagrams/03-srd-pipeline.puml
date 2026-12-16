@@ -1,0 +1,28 @@
+@startuml 05-srd-pipeline
+!include _style.iuml
+title SRD import pipeline (srd-import)
+left to right direction
+
+cloud "Open5e API" as Open5e
+rectangle "fetch\nnormalize" as Fetch
+folder "data/srd/srd-2024\nsnapshot + checksums" as Snap
+rectangle "mapper\nspells, weapons, monster actions\nto effect format" as Mapper
+file "curated overrides" as Over
+rectangle "verify\nchecksums" as Verify
+rectangle "import\nreplayable" as Import
+database "PostgreSQL" as Db
+
+Open5e --> Fetch
+Fetch --> Snap : write
+Snap --> Mapper
+Over --> Mapper
+Mapper --> Snap : mapped actions
+Snap --> Verify
+Verify --> Import
+Import --> Db : catalog tables,\nsrd_actions, srd_imports
+
+note bottom of Mapper
+  Uses the rules crate to validate
+  every generated action.
+end note
+@enduml

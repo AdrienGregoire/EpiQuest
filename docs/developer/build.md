@@ -6,6 +6,8 @@ This repository contains the Rust backend, its PostgreSQL database setup, and th
 
 - Rust stable toolchain with Cargo
 - Docker with Docker Compose
+- Node.js 22.12 or later and npm, for the web client
+- JDK 17 and the Android SDK (Android Studio), for the mobile client
 
 ## Build and run the backend
 
@@ -54,4 +56,50 @@ For a focused API integration test, run:
 
 ```sh
 cargo test -p api --test maps
+```
+
+## Build and run the web client
+
+The web client lives in `web/`. Start the API first (see above), then:
+
+```sh
+cd web
+npm ci
+npm run dev
+```
+
+The Vite dev server proxies every `/api/*` request to the API and strips the `/api` prefix. This keeps the browser on a single origin, which the `SameSite=Lax` session cookie requires because the API has no CORS layer. The proxy target is `http://localhost:8080` by default; set `API_URL` to change it:
+
+```sh
+API_URL=http://127.0.0.1:9000 npm run dev
+```
+
+Checks for the web client:
+
+```sh
+npm run lint        # ESLint
+npm run typecheck   # TypeScript
+npm run test        # Vitest unit tests
+npm run build       # type check and production build
+```
+
+The CI workflow runs `npm run lint` and `npm run build`; run `npm run test` yourself before opening a pull request.
+
+## Build and run the mobile client
+
+The mobile client is a Kotlin Multiplatform project in `mobile/` with one module, `composeApp`. It targets Android and iOS (`iosArm64` and `iosSimulatorArm64`) and uses Compose Multiplatform for the UI and Ktor for HTTP.
+
+With the API running on your machine, the app talks to `http://10.0.2.2:8080` on the Android emulator (the emulator's alias for the host machine) and to `http://localhost:8080` on the iOS simulator.
+
+Open the `mobile/` folder in Android Studio and run the `composeApp` configuration, or build from the command line:
+
+```sh
+cd mobile
+./gradlew :composeApp:assembleDebug
+```
+
+The shared code also compiles for iOS (`iosMain`), but the repository does not contain an Xcode host project yet, so the iOS app cannot be launched from here. To run the shared tests and checks, use:
+
+```sh
+./gradlew :composeApp:check
 ```

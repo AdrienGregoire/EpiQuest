@@ -9,7 +9,7 @@ import { useCallback, useState } from "react";
 
 export type Theme = "light" | "dark";
 
-const STORAGE_KEY = "epiquest-theme";
+const STORAGE_KEY = "ironandspell-theme";
 
 function systemTheme(): Theme {
   if (typeof window.matchMedia !== "function") return "light";

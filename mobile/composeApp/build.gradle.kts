@@ -54,11 +54,11 @@ kotlin {
 }
 
 android {
-    namespace = "com.epiquest.mobile"
+    namespace = "com.ironandspell.mobile"
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "com.epiquest.mobile"
+        applicationId = "com.ironandspell.mobile"
         minSdk = 26
         targetSdk = 35
         versionCode = 1

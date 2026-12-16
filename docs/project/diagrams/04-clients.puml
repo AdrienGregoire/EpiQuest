@@ -1,0 +1,34 @@
+@startuml 06-clients
+!include _style.iuml
+title Clients
+top to bottom direction
+
+package "web/src (React + TypeScript)" {
+  component "pages\nlogin, register, campaigns,\ncampaign detail, new campaign" as Pages
+  component "components\nui, layout, campaigns, auth, brand" as Comps
+  component "route guards" as Guards
+  component "api\nclient, auth, campaigns, types" as WebApi
+  component "TanStack Query\nserver state cache" as Query
+}
+
+package "mobile/composeApp (Kotlin Multiplatform)" {
+  component "App\nscreen state" as App
+  component "ui\nLogin, Register, Home" as Screens
+  component "AuthController\nUI state" as Ctrl
+  component "AuthRepository" as Repo
+  component "ApiClient\nKtor, cookie session" as Ktor
+}
+
+component "api (Rust)\nHTTP / JSON" as Api
+
+Pages --> Comps
+Pages --> Query
+Guards --> Pages
+Query --> WebApi
+WebApi --> Api : /api proxy in dev
+App --> Screens
+Screens --> Ctrl
+Ctrl --> Repo
+Repo --> Ktor
+Ktor --> Api
+@enduml

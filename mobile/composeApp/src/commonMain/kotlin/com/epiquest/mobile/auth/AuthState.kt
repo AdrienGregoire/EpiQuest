@@ -5,14 +5,14 @@
 ** Authentication state and controller
 */
 
-package com.epiquest.mobile.auth
+package com.ironandspell.mobile.auth
 
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import com.epiquest.mobile.api.ApiException
-import com.epiquest.mobile.api.AuthRepository
-import com.epiquest.mobile.api.UserResponse
+import com.ironandspell.mobile.api.ApiException
+import com.ironandspell.mobile.api.AuthRepository
+import com.ironandspell.mobile.api.UserResponse
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 

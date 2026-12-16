@@ -5,7 +5,7 @@
 ** Platform-specific configuration declarations
 */
 
-package com.epiquest.mobile
+package com.ironandspell.mobile
 
 import io.ktor.client.engine.HttpClientEngineFactory
 

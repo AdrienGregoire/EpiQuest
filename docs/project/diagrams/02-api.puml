@@ -1,0 +1,42 @@
+@startuml 02-api
+!include _style.iuml
+title api crate: layers
+top to bottom direction
+
+package "HTTP layer" {
+  class "Router\nlib.rs" as Router
+  class "permissions\nrequire_auth, require_member,\nrequire_gm" as Permissions
+  class "routes\nauth, campaigns, invites,\nmaps, rolls, probability" as Routes
+  class AuthUser <<extractor>>
+  class CampaignContext
+  enum Role {
+    Gm
+    Player
+  }
+}
+
+package "Domain logic" {
+  class "MapGrid\nwalls, doors, cells,\nmovement and sight checks" as MapGrid
+  class "Hashing\npasswords and session tokens" as Hashing
+}
+
+package "Persistence" {
+  class "Models\nUser, Session, Campaign, Member,\nInvite, Map, Roll" as Models
+}
+
+class AppError <<error>>
+class "PostgreSQL" as Db
+
+Router --> Permissions : route_layer
+Router --> Routes
+Permissions ..> AuthUser : reads the cookie
+Permissions --> CampaignContext : inserts
+CampaignContext --> Role
+Routes --> CampaignContext : uses
+Routes --> MapGrid : validates maps
+Routes --> Hashing : login, register
+Routes --> Models
+Routes ..> AppError : returns
+Models ..> MapGrid : Map.grid()
+Models --> Db : SQLx
+@enduml

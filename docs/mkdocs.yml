@@ -1,4 +1,4 @@
-site_name: Pro Project
+site_name: Iron & Spell
 site_description: Documentation for this virtual tabletop project
 site_url: https://adriengregoire.github.io/EpiQuest/
 docs_dir: .
@@ -35,12 +35,18 @@ nav:
       - Overview: project/introduction.md
       - Brand guidelines: project/brand.md
       - Architecture: project/architecture.md
+      - UML diagrams: project/uml.md
       - Backend API: developer/api.md
       - Maps and vision: developer/maps.md
       - Rules engine: project/rules.md
       - Derived stats: project/derived-stats.md
+      - Generic effect format: project/effects.md
+      - Decisions:
+        - 0001 Generic effect format: project/decisions/0001-generic-effect-format.md
+        - 0002 SRD effect mapper: project/decisions/0002-srd-effect-mapper.md
       - Database Schema: project/database/Schema.md
       - SRD importer: project/srd/IMPORTER.md
+      - SRD effect mapper: project/srd/MAPPER.md
       - Benchmarks:
         - Backend: project/benchmarks/backend_benchmark.md
         - Database: project/benchmarks/database_benchmark.md

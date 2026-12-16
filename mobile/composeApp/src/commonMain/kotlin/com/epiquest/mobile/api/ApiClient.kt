@@ -5,10 +5,10 @@
 ** Ktor HTTP client with JSON serialization and session cookies
 */
 
-package com.epiquest.mobile.api
+package com.ironandspell.mobile.api
 
-import com.epiquest.mobile.defaultApiBaseUrl
-import com.epiquest.mobile.httpEngineFactory
+import com.ironandspell.mobile.defaultApiBaseUrl
+import com.ironandspell.mobile.httpEngineFactory
 import io.ktor.client.HttpClient
 import io.ktor.client.call.body
 import io.ktor.client.engine.HttpClientEngine
