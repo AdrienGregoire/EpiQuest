@@ -5,7 +5,7 @@
 ** Shared API DTOs and error types
 */
 
-package com.epiquest.mobile.api
+package com.ironandspell.mobile.api
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

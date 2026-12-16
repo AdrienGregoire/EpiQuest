@@ -5,7 +5,7 @@
 ** Authenticated home screen placeholder
 */
 
-package com.epiquest.mobile.ui
+package com.ironandspell.mobile.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -21,7 +21,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.epiquest.mobile.api.UserResponse
+import com.ironandspell.mobile.api.UserResponse
 
 @Composable
 fun HomeScreen(

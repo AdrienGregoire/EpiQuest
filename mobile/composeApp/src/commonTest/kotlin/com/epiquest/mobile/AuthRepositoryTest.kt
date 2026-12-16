@@ -5,11 +5,11 @@
 ** Unit tests for AuthRepository using Ktor MockEngine
 */
 
-package com.epiquest.mobile
+package com.ironandspell.mobile
 
-import com.epiquest.mobile.api.ApiClient
-import com.epiquest.mobile.api.ApiException
-import com.epiquest.mobile.api.AuthRepository
+import com.ironandspell.mobile.api.ApiClient
+import com.ironandspell.mobile.api.ApiException
+import com.ironandspell.mobile.api.AuthRepository
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.http.HttpHeaders

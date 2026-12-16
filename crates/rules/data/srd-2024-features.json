@@ -1,0 +1,79 @@
+{
+  "format_version": 1,
+  "document": "srd-2024",
+  "classes": {
+    "barbarian": {
+      "features": [
+        {
+          "name": "Unarmored Defense",
+          "level": 1,
+          "modifiers": [
+            { "kind": "armor_class_formula", "base": 10, "abilities": ["dex", "con"], "shield_allowed": true }
+          ]
+        }
+      ]
+    },
+    "bard": { "spellcasting_ability": "cha" },
+    "cleric": { "spellcasting_ability": "wis" },
+    "druid": { "spellcasting_ability": "wis" },
+    "fighter": {},
+    "monk": {
+      "features": [
+        {
+          "name": "Unarmored Defense",
+          "level": 1,
+          "modifiers": [
+            { "kind": "armor_class_formula", "base": 10, "abilities": ["dex", "wis"], "shield_allowed": false }
+          ]
+        }
+      ]
+    },
+    "paladin": { "spellcasting_ability": "cha" },
+    "ranger": { "spellcasting_ability": "wis" },
+    "rogue": {},
+    "sorcerer": { "spellcasting_ability": "cha" },
+    "warlock": { "spellcasting_ability": "cha" },
+    "wizard": { "spellcasting_ability": "int" }
+  },
+  "subclasses": {
+    "draconic-sorcery": {
+      "features": [
+        {
+          "name": "Draconic Resilience",
+          "level": 3,
+          "modifiers": [
+            { "kind": "armor_class_formula", "base": 10, "abilities": ["dex", "cha"], "shield_allowed": true },
+            { "kind": "hit_points_per_level", "value": 1 }
+          ]
+        }
+      ]
+    }
+  },
+  "species": {
+    "dwarf": {
+      "features": [
+        {
+          "name": "Dwarven Toughness",
+          "level": 1,
+          "modifiers": [{ "kind": "hit_points_per_level", "value": 1 }]
+        }
+      ]
+    }
+  },
+  "feats": {
+    "alert": {
+      "features": [
+        { "name": "Alert", "level": 1, "modifiers": [{ "kind": "initiative_proficiency" }] }
+      ]
+    },
+    "defense": {
+      "features": [
+        {
+          "name": "Defense",
+          "level": 1,
+          "modifiers": [{ "kind": "armor_class_bonus", "value": 1, "requires_armor": true }]
+        }
+      ]
+    }
+  }
+}

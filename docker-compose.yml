@@ -35,7 +35,22 @@ services:
       - cargo-registry:/usr/local/cargo/registry
       - cargo-target:/app/target
 
+  web:
+    build:
+      context: .
+      dockerfile: docker/web.Dockerfile
+    depends_on:
+      - api
+    environment:
+      API_URL: http://api:${PORT}
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./web:/app
+      - web-node-modules:/app/node_modules
+
 volumes:
   postgres-data:
   cargo-registry:
   cargo-target:
+  web-node-modules:

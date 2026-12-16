@@ -62,7 +62,6 @@ pub enum Targeting {
         #[serde(default, skip_serializing_if = "is_default_filter")]
         filter: TargetFilter,
     },
-    /// Every creature in the area, allies included (the GM can adjust the list).
     Area {
         area: AreaShape,
         #[serde(default)]

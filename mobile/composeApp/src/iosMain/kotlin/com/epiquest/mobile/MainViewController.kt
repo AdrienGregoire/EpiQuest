@@ -5,7 +5,7 @@
 ** iOS Compose entry point
 */
 
-package com.epiquest.mobile
+package com.ironandspell.mobile
 
 import androidx.compose.ui.window.ComposeUIViewController
 

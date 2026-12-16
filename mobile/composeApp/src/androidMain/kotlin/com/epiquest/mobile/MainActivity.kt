@@ -5,7 +5,7 @@
 ** Android main activity
 */
 
-package com.epiquest.mobile
+package com.ironandspell.mobile
 
 import android.os.Bundle
 import androidx.activity.ComponentActivity

@@ -5,7 +5,7 @@
 ** Mobile login screen
 */
 
-package com.epiquest.mobile.ui
+package com.ironandspell.mobile.ui
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

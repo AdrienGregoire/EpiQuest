@@ -1485,6 +1485,7 @@ name = "rules"
 version = "0.1.0"
 dependencies = [
  "dice",
+ "rand",
  "serde",
  "serde_json",
  "thiserror",

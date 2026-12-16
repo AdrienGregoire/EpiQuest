@@ -7,6 +7,7 @@
 
 import { Link, Outlet } from "react-router";
 import { PRODUCT_NAME } from "@/app/brand";
+import connexionImg from "@/assets/connexion.png";
 import { Logo } from "@/components/brand/logo";
 
 export function AuthLayout() {
@@ -29,8 +30,13 @@ export function AuthLayout() {
         </div>
       </main>
 
-      {/* TODO(charte): the product illustration goes here, e.g. <img src={...} alt="" className="size-full object-cover" /> */}
-      <div aria-hidden="true" className="hidden bg-muted md:block" />
+      <div aria-hidden="true" className="relative hidden overflow-hidden bg-muted md:block">
+        <img
+          src={connexionImg}
+          alt=""
+          className="absolute inset-0 size-full object-cover object-center"
+        />
+      </div>
     </div>
   );
 }
