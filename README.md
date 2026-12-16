@@ -84,7 +84,7 @@ The mobile client is a Gradle project in `mobile/`; see the [build guide](docs/d
 
 ## Documentation
 
-The documentation is fully deployed with Github Pages [here](https://adriengregoire.github.io/EpiQuest/). It includes [UML diagrams](docs/project/uml.md) of the architecture, the API, the data model, the rules engine, the SRD import and the clients.
+The documentation is fully deployed with Github Pages [here](https://adriengregoire.github.io/IronAndSpell/). It includes [UML diagrams](docs/project/uml.md) of the architecture, the API, the data model, the rules engine, the SRD import and the clients.
 
 ## License
 

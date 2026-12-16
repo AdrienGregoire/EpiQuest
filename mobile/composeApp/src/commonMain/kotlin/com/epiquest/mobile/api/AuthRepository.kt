@@ -5,7 +5,7 @@
 ** Authentication endpoints client
 */
 
-package com.epiquest.mobile.api
+package com.ironandspell.mobile.api
 
 import io.ktor.client.request.setBody
 import io.ktor.http.HttpMethod

@@ -124,7 +124,7 @@ describe("AppShell", () => {
 
     expect(toggle).toHaveAttribute("aria-pressed", "true");
     expect(document.documentElement.dataset.theme).toBe("dark");
-    expect(localStorage.getItem("epiquest-theme")).toBe("dark");
+    expect(localStorage.getItem("ironandspell-theme")).toBe("dark");
 
     await userEvent.click(toggle);
     expect(document.documentElement.dataset.theme).toBe("light");

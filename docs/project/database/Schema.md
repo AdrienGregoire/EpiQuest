@@ -1,4 +1,4 @@
-# Field dictionary EpiQuest
+# Field dictionary
 
 PostgreSQL schema documentation.
 Migrations: `crates/api/migrations/0001` → `0014`.

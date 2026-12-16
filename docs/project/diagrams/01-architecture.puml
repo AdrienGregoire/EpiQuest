@@ -1,6 +1,6 @@
 @startuml 01-architecture
 !include _style.iuml
-title EpiQuest: global architecture
+title Iron & Spell: global architecture
 left to right direction
 
 package "Clients" {

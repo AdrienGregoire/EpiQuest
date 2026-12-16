@@ -5,7 +5,7 @@
 ** Root Compose Multiplatform application
 */
 
-package com.epiquest.mobile
+package com.ironandspell.mobile
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -20,13 +20,13 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import com.epiquest.mobile.api.ApiClient
-import com.epiquest.mobile.api.AuthRepository
-import com.epiquest.mobile.auth.AuthController
-import com.epiquest.mobile.auth.AuthUiState
-import com.epiquest.mobile.ui.HomeScreen
-import com.epiquest.mobile.ui.LoginScreen
-import com.epiquest.mobile.ui.RegisterScreen
+import com.ironandspell.mobile.api.ApiClient
+import com.ironandspell.mobile.api.AuthRepository
+import com.ironandspell.mobile.auth.AuthController
+import com.ironandspell.mobile.auth.AuthUiState
+import com.ironandspell.mobile.ui.HomeScreen
+import com.ironandspell.mobile.ui.LoginScreen
+import com.ironandspell.mobile.ui.RegisterScreen
 
 @Composable
 fun App() {

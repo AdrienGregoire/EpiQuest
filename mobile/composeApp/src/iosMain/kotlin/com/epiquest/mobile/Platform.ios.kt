@@ -5,7 +5,7 @@
 ** iOS platform configuration
 */
 
-package com.epiquest.mobile
+package com.ironandspell.mobile
 
 import io.ktor.client.engine.HttpClientEngineFactory
 import io.ktor.client.engine.darwin.Darwin

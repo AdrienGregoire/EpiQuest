@@ -1,6 +1,6 @@
 site_name: Pro Project
 site_description: Documentation for this virtual tabletop project
-site_url: https://adriengregoire.github.io/EpiQuest/
+site_url: https://adriengregoire.github.io/IronAndSpell/
 docs_dir: .
 site_dir: ../site
 exclude_docs: |
