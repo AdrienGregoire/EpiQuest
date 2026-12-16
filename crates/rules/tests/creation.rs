@@ -6,6 +6,7 @@
  */
 
 use rules::creation::MAX_NAME_LEN;
+use rules::stats::{ArmorCategory, ArmorStats};
 use rules::{
     Ability, AbilityBonuses, AbilityMethod, AbilityScores, BackgroundDef, ClassDef, CreationDraft,
     CreationError, EquipmentChoice, FeatDef, ItemDef, RulesData, Severity, SpeciesDef,
@@ -44,7 +45,10 @@ fn data() -> RulesData {
                 saving_throws: vec![Ability::Str, Ability::Con],
                 skill_choices: strs(&["athletics", "perception", "survival"]),
                 skill_count: 2,
-                equipment_packages: vec![("a".into(), strs(&["longsword", "shield"]))],
+                equipment_packages: vec![
+                    ("a".into(), strs(&["longsword", "shield"])),
+                    ("c".into(), strs(&["plate"])),
+                ],
                 starting_gold: 155,
                 spellcasting: None,
                 ..Default::default()
@@ -116,6 +120,19 @@ fn data() -> RulesData {
                 name: "Shortbow".into(),
                 armor: None,
                 weapon_melee: Some(false),
+            },
+            ItemDef {
+                id: "plate".into(),
+                name: "Plate Armor".into(),
+                armor: Some(ArmorStats {
+                    category: ArmorCategory::Heavy,
+                    base_ac: 18,
+                    adds_dex: false,
+                    dex_cap: None,
+                    strength_required: Some(17),
+                    stealth_disadvantage: true,
+                }),
+                weapon_melee: None,
             },
         ],
         backgrounds: vec![
@@ -556,6 +573,28 @@ fn wizard_prepared_spells_must_come_from_the_grimoire() {
     d.spells = strs(&["magic-missile", "sleep"]);
     let c = validate_creation(&data(), &d, None).unwrap();
     assert_eq!(c.spells, strs(&["magic-missile", "sleep"]));
+}
+
+#[test]
+fn untrained_armor_and_unmet_strength_are_warnings_not_errors() {
+    // SRD 5.2, Armor Training: wearing armor/a shield you lack training
+    // with imposes Disadvantage, but it does not prevent creation. Heavy
+    // Armor: below the Strength requirement, Speed is reduced by 10 feet —
+    // also not a blocker.
+    let mut d = fighter_draft();
+    d.equipment = EquipmentChoice::Package("c".into());
+    let report = validate_creation_report(&data(), &d, None);
+
+    assert!(report.character.is_some());
+    assert!(report.issues.iter().any(
+        |i| matches!(i.code, CreationError::ArmorNotTrained(ref item) if item == "plate")
+            && i.severity == Severity::Warning
+    ));
+    assert!(report.issues.iter().any(|i| matches!(
+        i.code,
+        CreationError::HeavyArmorStrengthRequirement { ref item, required: 17, score: 16 }
+        if item == "plate"
+    ) && i.severity == Severity::Warning));
 }
 
 #[test]

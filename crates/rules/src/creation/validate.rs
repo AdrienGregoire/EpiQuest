@@ -15,6 +15,7 @@ use super::draft::{Character, CreationDraft, EquipmentChoice, SpeciesChoices};
 use super::error::CreationError;
 use super::report::{CreationReport, Issue, PendingChoice, Severity};
 use crate::ability::Ability;
+use crate::stats::ArmorCategory;
 use std::collections::HashSet;
 
 /// Runs one "pick N of these options" choice and files its issues/pending
@@ -590,6 +591,39 @@ pub fn validate_creation_report(
         {
             let error = CreationError::PreparedSpellNotInGrimoire(spell.clone());
             issues.push(Issue::error("spells", error.clone(), error.to_string()));
+        }
+    }
+
+    if let (Some(class), Some(ability_scores)) = (class, ability_scores) {
+        for item_id in &equipment_items {
+            let Some(armor) = data.item(item_id).and_then(|item| item.armor.as_ref()) else {
+                continue;
+            };
+            if !class.armor_training.contains(&armor.category) {
+                let error = CreationError::ArmorNotTrained(item_id.clone());
+                issues.push(Issue::warning(
+                    "equipment",
+                    error.clone(),
+                    error.to_string(),
+                ));
+            }
+            if armor.category == ArmorCategory::Heavy
+                && let Some(required) = armor.strength_required
+            {
+                let strength = ability_scores.get(Ability::Str);
+                if strength < required {
+                    let error = CreationError::HeavyArmorStrengthRequirement {
+                        item: item_id.clone(),
+                        required,
+                        score: strength,
+                    };
+                    issues.push(Issue::warning(
+                        "equipment",
+                        error.clone(),
+                        error.to_string(),
+                    ));
+                }
+            }
         }
     }
 

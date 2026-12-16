@@ -66,4 +66,16 @@ pub enum CreationError {
     DuplicateChoice { choice: String, value: String },
     #[error("creation choices are still pending")]
     ChoicesPending,
+    #[error(
+        "no training with {0}: Disadvantage on Strength and Dexterity checks, and no spellcasting while worn"
+    )]
+    ArmorNotTrained(String),
+    #[error(
+        "{item} requires {required} Strength (character has {score}): Speed is reduced by 10 feet"
+    )]
+    HeavyArmorStrengthRequirement {
+        item: String,
+        required: u8,
+        score: u8,
+    },
 }
