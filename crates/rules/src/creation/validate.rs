@@ -393,6 +393,18 @@ pub fn validate_creation_report(
         }
         skills = background.skills.clone();
         skills.extend(draft.skills.iter().cloned());
+
+        if let Some(count) = class.expertise_count {
+            push_choice(
+                &mut issues,
+                &mut pending_choices,
+                "class_choices.expertise",
+                "expertise",
+                &draft.class_choices.expertise,
+                &skills,
+                count as usize,
+            );
+        }
     }
 
     let equipment = class.map(|class| {
@@ -442,6 +454,79 @@ pub fn validate_creation_report(
         }
     }
 
+    if let Some(class) = class {
+        if let Some(mastery) = class.weapon_mastery {
+            let options: Vec<String> = data
+                .items
+                .iter()
+                .filter(|i| {
+                    i.weapon_melee
+                        .is_some_and(|melee| !mastery.melee_only || melee)
+                })
+                .map(|i| i.id.clone())
+                .collect();
+            push_choice(
+                &mut issues,
+                &mut pending_choices,
+                "class_choices.weapon_mastery",
+                "weapon-mastery",
+                &draft.class_choices.weapon_mastery,
+                &options,
+                mastery.count as usize,
+            );
+        }
+        if class.fighting_style {
+            let options: Vec<String> = data
+                .feats
+                .iter()
+                .filter(|f| f.is_fighting_style)
+                .map(|f| f.id.clone())
+                .collect();
+            push_choice(
+                &mut issues,
+                &mut pending_choices,
+                "class_choices.fighting_style",
+                "fighting-style",
+                &draft.class_choices.fighting_style,
+                &options,
+                1,
+            );
+        }
+        if let Some(options) = &class.divine_order {
+            push_choice(
+                &mut issues,
+                &mut pending_choices,
+                "class_choices.divine_order",
+                "divine-order",
+                &draft.class_choices.divine_order,
+                options,
+                1,
+            );
+        }
+        if let Some(options) = &class.primal_order {
+            push_choice(
+                &mut issues,
+                &mut pending_choices,
+                "class_choices.primal_order",
+                "primal-order",
+                &draft.class_choices.primal_order,
+                options,
+                1,
+            );
+        }
+        if let Some(options) = &class.eldritch_invocations {
+            push_choice(
+                &mut issues,
+                &mut pending_choices,
+                "class_choices.eldritch_invocation",
+                "eldritch-invocation",
+                &draft.class_choices.eldritch_invocation,
+                options,
+                1,
+            );
+        }
+    }
+
     let mut cantrips = draft.cantrips.clone();
     let mut spells = draft.spells.clone();
     let magic_initiate_spellcasting = background
@@ -488,6 +573,26 @@ pub fn validate_creation_report(
         issues.push(Issue::error("spells", error.clone(), error.to_string()));
     }
 
+    if let Some(grimoire_size) = spellcasting.and_then(|sc| sc.grimoire_size) {
+        push_choice(
+            &mut issues,
+            &mut pending_choices,
+            "class_choices.grimoire",
+            "grimoire",
+            &draft.class_choices.grimoire,
+            spell_list,
+            grimoire_size,
+        );
+        for spell in draft
+            .spells
+            .iter()
+            .filter(|s| !draft.class_choices.grimoire.contains(s))
+        {
+            let error = CreationError::PreparedSpellNotInGrimoire(spell.clone());
+            issues.push(Issue::error("spells", error.clone(), error.to_string()));
+        }
+    }
+
     let character = (!issues.iter().any(|i| i.severity == Severity::Error)
         && pending_choices.is_empty())
     .then(|| {
@@ -514,6 +619,7 @@ pub fn validate_creation_report(
             cantrips: cantrips.clone(),
             spells: spells.clone(),
             species_choices: draft.species_choices.clone(),
+            class_choices: draft.class_choices.clone(),
         })
     })
     .flatten();

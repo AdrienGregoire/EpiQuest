@@ -24,7 +24,9 @@ pub use data::{
     BackgroundDef, ClassDef, FeatDef, ItemDef, RulesData, SpeciesDef, SpeciesTraitChoices,
     SpellcastingDef, WeaponMastery,
 };
-pub use draft::{Character, CreationDraft, EquipmentChoice, MagicInitiateChoice, SpeciesChoices};
+pub use draft::{
+    Character, ClassChoices, CreationDraft, EquipmentChoice, MagicInitiateChoice, SpeciesChoices,
+};
 pub use error::CreationError;
 pub use load::{SrdSource, load};
 pub use report::{CreationReport, Issue, PendingChoice, Severity};

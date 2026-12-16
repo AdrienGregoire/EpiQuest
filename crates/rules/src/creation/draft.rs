@@ -44,6 +44,21 @@ pub struct MagicInitiateChoice {
     pub spell: Vec<String>,
 }
 
+/// The level 1 choices offered by a class's own features (see
+/// [`super::data::ClassDef`] for which ones a given class actually offers).
+/// `grimoire` only applies to the Wizard.
+#[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct ClassChoices {
+    pub weapon_mastery: Vec<String>,
+    pub fighting_style: Vec<String>,
+    pub expertise: Vec<String>,
+    pub divine_order: Vec<String>,
+    pub primal_order: Vec<String>,
+    pub eldritch_invocation: Vec<String>,
+    pub grimoire: Vec<String>,
+}
+
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct CreationDraft {
     pub name: String,
@@ -67,6 +82,8 @@ pub struct CreationDraft {
     pub background_equipment: Option<EquipmentChoice>,
     #[serde(default)]
     pub magic_initiate: MagicInitiateChoice,
+    #[serde(default)]
+    pub class_choices: ClassChoices,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -87,4 +104,5 @@ pub struct Character {
     pub cantrips: Vec<String>,
     pub spells: Vec<String>,
     pub species_choices: SpeciesChoices,
+    pub class_choices: ClassChoices,
 }

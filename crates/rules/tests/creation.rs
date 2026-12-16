@@ -8,8 +8,8 @@
 use rules::creation::MAX_NAME_LEN;
 use rules::{
     Ability, AbilityBonuses, AbilityMethod, AbilityScores, BackgroundDef, ClassDef, CreationDraft,
-    CreationError, EquipmentChoice, RulesData, Severity, SpeciesDef, SpellcastingDef,
-    validate_creation, validate_creation_report,
+    CreationError, EquipmentChoice, FeatDef, ItemDef, RulesData, Severity, SpeciesDef,
+    SpellcastingDef, WeaponMastery, validate_creation, validate_creation_report,
 };
 
 fn scores(v: [u8; 6]) -> AbilityScores {
@@ -64,9 +64,58 @@ fn data() -> RulesData {
                     spells_prepared: 2,
                     cantrip_list: strs(&["fire-bolt", "light", "mage-hand", "prestidigitation"]),
                     spell_list: strs(&["magic-missile", "shield", "sleep"]),
-                    grimoire_size: None,
+                    grimoire_size: Some(3),
                 }),
                 ..Default::default()
+            },
+            ClassDef {
+                id: "ranger".into(),
+                name: "Ranger".into(),
+                hit_die: 10,
+                saving_throws: vec![Ability::Str, Ability::Dex],
+                skill_choices: strs(&["stealth", "survival"]),
+                skill_count: 2,
+                armor_training: Vec::new(),
+                equipment_packages: vec![("a".into(), strs(&["dagger"]))],
+                starting_gold: 0,
+                spellcasting: None,
+                weapon_mastery: Some(WeaponMastery {
+                    count: 2,
+                    melee_only: false,
+                }),
+                fighting_style: true,
+                expertise_count: Some(1),
+                divine_order: Some(strs(&["Protector", "Thaumaturge"])),
+                primal_order: Some(strs(&["Magician", "Warden"])),
+                eldritch_invocations: Some(strs(&["Armor of Shadows", "Pact of the Tome"])),
+            },
+        ],
+        feats: vec![
+            FeatDef {
+                id: "archery".into(),
+                name: "Archery".into(),
+                is_origin: false,
+                is_fighting_style: true,
+            },
+            FeatDef {
+                id: "defense".into(),
+                name: "Defense".into(),
+                is_origin: false,
+                is_fighting_style: true,
+            },
+        ],
+        items: vec![
+            ItemDef {
+                id: "dagger".into(),
+                name: "Dagger".into(),
+                armor: None,
+                weapon_melee: Some(true),
+            },
+            ItemDef {
+                id: "shortbow".into(),
+                name: "Shortbow".into(),
+                armor: None,
+                weapon_melee: Some(false),
             },
         ],
         backgrounds: vec![
@@ -111,6 +160,7 @@ fn fighter_draft() -> CreationDraft {
         species_choices: Default::default(),
         background_equipment: Some(EquipmentChoice::Gold),
         magic_initiate: Default::default(),
+        class_choices: Default::default(),
     }
 }
 
@@ -120,6 +170,28 @@ fn wizard_draft() -> CreationDraft {
         skills: strs(&["arcana", "history"]),
         cantrips: strs(&["fire-bolt", "light", "mage-hand"]),
         spells: strs(&["magic-missile", "shield"]),
+        class_choices: rules::ClassChoices {
+            grimoire: strs(&["magic-missile", "shield", "sleep"]),
+            ..Default::default()
+        },
+        ..fighter_draft()
+    }
+}
+
+fn ranger_draft() -> CreationDraft {
+    CreationDraft {
+        class_id: "ranger".into(),
+        skills: strs(&["stealth", "survival"]),
+        equipment: EquipmentChoice::Package("a".into()),
+        class_choices: rules::ClassChoices {
+            weapon_mastery: strs(&["dagger", "shortbow"]),
+            fighting_style: strs(&["archery"]),
+            expertise: strs(&["stealth"]),
+            divine_order: strs(&["Protector"]),
+            primal_order: strs(&["Magician"]),
+            eldritch_invocation: strs(&["Pact of the Tome"]),
+            ..Default::default()
+        },
         ..fighter_draft()
     }
 }
@@ -381,6 +453,109 @@ fn magic_initiate_grants_cantrips_and_a_spell_from_the_named_class() {
     let c = validate_creation(&data(), &d, None).unwrap();
     assert!(c.cantrips.contains(&"fire-bolt".to_string()));
     assert!(c.spells.contains(&"shield".to_string()));
+}
+
+#[test]
+fn class_feature_choices_are_pending_until_chosen() {
+    // SRD 5.2: Weapon Mastery, Fighting Style, Expertise, Divine/Primal
+    // Order and Eldritch Invocations are each a level 1 class feature choice.
+    let mut d = ranger_draft();
+    d.class_choices = Default::default();
+    let report = validate_creation_report(&data(), &d, None);
+
+    assert!(report.character.is_none());
+    for path in [
+        "class_choices.weapon_mastery",
+        "class_choices.fighting_style",
+        "class_choices.expertise",
+        "class_choices.divine_order",
+        "class_choices.primal_order",
+        "class_choices.eldritch_invocation",
+    ] {
+        assert!(
+            report.pending_choices.iter().any(|p| p.path == path),
+            "expected {path} to be pending"
+        );
+    }
+}
+
+#[test]
+fn class_feature_choices_build_a_valid_character() {
+    let c = validate_creation(&data(), &ranger_draft(), None).unwrap();
+    assert_eq!(
+        c.class_choices.weapon_mastery,
+        strs(&["dagger", "shortbow"])
+    );
+    assert_eq!(c.class_choices.fighting_style, strs(&["archery"]));
+    assert_eq!(c.class_choices.expertise, strs(&["stealth"]));
+}
+
+#[test]
+fn weapon_mastery_rejects_a_weapon_outside_the_melee_restriction() {
+    // SRD 5.2, Barbarian Weapon Mastery is melee-only; this fixture's
+    // ranger is not, but a melee-restricted class must reject a ranged pick.
+    let mut data = data();
+    data.classes[2].weapon_mastery = Some(WeaponMastery {
+        count: 2,
+        melee_only: true,
+    });
+    let mut d = ranger_draft();
+    d.class_choices.weapon_mastery = strs(&["dagger", "shortbow"]);
+    assert_eq!(
+        validate_creation(&data, &d, None),
+        Err(CreationError::ChoiceNotAllowed {
+            choice: "weapon-mastery".into(),
+            value: "shortbow".into()
+        })
+    );
+}
+
+#[test]
+fn fighting_style_rejects_more_than_one_pick() {
+    let mut d = ranger_draft();
+    d.class_choices.fighting_style = strs(&["archery", "defense"]);
+    assert_eq!(
+        validate_creation(&data(), &d, None),
+        Err(CreationError::WrongChoiceCount {
+            choice: "fighting-style".into(),
+            expected: 1,
+            got: 2
+        })
+    );
+}
+
+#[test]
+fn wizard_prepared_spells_must_come_from_the_grimoire() {
+    // SRD 5.2, Wizard Spellcasting: prepared spells are chosen "from your
+    // spellbook", which starts with the 6 (3 in this fixture) spells of the
+    // Arcane Recovery grimoire pick.
+    let mut d = wizard_draft();
+    d.class_choices.grimoire = strs(&["magic-missile", "shield"]);
+    assert_eq!(
+        validate_creation(&data(), &d, None),
+        Err(CreationError::WrongChoiceCount {
+            choice: "grimoire".into(),
+            expected: 3,
+            got: 2
+        })
+    );
+
+    let mut d = wizard_draft();
+    d.class_choices.grimoire = strs(&["magic-missile", "sleep", "sleep"]);
+    d.spells = strs(&["magic-missile", "sleep"]);
+    assert_eq!(
+        validate_creation(&data(), &d, None),
+        Err(CreationError::DuplicateChoice {
+            choice: "grimoire".into(),
+            value: "sleep".into()
+        })
+    );
+
+    let mut d = wizard_draft();
+    d.class_choices.grimoire = strs(&["magic-missile", "shield", "sleep"]);
+    d.spells = strs(&["magic-missile", "sleep"]);
+    let c = validate_creation(&data(), &d, None).unwrap();
+    assert_eq!(c.spells, strs(&["magic-missile", "sleep"]));
 }
 
 #[test]
