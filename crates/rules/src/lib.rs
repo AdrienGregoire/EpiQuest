@@ -14,8 +14,9 @@ pub mod stats;
 pub use ability::Ability;
 pub use creation::{
     AbilityBonuses, AbilityMethod, AbilityScores, BackgroundDef, Character, ClassDef,
-    CreationDraft, CreationError, EquipmentChoice, POINT_BUY_BUDGET, RulesData, STANDARD_ARRAY,
-    SpeciesDef, SpellcastingDef, modifier, roll_ability_set, validate_creation,
+    CreationDraft, CreationError, EquipmentChoice, FeatDef, ItemDef, POINT_BUY_BUDGET, RulesData,
+    STANDARD_ARRAY, SpeciesDef, SpeciesTraitChoices, SpellcastingDef, SrdSource, WeaponMastery,
+    load, modifier, roll_ability_set, validate_creation,
 };
 pub use effect::{
     Action, EFFECT_FORMAT_VERSION, Effect, EffectError, ValidationError, validate_manual_effect,
