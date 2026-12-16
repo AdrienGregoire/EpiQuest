@@ -1,15 +1,16 @@
 /*
- ** EPITECH PROJECT, 2026
- ** lib.rs
- ** File description:
- ** lib file
- */
+** EPITECH PROJECT, 2026
+** EpiQuest
+** File description:
+** lib.rs
+*/
 
 pub mod auth;
 pub mod error;
 pub mod grid;
 pub mod models;
 pub mod routes;
+pub mod vision;
 
 use axum::{
     Router,

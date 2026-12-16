@@ -19,7 +19,6 @@ pub enum Ability {
 }
 
 impl Ability {
-    /// The six abilities in the usual character sheet order.
     pub const ALL: [Ability; 6] = [
         Ability::Str,
         Ability::Dex,
@@ -40,7 +39,6 @@ impl Ability {
         }
     }
 
-    /// "Strength" / "strength" / "STR" -> `Str`.
     pub fn from_name(name: &str) -> Option<Ability> {
         let lower = name.trim().to_lowercase();
 
