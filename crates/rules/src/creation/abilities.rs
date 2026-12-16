@@ -58,7 +58,7 @@ impl AbilityScores {
         }
     }
 
-    pub(super) fn raise(&mut self, ability: Ability, amount: u8) {
+    pub(crate) fn raise(&mut self, ability: Ability, amount: u8) {
         let slot = self.slot(ability);
         *slot = (*slot + amount).min(MAX_ABILITY_SCORE);
     }

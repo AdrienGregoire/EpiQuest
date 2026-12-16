@@ -188,6 +188,9 @@ pub fn validate_creation(
         gold,
         cantrips: draft.cantrips.clone(),
         spells: draft.spells.clone(),
+        subclass_id: None,
+        feats: Vec::new(),
+        hit_point_gains: Vec::new(),
     })
 }
 
