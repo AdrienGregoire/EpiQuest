@@ -1,10 +1,10 @@
 # Developer guide
 
-Welcome to the backend repository. This guide is for contributors who need to understand where code belongs, how the application is assembled, and which checks to run before proposing a change.
+Welcome to the project repository. This guide is for contributors who need to understand where code belongs, how the application is assembled, and which checks to run before proposing a change.
 
 ## Scope of this repository
 
-This repository contains a Rust backend workspace, PostgreSQL migrations, versioned SRD data and its importer, and the MkDocs documentation. The React/TypeScript frontend is a separate client and is not included here; this repository therefore cannot provide frontend installation instructions or verify frontend screens.
+This repository contains a Rust backend workspace, PostgreSQL migrations, versioned SRD data and its importer, a web client, a mobile client, and the MkDocs documentation. The React/TypeScript web client and the Kotlin Multiplatform mobile client are included. Both consume the HTTP API described in the [Backend API](api.md) page and keep no game logic of their own: permissions and rules are enforced by the server.
 
 ## Repository map
 
@@ -12,10 +12,13 @@ This repository contains a Rust backend workspace, PostgreSQL migrations, versio
 |------|-------------------|
 | `crates/api/` | Axum HTTP server, authentication and permissions, route handlers, persistence models, migrations, and API integration tests. |
 | `crates/dice/` | Dice notation lexer/parser, roller, probability analysis, and their tests. |
-| `crates/rules/` | Intended rules-engine crate; currently only a placeholder. |
+| `crates/rules/` | Rules engine: the generic effect format with its validation, and the derived stats computation. |
 | `crates/shared/` | Serializable request and response types shared by backend code. |
 | `crates/srd/` | SRD snapshot fetching, normalization, verification, and PostgreSQL import CLI. |
-| `data/srd/` | Committed normalized reference-data snapshots. |
+| `data/srd/` | Committed normalized reference-data snapshots and curated action overrides. |
+| `web/` | React, TypeScript and Vite web client, with its Vitest unit tests. |
+| `mobile/` | Kotlin Multiplatform mobile client (Android and iOS) built with Gradle. |
+| `docker/`, `docker-compose.yml` | Local development environment: PostgreSQL and the API. |
 | `docs/` | Project and developer documentation, built with MkDocs. |
 | `.github/workflows/` | Rust CI, repository mirroring, and documentation deployment workflows. |
 
@@ -40,6 +43,7 @@ Keep authorization decisions on the server. Hiding a button in a client is not a
 ## Development resources
 
 - [Development workflow and operations](build.md)
+- [UML diagrams of the project](../project/uml.md)
 - [Contribution guidelines](../CONTRIBUTING.md)
 - [Code of Conduct](../CODE_OF_CONDUCT.md)
 - [Changelog](../CHANGELOG.md)
