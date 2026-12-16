@@ -38,6 +38,7 @@ nav:
       - Backend API: developer/api.md
       - Maps and vision: developer/maps.md
       - Rules engine: project/rules.md
+      - Derived stats: project/derived-stats.md
       - Database Schema: project/database/Schema.md
       - SRD importer: project/srd/IMPORTER.md
       - Benchmarks:
