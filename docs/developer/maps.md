@@ -128,6 +128,22 @@ Run the tests with:
 cargo test -p api vision
 ```
 
+## Fog of war
+
+`crates/api/src/fog.rs` is the pure model (no database access). A map starts **fully hidden**. The game master reveals or hides cells by hand, and cells seen from a viewpoint are revealed automatically with the line of sight above. Revealing never hides anything: a cell stays revealed until the game master hides it.
+
+| Route | Access | Body |
+|-------|--------|------|
+| `GET .../fog` | Member | none |
+| `POST .../fog/reveal`, `POST .../fog/hide` | Game master | `{ "all": true }`, or `{ "cells": [{ "x", "y" }], "rects": [{ "x1", "y1", "x2", "y2" }] }` |
+| `POST .../fog/reveal-from-sight` | Game master | `{ "viewpoints": [{ "x", "y", "max_distance" }] }` |
+
+- Revealed cells are returned as horizontal runs `{ y, x1, x2 }` (both ends included). A fully revealed 200 x 200 map is 200 runs.
+- A request is applied entirely or not at all: a cell outside the map answers `422` and changes nothing.
+- Limits per request: 1000 cells, 100 rectangles, 50 viewpoints.
+- The fog lives in the `fog` layer of `map_layers` (one per map, enforced by migration `0015`) and is created on the first change. Changes lock that row, so two simultaneous reveals are both kept.
+- Players only receive what is revealed. Filtering the rest of the map data by role is still planned below.
+
 ## Access and visibility
 
 | Action | Who |
@@ -140,6 +156,6 @@ A map is always looked up **within** the campaign of the URL: asking for a map t
 ## Planned
 
 - **Hexagonal grids.** Offset coordinates would keep `width` x `height` rectangular, with a grid type stored in `maps.data` (defaulting to square) so existing maps stay valid.
-- **Fog of war**, built on the line of sight above: manual reveal by the game master and automatic reveal from the party's viewpoints.
+- **Pawns**, so that `reveal-from-sight` can use the party's positions instead of explicit viewpoints.
 - **Distances and area-of-effect templates**, which depend on the grid type.
 - **Server-side filtering** of map data per role.

@@ -197,6 +197,7 @@ Index: `maps_campaign_id_idx`
 | data | JSONB | NOT NULL DEFAULT '{}' | Layer content |
 | created_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Created at |
 Index: `map_layers_map_id_idx`
+Index: `map_layers_one_fog_per_map` `0015` (unique `map_id` where `layer_type = 'fog'`). The fog layer stores `data = {"revealed": [{"y", "x1", "x2"}]}`.
 
 ### `pawns` `0008`
 | Field | Type | Constraints | Description |

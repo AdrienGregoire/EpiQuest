@@ -47,6 +47,10 @@ The route examples below use placeholders such as `{campaign_id}` and `{map_id}`
 | `GET` | `/campaigns/{id}/maps/{map_id}` | Campaign member | Read a map. |
 | `PATCH` | `/campaigns/{id}/maps/{map_id}` | Game master | Update map details, cells, walls, and door states. |
 | `DELETE` | `/campaigns/{id}/maps/{map_id}` | Game master | Delete a map. |
+| `GET` | `/campaigns/{id}/maps/{map_id}/fog` | Campaign member | Read the revealed cells of a map as `{ map_id, width, height, revealed: [{ y, x1, x2 }] }`. A map is fully hidden until the game master reveals cells. |
+| `POST` | `/campaigns/{id}/maps/{map_id}/fog/reveal` | Game master | Reveal `cells`, `rects` (two opposite corners) or `all`. Returns the new fog. |
+| `POST` | `/campaigns/{id}/maps/{map_id}/fog/hide` | Game master | Hide `cells`, `rects` or `all` again. Returns the new fog. |
+| `POST` | `/campaigns/{id}/maps/{map_id}/fog/reveal-from-sight` | Game master | Reveal what `viewpoints` (`x`, `y`, optional `max_distance`) see, walls and doors included. |
 | `POST` | `/campaigns/{id}/rolls` | Campaign member | Roll dice in a campaign. |
 | `GET` | `/campaigns/{id}/rolls` | Campaign member | Read visible campaign rolls. |
 | `POST` | `/dice/probability` | Authenticated | Calculate a dice notation's probability distribution. |
