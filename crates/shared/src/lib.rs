@@ -263,6 +263,62 @@ pub struct MapResponse {
     pub updated_at: DateTime<chrono::Utc>,
 }
 
+/// Revealed cells of one row: `x1..=x2` on row `y` (both ends included).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FogRun {
+    pub y: i32,
+    pub x1: i32,
+    pub x2: i32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FogResponse {
+    pub map_id: Uuid,
+    pub width: i32,
+    pub height: i32,
+    pub revealed: Vec<FogRun>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FogCell {
+    pub x: i32,
+    pub y: i32,
+}
+
+/// Rectangle given by two opposite corners, in any order, both included.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FogRect {
+    pub x1: i32,
+    pub y1: i32,
+    pub x2: i32,
+    pub y2: i32,
+}
+
+/// Body of `fog/reveal` and `fog/hide`: either `all`, or `cells` and/or `rects`.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct FogChangeRequest {
+    #[serde(default)]
+    pub all: bool,
+    #[serde(default)]
+    pub cells: Vec<FogCell>,
+    #[serde(default)]
+    pub rects: Vec<FogRect>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FogViewpoint {
+    pub x: i32,
+    pub y: i32,
+    /// Sight radius in cells (diagonals count as one step); `None` is unlimited.
+    #[serde(default)]
+    pub max_distance: Option<u32>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct RevealFromSightRequest {
+    pub viewpoints: Vec<FogViewpoint>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ProbabilityRequest {
     pub notation: String,
