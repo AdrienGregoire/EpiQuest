@@ -58,7 +58,11 @@ fn parse_map_id(raw: &str) -> Result<Uuid, AppError> {
     Uuid::parse_str(raw).map_err(|_| AppError::NotFound("Map not found".to_string()))
 }
 
-async fn find_map(pool: &PgPool, campaign_id: Uuid, raw_id: &str) -> Result<Map, AppError> {
+pub(super) async fn find_map(
+    pool: &PgPool,
+    campaign_id: Uuid,
+    raw_id: &str,
+) -> Result<Map, AppError> {
     Map::find_in_campaign(pool, campaign_id, parse_map_id(raw_id)?)
         .await?
         .ok_or_else(|| AppError::NotFound("Map not found".to_string()))
