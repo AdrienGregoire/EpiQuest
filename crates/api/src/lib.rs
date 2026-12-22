@@ -7,6 +7,7 @@
 
 pub mod auth;
 pub mod error;
+pub mod fog;
 pub mod grid;
 pub mod models;
 pub mod routes;
@@ -55,6 +56,10 @@ pub fn create_app(pool: PgPool) -> Router {
         )
         .route("/campaigns/{id}/maps", get(routes::maps::list_maps))
         .route("/campaigns/{id}/maps/{map_id}", get(routes::maps::get_map))
+        .route(
+            "/campaigns/{id}/maps/{map_id}/fog",
+            get(routes::fog::get_fog),
+        )
         .route_layer(from_fn_with_state(pool.clone(), require_member));
     let game_master = Router::new()
         .route(
@@ -73,6 +78,18 @@ pub fn create_app(pool: PgPool) -> Router {
         .route(
             "/campaigns/{id}/maps/{map_id}",
             patch(routes::maps::update_map).delete(routes::maps::delete_map),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/fog/reveal",
+            post(routes::fog::reveal),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/fog/hide",
+            post(routes::fog::hide),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/fog/reveal-from-sight",
+            post(routes::fog::reveal_from_sight),
         )
         .route_layer(from_fn_with_state(pool.clone(), require_gm));
 
