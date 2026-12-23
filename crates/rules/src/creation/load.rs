@@ -5,7 +5,6 @@
  ** load.rs
  */
 
-
 use super::data::{
     BackgroundDef, ClassDef, FeatDef, ItemDef, RulesData, SpeciesDef, SpeciesTraitChoices,
     SpellcastingDef, WeaponMastery,

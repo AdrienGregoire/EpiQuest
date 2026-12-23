@@ -5,7 +5,6 @@
  ** choices.rs
  */
 
-
 use super::data::{BackgroundDef, ClassDef, RulesData, SpeciesDef};
 use super::draft::CreationDraft;
 use super::error::CreationError;
