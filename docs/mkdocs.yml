@@ -39,6 +39,7 @@ nav:
       - Backend API: developer/api.md
       - Maps and vision: developer/maps.md
       - Rules engine: project/rules.md
+      - Character creation: project/character-creation.md
       - Derived stats: project/derived-stats.md
       - Level up: project/level-up.md
       - Generic effect format: project/effects.md
