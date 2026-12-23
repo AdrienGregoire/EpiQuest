@@ -6,6 +6,7 @@
  */
 
 use super::abilities::{AbilityBonuses, AbilityMethod, AbilityScores};
+use super::choices::LevelOneChoices;
 use crate::ability::Ability;
 use serde::{Deserialize, Serialize};
 
@@ -31,6 +32,8 @@ pub struct CreationDraft {
     pub cantrips: Vec<String>,
     #[serde(default)]
     pub spells: Vec<String>,
+    #[serde(default)]
+    pub choices: LevelOneChoices,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -56,4 +59,6 @@ pub struct Character {
     pub feats: Vec<String>,
     #[serde(default)]
     pub hit_point_gains: Vec<u8>,
+    #[serde(default)]
+    pub choices: LevelOneChoices,
 }

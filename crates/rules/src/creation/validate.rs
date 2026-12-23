@@ -9,6 +9,7 @@ use super::abilities::{
     AbilityBonuses, AbilityMethod, AbilityScores, modifier, validate_point_buy, validate_rolled,
     validate_standard_array,
 };
+use super::choices::validate_choices;
 use super::data::{BackgroundDef, RulesData};
 use super::draft::{Character, CreationDraft, EquipmentChoice};
 use super::error::CreationError;
@@ -106,71 +107,104 @@ fn apply_bonuses(
     Ok(scores)
 }
 
-pub fn validate_creation(
+pub fn validate_creation_report(
     data: &RulesData,
     draft: &CreationDraft,
     rolled: Option<[u8; 6]>,
-) -> Result<Character, CreationError> {
+) -> Result<Character, Vec<CreationError>> {
+    let mut errors = Vec::new();
     let name = draft.name.trim();
     if name.is_empty() || name.chars().count() > MAX_NAME_LEN {
-        return Err(CreationError::InvalidName);
+        errors.push(CreationError::InvalidName);
     }
 
-    let species = data
-        .species(&draft.species_id)
-        .ok_or_else(|| CreationError::UnknownSpecies(draft.species_id.clone()))?;
-    let class = data
-        .class(&draft.class_id)
-        .ok_or_else(|| CreationError::UnknownClass(draft.class_id.clone()))?;
-    let background = data
-        .background(&draft.background_id)
-        .ok_or_else(|| CreationError::UnknownBackground(draft.background_id.clone()))?;
-
-    match draft.method {
-        AbilityMethod::PointBuy => validate_point_buy(&draft.scores)?,
-        AbilityMethod::StandardArray => validate_standard_array(&draft.scores)?,
-        AbilityMethod::Rolled => {
-            let rolled = rolled.ok_or(CreationError::RolledValuesMissing)?;
-            validate_rolled(&draft.scores, rolled)?;
-        }
+    let species = data.species(&draft.species_id);
+    let class = data.class(&draft.class_id);
+    let background = data.background(&draft.background_id);
+    if species.is_none() {
+        errors.push(CreationError::UnknownSpecies(draft.species_id.clone()));
     }
-    let ability_scores = apply_bonuses(draft.scores, &draft.bonuses, background)?;
+    if class.is_none() {
+        errors.push(CreationError::UnknownClass(draft.class_id.clone()));
+    }
+    if background.is_none() {
+        errors.push(CreationError::UnknownBackground(
+            draft.background_id.clone(),
+        ));
+    }
+    // Nothing else can be checked without these three.
+    let (Some(species), Some(class), Some(background)) = (species, class, background) else {
+        return Err(errors);
+    };
 
-    validate_skills(&draft.skills, &class.skill_choices, class.skill_count)?;
+    let method = match draft.method {
+        AbilityMethod::PointBuy => validate_point_buy(&draft.scores),
+        AbilityMethod::StandardArray => validate_standard_array(&draft.scores),
+        AbilityMethod::Rolled => rolled
+            .ok_or(CreationError::RolledValuesMissing)
+            .and_then(|rolled| validate_rolled(&draft.scores, rolled)),
+    };
+    if let Err(e) = method {
+        errors.push(e);
+    }
+    let ability_scores =
+        apply_bonuses(draft.scores, &draft.bonuses, background).unwrap_or_else(|e| {
+            errors.push(e);
+            draft.scores
+        });
+
+    if let Err(e) = validate_skills(&draft.skills, &class.skill_choices, class.skill_count) {
+        errors.push(e);
+    }
     if let Some(dup) = draft.skills.iter().find(|s| background.skills.contains(s)) {
-        return Err(CreationError::DuplicateSkill(dup.clone()));
+        errors.push(CreationError::DuplicateSkill(dup.clone()));
     }
     let mut skills = background.skills.clone();
     skills.extend(draft.skills.iter().cloned());
 
     let (equipment, gold) = match &draft.equipment {
         EquipmentChoice::Package(id) => {
-            let (_, items) = class
-                .equipment_packages
-                .iter()
-                .find(|(pid, _)| pid == id)
-                .ok_or_else(|| CreationError::UnknownEquipment(id.clone()))?;
-            (items.clone(), 0)
+            match class.equipment_packages.iter().find(|(pid, _)| pid == id) {
+                Some((_, items)) => (items.clone(), 0),
+                None => {
+                    errors.push(CreationError::UnknownEquipment(id.clone()));
+                    (Vec::new(), 0)
+                }
+            }
         }
         EquipmentChoice::Gold => (Vec::new(), class.starting_gold),
     };
 
-    match &class.spellcasting {
-        Some(sc) => {
-            validate_picks(
-                "cantrips",
-                &draft.cantrips,
+    let (cantrip_list, spell_list, cantrips, spells): (&[String], &[String], usize, usize) =
+        match &class.spellcasting {
+            Some(sc) => (
                 &sc.cantrip_list,
+                &sc.spell_list,
                 sc.cantrips_known,
-            )?;
-            validate_picks("spells", &draft.spells, &sc.spell_list, sc.spells_prepared)?;
-        }
-        None => {
-            validate_picks("cantrips", &draft.cantrips, &[], 0)?;
-            validate_picks("spells", &draft.spells, &[], 0)?;
-        }
+                sc.spells_prepared,
+            ),
+            None => (&[], &[], 0, 0),
+        };
+    if let Err(e) = validate_picks("cantrips", &draft.cantrips, cantrip_list, cantrips) {
+        errors.push(e);
+    }
+    if let Err(e) = validate_picks("spells", &draft.spells, spell_list, spells) {
+        errors.push(e);
     }
 
+    let feats = validate_choices(
+        data,
+        draft,
+        species,
+        class,
+        background,
+        &mut skills,
+        &mut errors,
+    );
+
+    if !errors.is_empty() {
+        return Err(errors);
+    }
     let con_mod = modifier(ability_scores.constitution) as i32;
     Ok(Character {
         name: name.to_string(),
@@ -189,9 +223,18 @@ pub fn validate_creation(
         cantrips: draft.cantrips.clone(),
         spells: draft.spells.clone(),
         subclass_id: None,
-        feats: Vec::new(),
+        feats,
         hit_point_gains: Vec::new(),
+        choices: draft.choices.clone(),
     })
+}
+
+pub fn validate_creation(
+    data: &RulesData,
+    draft: &CreationDraft,
+    rolled: Option<[u8; 6]>,
+) -> Result<Character, CreationError> {
+    validate_creation_report(data, draft, rolled).map_err(|mut errors| errors.remove(0))
 }
 
 #[cfg(test)]
