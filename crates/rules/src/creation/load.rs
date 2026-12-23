@@ -5,11 +5,6 @@
  ** load.rs
  */
 
-//! Builds a [`RulesData`] from the SRD 5.2 (2024) snapshot
-//! (`data/srd/srd-2024/*.json`) and the feature rules
-//! (`crates/rules/data/srd-2024-features.json`). Pure function: the caller
-//! supplies the parsed JSON, so the API can later feed it from the database
-//! using the same shapes instead of these files.
 
 use super::data::{
     BackgroundDef, ClassDef, FeatDef, ItemDef, RulesData, SpeciesDef, SpeciesTraitChoices,
@@ -20,7 +15,6 @@ use crate::stats::features::FeatureRules;
 use crate::stats::srd::{armor_training, equipment};
 use serde_json::Value;
 
-/// The SRD 5.2 snapshot files, already parsed.
 pub struct SrdSource<'a> {
     pub classes: &'a Value,
     pub species: &'a Value,
@@ -29,10 +23,6 @@ pub struct SrdSource<'a> {
     pub items: &'a Value,
     pub spells: &'a Value,
 }
-
-/// `"Animal Handling"` -> `"animal-handling"`. The SRD text never gives
-/// skills a slug, so this is the one canonical form used everywhere a skill
-/// name is read from the snapshot.
 pub fn skill_slug(name: &str) -> String {
     name.split(|c: char| !c.is_ascii_alphanumeric())
         .filter(|w| !w.is_empty())
@@ -53,9 +43,6 @@ fn arr<'a>(value: &'a Value, key: &str) -> &'a [Value] {
         .unwrap_or_default()
 }
 
-/// The first column of a markdown table in a trait's description, skipping
-/// the header and separator rows (e.g. the Draconic Ancestors, Elven
-/// Lineages and Fiendish Legacies tables).
 fn parse_table_first_column(desc: &str) -> Vec<String> {
     desc.lines()
         .map(str::trim)
@@ -67,7 +54,6 @@ fn parse_table_first_column(desc: &str) -> Vec<String> {
         .collect()
 }
 
-/// `"**Forest Gnome.** ... **Rock Gnome.** ..."` -> `["Forest Gnome", "Rock Gnome"]`.
 fn parse_bold_options(desc: &str) -> Vec<String> {
     desc.split("**")
         .skip(1)
@@ -77,7 +63,6 @@ fn parse_bold_options(desc: &str) -> Vec<String> {
         .collect()
 }
 
-/// The `(X Giant)` name in each `- **...**.` bullet of Giant Ancestry.
 fn parse_parenthesised_bullets(desc: &str) -> Vec<String> {
     desc.lines()
         .filter(|l| l.trim_start().starts_with("- **"))
@@ -89,7 +74,6 @@ fn parse_parenthesised_bullets(desc: &str) -> Vec<String> {
         .collect()
 }
 
-/// `"Insight, Perception, or Survival"` -> 3 skill names.
 fn parse_or_list(text: &str) -> Vec<String> {
     text.split(',')
         .flat_map(|p| p.split(" or "))
@@ -98,17 +82,12 @@ fn parse_or_list(text: &str) -> Vec<String> {
         .collect()
 }
 
-/// Elf's Keen Senses: "You have proficiency in the Insight, Perception, or
-/// Survival skill."
 fn parse_keen_senses(desc: &str) -> Vec<String> {
     let after = desc.split("proficiency in the ").nth(1).unwrap_or_default();
     let list = after.split(" skill").next().unwrap_or_default();
     parse_or_list(list).iter().map(|s| skill_slug(s)).collect()
 }
 
-/// Warlock's Eldritch Invocation Options: one `### Name` section per
-/// invocation. Only the ones with no `*Prerequisite...*` line are legal at
-/// level 1 (every prerequisite in this list requires level 2+).
 fn parse_invocation_options(desc: &str) -> Vec<String> {
     desc.split("\n### ")
         .skip(1)
@@ -134,7 +113,25 @@ fn feature_option<'a>(class: &'a Value, name: &str) -> Option<&'a Value> {
         .find(|f| str_at(f, "name") == Some(name))
 }
 
-/// "You gain Expertise in two of your skill proficiencies..." -> 2.
+fn number_word(word: &str) -> Option<u8> {
+    match word {
+        "one" => Some(1),
+        "two" => Some(2),
+        "three" => Some(3),
+        "four" => Some(4),
+        _ => None,
+    }
+}
+
+fn mastery_count(desc: &str) -> Option<u8> {
+    number_word(
+        desc.split("mastery properties of ")
+            .nth(1)?
+            .split(' ')
+            .next()?,
+    )
+}
+
 fn expertise_count(desc: &str) -> Option<u8> {
     let word = desc.split("Expertise in ").nth(1)?.split(' ').next()?;
     match word {
@@ -146,8 +143,6 @@ fn expertise_count(desc: &str) -> Option<u8> {
     }
 }
 
-/// `starting_equipment` is a list of lettered options; exactly one has no
-/// items (the flat-gold alternative), the rest are item packages.
 fn load_equipment(options: &[Value]) -> (Vec<(String, Vec<String>)>, u32) {
     let mut packages = Vec::new();
     let mut starting_gold = 0;
@@ -201,7 +196,15 @@ fn load_species(species: &[Value]) -> Vec<SpeciesDef> {
                     .collect(),
                 traits: SpeciesTraitChoices {
                     draconic_ancestry: find("Draconic Ancestry").map(parse_table_first_column),
-                    lineage: lineage.map(parse_table_first_column),
+                    // Elves list their lineages in a table, Gnomes in bold paragraphs.
+                    lineage: lineage.map(|d| {
+                        let table = parse_table_first_column(d);
+                        if table.is_empty() {
+                            parse_bold_options(d)
+                        } else {
+                            table
+                        }
+                    }),
                     lineage_has_ability: lineage.is_some() || find("Fiendish Legacy").is_some(),
                     giant_ancestry: find("Giant Ancestry").map(parse_parenthesised_bullets),
                     fiendish_legacy: find("Fiendish Legacy").map(parse_table_first_column),
@@ -240,12 +243,13 @@ fn load_classes(classes: &[Value], features: &FeatureRules, spells: &[Value]) ->
             let (equipment_packages, starting_gold) =
                 load_equipment(arr(data, "starting_equipment"));
 
-            let weapon_mastery = column("weapon-mastery").map(|count| WeaponMastery {
-                count,
-                melee_only: feature(&level1, "Weapon Mastery")
-                    .and_then(|f| str_at(f, "desc"))
-                    .is_some_and(|d| d.contains("Simple or Martial Melee")),
-            });
+            let mastery_desc = feature(&level1, "Weapon Mastery").and_then(|f| str_at(f, "desc"));
+            let weapon_mastery = column("weapon-mastery")
+                .or_else(|| mastery_desc.and_then(mastery_count))
+                .map(|count| WeaponMastery {
+                    count,
+                    melee_only: mastery_desc.is_some_and(|d| d.contains("Simple or Martial Melee")),
+                });
             let spellcasting = features.spellcasting_ability(&slug).map(|ability| {
                 let cantrip_list = spells
                     .iter()
@@ -331,6 +335,7 @@ fn load_backgrounds(backgrounds: &[Value]) -> Vec<BackgroundDef> {
                 equipment_packages,
                 starting_gold,
                 magic_initiate_class,
+                origin_feat: str_at(data, "feat_slug").map(str::to_string),
             }
         })
         .collect()
@@ -344,6 +349,7 @@ fn load_feats(feats: &[Value]) -> Vec<FeatDef> {
             name: str_at(f, "name").unwrap_or_default().to_string(),
             is_origin: str_at(f, "feat_type") == Some("Origin"),
             is_fighting_style: str_at(f, "feat_type") == Some("Fighting Style"),
+            repeatable: f["data"]["repeatable"].as_bool().unwrap_or(false),
         })
         .collect()
 }
@@ -376,8 +382,6 @@ fn load_items(items: &[Value]) -> Result<Vec<ItemDef>, String> {
         .collect()
 }
 
-/// Builds a [`RulesData`] from the SRD 5.2 snapshot. Fails only if the
-/// snapshot's shape does not match what this loader expects.
 pub fn load(source: SrdSource, features: &FeatureRules) -> Result<RulesData, String> {
     let classes_json: Vec<Value> = source
         .classes

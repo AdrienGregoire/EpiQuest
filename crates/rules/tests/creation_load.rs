@@ -82,7 +82,11 @@ fn barbarian_mastery_is_melee_only_fighter_is_not() {
 
     assert_eq!((barbarian.count, barbarian.melee_only), (2, true));
     assert_eq!((fighter.count, fighter.melee_only), (3, false));
-    assert!(data.class("rogue").unwrap().weapon_mastery.is_none());
+    // Rogue Weapon Mastery has no class table column in the snapshot; its
+    // text gives the count: "...mastery properties of two kinds of weapons
+    // of your choice with which you have proficiency...".
+    let rogue = data.class("rogue").unwrap().weapon_mastery.unwrap();
+    assert_eq!((rogue.count, rogue.melee_only), (2, false));
 }
 
 #[test]
