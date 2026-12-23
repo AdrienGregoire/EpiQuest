@@ -50,4 +50,39 @@ pub enum CreationError {
     DuplicateSpell { kind: &'static str, name: String },
     #[error("{kind} not on the class list: {name}")]
     SpellNotAllowed { kind: &'static str, name: String },
+    #[error("unknown skill: {0}")]
+    UnknownSkill(String),
+    #[error("a {0} must be chosen")]
+    MissingChoice(&'static str),
+    #[error("no {0} choice for this character")]
+    UnexpectedChoice(&'static str),
+    #[error("{value} is not a valid {choice}")]
+    InvalidOption { choice: &'static str, value: String },
+    #[error("{ability:?} cannot be the {choice} (Intelligence, Wisdom or Charisma)")]
+    InvalidAbility {
+        choice: &'static str,
+        ability: Ability,
+    },
+    #[error("expected {expected} {choice}, got {got}")]
+    WrongChoiceCount {
+        choice: &'static str,
+        expected: usize,
+        got: usize,
+    },
+    #[error("duplicate {choice}: {value}")]
+    DuplicateChoice { choice: &'static str, value: String },
+    #[error("{0} is not a weapon")]
+    NotAWeapon(String),
+    #[error("{0} is not a melee weapon")]
+    NotAMeleeWeapon(String),
+    #[error("{0} is not a Fighting Style feat")]
+    NotAFightingStyle(String),
+    #[error("{0} is not an Origin feat")]
+    NotAnOriginFeat(String),
+    #[error("feat {0} is already granted and is not repeatable")]
+    FeatAlreadyTaken(String),
+    #[error("Expertise needs proficiency in {0}")]
+    ExpertiseWithoutProficiency(String),
+    #[error("{0} is prepared but not in the spellbook")]
+    SpellNotInSpellbook(String),
 }

@@ -6,6 +6,7 @@
  */
 
 pub mod abilities;
+pub mod choices;
 pub mod data;
 pub mod draft;
 pub mod error;
@@ -17,6 +18,7 @@ pub use abilities::{
     STANDARD_ARRAY, modifier, roll_4d6_drop_lowest, roll_ability_set, validate_point_buy,
     validate_rolled, validate_standard_array,
 };
+pub use choices::{ClassChoices, LevelOneChoices, MagicInitiateChoice, SKILLS, SpeciesChoices};
 pub use data::{
     BackgroundDef, ClassDef, FeatDef, ItemDef, RulesData, SpeciesDef, SpeciesTraitChoices,
     SpellcastingDef, WeaponMastery,
@@ -24,4 +26,4 @@ pub use data::{
 pub use draft::{Character, CreationDraft, EquipmentChoice};
 pub use error::CreationError;
 pub use load::{SrdSource, load};
-pub use validate::{MAX_NAME_LEN, validate_creation, validate_skills};
+pub use validate::{MAX_NAME_LEN, validate_creation, validate_creation_report, validate_skills};

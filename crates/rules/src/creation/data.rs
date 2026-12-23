@@ -9,26 +9,15 @@ use crate::ability::Ability;
 use crate::stats::{ArmorCategory, ArmorStats};
 use serde::{Deserialize, Serialize};
 
-/// Level 1 choices offered by a species' traits, read from the SRD text.
-/// Every field is empty/`false`/`None` except on the species that actually
-/// has that trait.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct SpeciesTraitChoices {
-    /// Dragonborn: Draconic Ancestry (the 10 dragon colors).
     pub draconic_ancestry: Option<Vec<String>>,
-    /// Elf (Elven Lineage) or Gnome (Gnomish Lineage).
     pub lineage: Option<Vec<String>>,
-    /// Whether the lineage also needs an Int/Wis/Cha spellcasting ability pick.
     pub lineage_has_ability: bool,
-    /// Goliath: Giant Ancestry (the 6 giant benefits).
     pub giant_ancestry: Option<Vec<String>>,
-    /// Tiefling: Fiendish Legacy (the 3 legacies) + the same ability pick.
     pub fiendish_legacy: Option<Vec<String>>,
-    /// Elf: Keen Senses (Insight, Perception or Survival).
     pub keen_senses: Option<Vec<String>>,
-    /// Human: Skillful (one skill of your choice, from the full skill list).
     pub skillful: bool,
-    /// Human: Versatile (one Origin feat of your choice).
     pub versatile: bool,
 }
 
@@ -37,8 +26,6 @@ pub struct SpeciesDef {
     pub id: String,
     pub name: String,
     pub speed: u8,
-    /// More than one entry only when the species offers a size choice
-    /// (Human, Tiefling: Medium or Small).
     pub sizes: Vec<String>,
     pub traits: SpeciesTraitChoices,
 }
@@ -49,15 +36,10 @@ pub struct SpellcastingDef {
     pub cantrips_known: usize,
     pub spells_prepared: usize,
     pub cantrip_list: Vec<String>,
-    /// Level 1 spells of the class.
     pub spell_list: Vec<String>,
-    /// Wizard only: the spellbook starts with this many level 1 spells,
-    /// and prepared spells must be chosen from it.
     pub grimoire_size: Option<usize>,
 }
 
-/// How many kinds of weapons Weapon Mastery grants at level 1, and whether
-/// it is restricted to melee weapons (Barbarian) or not (Fighter).
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
 pub struct WeaponMastery {
     pub count: u8,
@@ -76,17 +58,11 @@ pub struct ClassDef {
     pub equipment_packages: Vec<(String, Vec<String>)>,
     pub starting_gold: u32,
     pub spellcasting: Option<SpellcastingDef>,
-    /// Barbarian, Fighter.
     pub weapon_mastery: Option<WeaponMastery>,
-    /// Fighter, Paladin, Ranger: a Fighting Style feat of your choice.
     pub fighting_style: bool,
-    /// Rogue: Expertise in two of the character's own granted skills.
     pub expertise_count: Option<u8>,
-    /// Cleric: Divine Order (Protector or Thaumaturge).
     pub divine_order: Option<Vec<String>>,
-    /// Druid: Primal Order (Magician or Warden).
     pub primal_order: Option<Vec<String>>,
-    /// Warlock: one Eldritch Invocation with no level-1 prerequisite.
     pub eldritch_invocations: Option<Vec<String>>,
 }
 
@@ -98,9 +74,9 @@ pub struct BackgroundDef {
     pub ability_options: Vec<Ability>,
     pub equipment_packages: Vec<(String, Vec<String>)>,
     pub starting_gold: u32,
-    /// Set when the background's Origin feat is Magic Initiate: the class
-    /// whose spell list the 2 cantrips + 1 level 1 spell are chosen from.
     pub magic_initiate_class: Option<String>,
+    #[serde(default)]
+    pub origin_feat: Option<String>,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -109,6 +85,8 @@ pub struct FeatDef {
     pub name: String,
     pub is_origin: bool,
     pub is_fighting_style: bool,
+    #[serde(default)]
+    pub repeatable: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
@@ -116,8 +94,6 @@ pub struct ItemDef {
     pub id: String,
     pub name: String,
     pub armor: Option<ArmorStats>,
-    /// `Some(true)`: melee weapon. `Some(false)`: ranged weapon (has the
-    /// Ammunition property). `None`: not a weapon.
     pub weapon_melee: Option<bool>,
 }
 
