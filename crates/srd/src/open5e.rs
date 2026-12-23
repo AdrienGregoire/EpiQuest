@@ -26,7 +26,7 @@ pub struct Open5eClient {
 impl Open5eClient {
     pub fn new(base_url: &str) -> Result<Self> {
         let http = reqwest::Client::builder()
-            .user_agent("epiquest-srd-importer")
+            .user_agent("ironandspell-srd-importer")
             .timeout(Duration::from_secs(60))
             .build()?;
 
@@ -141,7 +141,6 @@ impl Open5eClient {
             conditions: normalize::conditions(&conditions, document)?,
             feats,
             rules: normalize::rules(&rulesets, document)?,
-            // Filled by `mapper::map_snapshot`, which needs the overrides.
             actions: Vec::new(),
         })
     }
