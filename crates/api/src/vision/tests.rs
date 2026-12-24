@@ -345,3 +345,198 @@ fn test_a_neighbour_with_a_clear_edge_between_is_always_visible() {
         }
     }
 }
+
+fn draw(map_pillars: &[Point], visible: &Visibility) -> Vec<String> {
+    (0..visible.height())
+        .map(|y| {
+            (0..visible.width())
+                .map(
+                    |x| match (visible.contains(p(x, y)), map_pillars.contains(&p(x, y))) {
+                        (true, true) => '#',
+                        (true, false) => '.',
+                        (false, _) => '?',
+                    },
+                )
+                .collect()
+        })
+        .collect()
+}
+
+#[test]
+fn test_golden_pillar_casts_a_shadow_in_an_open_room() {
+    let pillars = [p(3, 2)];
+    let map = sight(7, 5, &[pillar(3, 2)], &[]);
+    let visible = seen(&map, p(0, 2));
+
+    assert_eq!(
+        draw(&pillars, &visible),
+        [".......", "....???", "...#???", "....???", ".......",]
+    );
+}
+
+#[test]
+fn test_golden_room_with_a_doorway_shows_a_cone_through_the_gap() {
+    let wall: Vec<MapEdgeEntry> = (0..7)
+        .filter(|&x| x != 3)
+        .map(|x| horizontal(x, 3, MapEdge::Wall))
+        .collect();
+    let map = sight(7, 6, &[], &wall);
+    let visible = seen(&map, p(3, 0));
+
+    assert_eq!(
+        draw(&[], &visible),
+        [
+            ".......", ".......", ".......", "???.???", "???.???", "???.???",
+        ]
+    );
+}
+
+fn random_parts(seed: u64, size: i32) -> (Vec<MapCellEntry>, Vec<MapEdgeEntry>, Vec<Point>) {
+    let mut rng = Lcg(seed);
+    let (mut cells, mut edges, mut floor) = (Vec::new(), Vec::new(), Vec::new());
+
+    for y in 0..size {
+        for x in 0..size {
+            if rng.next(100) < 6 {
+                cells.push(pillar(x, y));
+            } else {
+                floor.push(p(x, y));
+            }
+            if rng.next(100) < 15 {
+                edges.push(vertical(x, y, MapEdge::Wall));
+            }
+            if rng.next(100) < 15 {
+                edges.push(horizontal(x, y, MapEdge::Wall));
+            }
+        }
+    }
+    (cells, edges, floor)
+}
+
+fn chebyshev(a: Point, b: Point) -> u32 {
+    a.x.abs_diff(b.x).max(a.y.abs_diff(b.y))
+}
+
+#[test]
+fn test_a_larger_vision_radius_never_shows_less_and_respects_the_radius() {
+    for seed in 0..20 {
+        let (cells, edges, floor) = random_parts(seed, 12);
+        let map = sight(12, 12, &cells, &edges);
+
+        for &from in floor.iter().step_by(7) {
+            let unlimited = seen(&map, from);
+            let mut previous = map.visible_from(from, Some(0)).unwrap();
+
+            assert_eq!(previous.cells(), [from]);
+            for radius in 1..=13 {
+                let current = map.visible_from(from, Some(radius)).unwrap();
+
+                assert!(
+                    current
+                        .cells()
+                        .iter()
+                        .all(|&c| chebyshev(from, c) <= radius),
+                    "seed {seed}: a cell is beyond radius {radius}"
+                );
+                assert!(previous.cells().iter().all(|&c| current.contains(c)));
+                assert!(current.cells().iter().all(|&c| unlimited.contains(c)));
+                previous = current;
+            }
+            assert_eq!(previous, unlimited);
+        }
+    }
+}
+
+#[test]
+fn test_every_cell_seen_with_a_radius_is_seen_without_one() {
+    for seed in 0..20 {
+        let (cells, edges, floor) = random_parts(seed, 10);
+        let map = sight(10, 10, &cells, &edges);
+
+        for &from in &floor {
+            let limited = map.visible_from(from, Some(4)).unwrap();
+            let unlimited = seen(&map, from);
+
+            for &c in &floor {
+                if chebyshev(from, c) <= 4 {
+                    assert_eq!(limited.contains(c), unlimited.contains(c), "seed {seed}");
+                }
+            }
+        }
+    }
+}
+
+#[test]
+fn test_the_union_of_viewpoints_does_not_depend_on_their_order() {
+    for seed in 0..20 {
+        let (cells, edges, floor) = random_parts(seed, 10);
+        let map = sight(10, 10, &cells, &edges);
+        let views: Vec<Visibility> = floor.iter().take(6).map(|&f| seen(&map, f)).collect();
+        let mut forward = views[0].clone();
+        let mut backward = views[views.len() - 1].clone();
+
+        for v in &views[1..] {
+            forward.union_with(v).unwrap();
+        }
+        for v in views[..views.len() - 1].iter().rev() {
+            backward.union_with(v).unwrap();
+        }
+        assert_eq!(forward, backward);
+        assert_eq!(forward.count(), forward.cells().len());
+    }
+}
+
+#[test]
+fn test_the_same_map_always_gives_the_same_view() {
+    let (cells, edges, floor) = random_parts(7, 15);
+    let first = sight(15, 15, &cells, &edges);
+    let second = sight(15, 15, &cells, &edges);
+
+    for &from in &floor {
+        assert_eq!(seen(&first, from), seen(&second, from));
+        assert_eq!(seen(&first, from), seen(&first, from));
+    }
+}
+
+#[test]
+fn test_a_door_only_adds_cells_when_it_opens() {
+    for seed in 0..30 {
+        let (cells, mut edges, floor) = random_parts(seed, 10);
+        let door_at = vertical(5, 5, door(DoorState::Closed));
+
+        edges.retain(|e| !(e.x == 5 && e.y == 5 && e.orientation == MapEdgeOrientation::Vertical));
+        let mut with_closed = edges.clone();
+
+        with_closed.push(door_at);
+        let mut with_open = edges;
+
+        with_open.push(vertical(5, 5, door(DoorState::Open)));
+        let closed = sight(10, 10, &cells, &with_closed);
+        let open = sight(10, 10, &cells, &with_open);
+
+        for &from in &floor {
+            let (before, after) = (seen(&closed, from), seen(&open, from));
+
+            assert!(
+                before.cells().iter().all(|&c| after.contains(c)),
+                "seed {seed}: opening a door hid a cell"
+            );
+        }
+    }
+}
+
+#[test]
+fn test_a_full_size_map_stays_within_a_generous_time_budget() {
+    let (cells, edges, floor) = random_parts(1, 200);
+    let started = std::time::Instant::now();
+    let map = sight(200, 200, &cells, &edges);
+
+    for &from in floor.iter().step_by(floor.len() / 30) {
+        assert!(seen(&map, from).count() >= 1);
+    }
+    assert!(
+        started.elapsed() < std::time::Duration::from_secs(10),
+        "took {:?}",
+        started.elapsed()
+    );
+}
