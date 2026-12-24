@@ -26,12 +26,6 @@ pub enum FogError {
     SizeMismatch(i32, i32, i32, i32),
 }
 
-/// Which cells of a map the players can see.
-///
-/// A map starts fully hidden. The game master reveals or hides cells by hand,
-/// and cells seen by a viewpoint can be revealed automatically from a
-/// [`Visibility`]. Revealing never hides anything, and a revealed cell stays
-/// revealed until the game master hides it again.
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Fog {
     width: i32,
@@ -40,7 +34,6 @@ pub struct Fog {
 }
 
 impl Fog {
-    /// A map of `width x height` cells with everything hidden.
     pub fn new(width: i32, height: i32) -> Result<Self, FogError> {
         let side_ok = |side: i32| (1..=MAX_DIMENSION).contains(&side);
 
@@ -80,7 +73,6 @@ impl Fog {
         }
     }
 
-    /// Cells outside the map are never revealed.
     #[must_use]
     pub fn is_revealed(&self, p: Point) -> bool {
         self.in_bounds(p) && self.revealed[self.index(p)]
@@ -99,14 +91,10 @@ impl Fog {
         self.set_cell(p, false)
     }
 
-    /// Reveals the rectangle between two opposite corners (any order, both
-    /// included). Nothing changes if a corner is outside the map.
     pub fn reveal_rect(&mut self, a: Point, b: Point) -> Result<(), FogError> {
         self.set_rect(a, b, true)
     }
 
-    /// Hides the rectangle between two opposite corners (any order, both
-    /// included). Nothing changes if a corner is outside the map.
     pub fn hide_rect(&mut self, a: Point, b: Point) -> Result<(), FogError> {
         self.set_rect(a, b, false)
     }
@@ -140,8 +128,6 @@ impl Fog {
         Ok(())
     }
 
-    /// Reveals every cell of `visibility` (what one or several viewpoints
-    /// see) and returns how many were hidden until now.
     pub fn reveal_visibility(&mut self, visibility: &Visibility) -> Result<usize, FogError> {
         if visibility.width() != self.width || visibility.height() != self.height {
             return Err(FogError::SizeMismatch(
@@ -164,8 +150,6 @@ impl Fog {
         Ok(newly_revealed)
     }
 
-    /// Revealed cells as horizontal runs, in row-major order. Adjacent cells
-    /// of a row are always merged into a single run.
     #[must_use]
     pub fn runs(&self) -> Vec<FogRun> {
         let mut runs = Vec::new();
@@ -189,7 +173,6 @@ impl Fog {
         runs
     }
 
-    /// Rebuilds a fog from its runs. Runs may overlap or touch.
     pub fn from_runs(width: i32, height: i32, runs: &[FogRun]) -> Result<Self, FogError> {
         let mut fog = Self::new(width, height)?;
 
@@ -223,7 +206,6 @@ mod tests {
         FogRun { y, x1, x2 }
     }
 
-    /// Vertical edge on grid line `x`, between cells `(x - 1, y)` and `(x, y)`.
     fn vertical(x: i32, y: i32, edge: MapEdge) -> MapEdgeEntry {
         MapEdgeEntry {
             x,
@@ -500,5 +482,89 @@ mod tests {
             Err(FogError::SizeMismatch(3, 3, 5, 1))
         );
         assert_eq!(fog.count(), 0);
+    }
+
+    fn random_fog(seed: u64, size: i32) -> Fog {
+        let mut rng = Lcg(seed);
+        let density = rng.next(100);
+        let mut fog = Fog::new(size, size).unwrap();
+
+        for y in 0..size {
+            for x in 0..size {
+                if rng.next(100) < density {
+                    fog.reveal_cell(p(x, y)).unwrap();
+                }
+            }
+        }
+        fog
+    }
+
+    #[test]
+    fn test_runs_are_canonical_sorted_disjoint_and_never_touching() {
+        for seed in 0..50 {
+            let runs = random_fog(seed, 20).runs();
+
+            for pair in runs.windows(2) {
+                let (a, b) = (pair[0], pair[1]);
+
+                assert!(a.x1 <= a.x2 && b.x1 <= b.x2);
+                assert!(
+                    a.y < b.y || (a.y == b.y && a.x2 + 1 < b.x1),
+                    "seed {seed}: {a:?} and {b:?} overlap, touch or are out of order"
+                );
+            }
+        }
+    }
+
+    #[test]
+    fn test_revealing_twice_and_hiding_twice_change_nothing_more() {
+        for seed in 0..30 {
+            let mut fog = random_fog(seed, 12);
+            let (a, b) = (p(2, 3), p(9, 8));
+
+            fog.reveal_rect(a, b).unwrap();
+            let once = fog.clone();
+
+            fog.reveal_rect(a, b).unwrap();
+            assert_eq!(fog, once);
+            fog.hide_rect(a, b).unwrap();
+            let hidden = fog.clone();
+
+            fog.hide_rect(a, b).unwrap();
+            assert_eq!(fog, hidden);
+            assert!((2..=9).all(|x| (3..=8).all(|y| !fog.is_revealed(p(x, y)))));
+        }
+    }
+
+    #[test]
+    fn test_auto_reveal_counts_exactly_the_new_cells() {
+        for seed in 0..30 {
+            let mut fog = random_fog(seed, 15);
+            let before = fog.count();
+            let visible = seen(15, 15, &[vertical(7, 7, MapEdge::Wall)], p(3, 7));
+            let fresh = visible
+                .cells()
+                .iter()
+                .filter(|&&c| !fog.is_revealed(c))
+                .count();
+
+            assert_eq!(fog.reveal_visibility(&visible), Ok(fresh));
+            assert_eq!(fog.count(), before + fresh);
+            assert!(visible.cells().iter().all(|&c| fog.is_revealed(c)));
+            assert_eq!(fog.reveal_visibility(&visible), Ok(0));
+        }
+    }
+
+    #[test]
+    fn test_the_wire_format_stays_small_and_survives_json() {
+        let mut fog = Fog::new(200, 200).unwrap();
+
+        fog.reveal_all();
+        let json = serde_json::to_string(&fog.runs()).unwrap();
+        let back: Vec<FogRun> = serde_json::from_str(&json).unwrap();
+
+        assert_eq!(fog.runs().len(), 200);
+        assert!(json.len() < 8_000, "{} bytes", json.len());
+        assert_eq!(Fog::from_runs(200, 200, &back).unwrap(), fog);
     }
 }
