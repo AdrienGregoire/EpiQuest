@@ -10,5 +10,6 @@ pub mod campaigns;
 pub mod fog;
 pub mod invites;
 pub mod maps;
+pub mod measure;
 pub mod probability;
 pub mod rolls;

@@ -9,8 +9,10 @@ pub mod auth;
 pub mod error;
 pub mod fog;
 pub mod grid;
+pub mod measure;
 pub mod models;
 pub mod routes;
+pub mod template;
 pub mod vision;
 
 use axum::{
@@ -59,6 +61,14 @@ pub fn create_app(pool: PgPool) -> Router {
         .route(
             "/campaigns/{id}/maps/{map_id}/fog",
             get(routes::fog::get_fog),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/measure",
+            post(routes::measure::measure),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/template",
+            post(routes::measure::template),
         )
         .route_layer(from_fn_with_state(pool.clone(), require_member));
     let game_master = Router::new()
