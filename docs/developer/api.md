@@ -51,6 +51,8 @@ The route examples below use placeholders such as `{campaign_id}` and `{map_id}`
 | `POST` | `/campaigns/{id}/maps/{map_id}/fog/reveal` | Game master | Reveal `cells`, `rects` (two opposite corners) or `all`. Returns the new fog. |
 | `POST` | `/campaigns/{id}/maps/{map_id}/fog/hide` | Game master | Hide `cells`, `rects` or `all` again. Returns the new fog. |
 | `POST` | `/campaigns/{id}/maps/{map_id}/fog/reveal-from-sight` | Game master | Reveal what `viewpoints` (`x`, `y`, optional `max_distance`) see, walls and doors included. |
+| `POST` | `/campaigns/{id}/maps/{map_id}/measure` | Campaign member | Distance between squares `from` and `to`, with `diagonals` set to `simple` (default) or `alternate` (5-10-5). Returns `{ squares, feet }`. |
+| `POST` | `/campaigns/{id}/maps/{map_id}/template` | Campaign member | Squares covered by an area of effect: `shape` (`sphere`, `cone`, `line`, `cube`) with its sizes in feet, `origin`, `target` (not needed for a sphere) and `respect_walls` (default `true`). Returns `{ count, runs }`. |
 | `POST` | `/campaigns/{id}/rolls` | Campaign member | Roll dice in a campaign. |
 | `GET` | `/campaigns/{id}/rolls` | Campaign member | Read visible campaign rolls. |
 | `POST` | `/dice/probability` | Authenticated | Calculate a dice notation's probability distribution. |

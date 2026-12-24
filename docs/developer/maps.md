@@ -153,9 +153,33 @@ cargo test -p api vision
 
 A map is always looked up **within** the campaign of the URL: asking for a map through another campaign's URL returns `404`, even if the map id is valid.
 
-## Planned
+### Measuring
 
-- **Hexagonal grids.** Offset coordinates would keep `width` x `height` rectangular, with a grid type stored in `maps.data` (defaulting to square) so existing maps stay valid.
-- **Pawns**, so that `reveal-from-sight` can use the party's positions instead of explicit viewpoints.
-- **Distances and area-of-effect templates**, which depend on the grid type.
-- **Server-side filtering** of map data per role.
+One square is 5 ft. Two rules for diagonals, chosen per request with `diagonals`:
+
+| Rule | Cost of a diagonal | Distance of `(dx, dy)` in squares |
+| --- | --- | --- |
+| `simple` (default) | 5 ft like any other square | `max(dx, dy)` |
+| `alternate` | 5 ft, then 10 ft, then 5 ft, and so on | `max(dx, dy) + min(dx, dy) / 2` (rounded down) |
+
+### Templates
+
+The shape uses the vocabulary of the effect format (`docs/project/effects.md`), with distances in feet:
+
+| `shape` | Parameters | Origin square | Covered squares |
+| --- | --- | --- | --- |
+| `sphere` | `radius_ft` | Included | Centers within the radius, straight-line distance, edge included |
+| `cone` | `length_ft` | Not included | Aimed at `target`; as wide as it is long, so half-width at distance `t` is `t / 2` |
+| `line` | `length_ft`, `width_ft` | Not included | Aimed at `target`; strip of the given length and width |
+| `cube` | `size_ft` (multiple of 5) | Not included | `size_ft / 5` squares on a side, one face against the origin square on the side of `target`, centered on the origin's row or column (for an even size, shifted toward `target`) |
+
+A square is covered when its **center** is inside the shape. Cone, line and cube need a `target` different from the origin; only its direction matters, not its distance. Squares outside the map are dropped. Sizes go up to 500 ft.
+
+An area spreads in straight lines from its origin, so with `respect_walls` (default `true`) the squares that walls and closed doors hide from the origin are removed, using the same line-of-sight as the fog of war. Open doors do not block. Set it to `false` to get the bare shape.
+
+The answer is `{ count, runs }`, where `runs` are rows of consecutive squares `{ y, x1, x2 }`, the same format as the fog.
+
+```json
+POST /campaigns/{id}/maps/{map_id}/template
+{ "shape": "cone", "length_ft": 15, "origin": { "x": 10, "y": 10 }, "target": { "x": 15, "y": 10 } }
+```
