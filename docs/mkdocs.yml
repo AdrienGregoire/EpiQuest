@@ -30,14 +30,6 @@ theme:
 
 nav:
   - Introduction: index.md
-  - User guide:
-    - Overview: project/user/index.md
-    - Player's guide: project/user/player-guide.md
-    - Game master's guide: project/user/gm-guide.md
-    - Character creation tutorial: project/user/character-creation-tutorial.md
-    - Game session tutorial: project/user/game-session-tutorial.md
-    - Dice notation reference: project/user/dice-notation.md
-    - FAQ: project/user/faq.md
   - Architecture:
     - Project:
       - Overview: project/introduction.md
@@ -62,6 +54,14 @@ nav:
         - Database: project/benchmarks/database_benchmark.md
         - Frontend: project/benchmarks/frontend_benchmark.md
         - Mobile: project/benchmarks/mobile_benchmark.md
+    - User guide:
+      - Overview: project/user/index.md
+      - Player's guide: project/user/player-guide.md
+      - Game master's guide: project/user/gm-guide.md
+      - Character creation tutorial: project/user/character-creation-tutorial.md
+      - Game session tutorial: project/user/game-session-tutorial.md
+      - Dice notation reference: project/user/dice-notation.md
+      - FAQ: project/user/faq.md
     - Developer:
       - Introduction: developer/introduction.md
       - Build and run: developer/build.md
