@@ -89,6 +89,7 @@ cargo test -p api grid
 - A **wall** or a **closed door** on a cell edge blocks sight through that edge. An **open door** does not.
 - A cell with `blocks_sight` (a pillar, for example) is closed on all four sides: it is visible from outside, but nothing behind it is.
 - Sight does not slip diagonally past the end of a wall.
+- The shadow is **conservative**: the corners of a wall or pillar are opaque, so the cells diagonally behind a pillar are hidden too (see the golden tests in `vision/tests.rs`). It can hide a cell that a thin ray would reach, which is the safe side for a fog of war.
 
 ### Algorithm
 
@@ -115,18 +116,23 @@ cargo run --release -p api --example los_bench
 
 | Scenario | Build (once) | Median | p99 | Max |
 |----------|-------------:|-------:|----:|----:|
-| Open map (worst case) | 0.22 ms | 0.48 ms | 1.19 ms | 1.51 ms |
-| 5 % walls, 1 % pillars | 3.90 ms | 78 us | 157 us | 180 us |
-| 25 % walls, 5 % pillars | 5.52 ms | 70 us | 118 us | 2.47 ms |
-| Open map, 10 cells of vision | 0.23 ms | 48 us | 123 us | 1.48 ms |
+| Open map (worst case) | 0.24 ms | 0.46 ms | 0.64 ms | 0.67 ms |
+| 5 % walls, 1 % pillars | 3.06 ms | 80 us | 147 us | 152 us |
+| 25 % walls, 5 % pillars | 5.33 ms | 69 us | 91 us | 103 us |
+| Open map, 10 cells of vision | 0.23 ms | 42 us | 59 us | 60 us |
 
 These figures come from one run in a Linux container with a release build; they vary with the machine, so rerun the example before quoting them elsewhere. The open map is the worst case because every cell is seen. Even there a full view stays around a millisecond, which is well within the budget of a live session.
 
-Run the tests with:
+### Tests
 
 ```sh
 cargo test -p api vision
 ```
+
+- **Cases**: open map, wall, closed and open door, pillar, corridor, room with a doorway, diagonal slip, wall ends, radius, union of viewpoints, out-of-bounds.
+- **Golden maps**: the view of a pillar and of a doorway is drawn in ASCII (`.` seen, `#` seen pillar, `?` hidden) and compared as is, so a change in the shadows shows up as a readable diff.
+- **Properties on random maps**: A sees B exactly when B sees A; a clear neighbour is always seen; a larger radius never shows less and never goes past the radius; a radius only cuts the view and never changes it inside; opening a door never hides a cell; the union of viewpoints does not depend on their order; the same map always gives the same view.
+- **Time budget**: a debug build handles the largest map with 30 viewpoints in well under 10 s (it takes about a quarter of a second), which only catches an accidental blow-up. It is not a benchmark.
 
 ## Fog of war
 
@@ -144,6 +150,43 @@ cargo test -p api vision
 - The fog lives in the `fog` layer of `map_layers` (one per map, enforced by migration `0015`) and is created on the first change. Changes lock that row, so two simultaneous reveals are both kept.
 - Players only receive what is revealed. Filtering the rest of the map data by role is still planned below.
 
+### Performance
+
+Pure model, measured with the `fog_bench` example on a 200 x 200 map (5 % walls, 1 % pillars), 200 rounds, fixed seed, release build:
+
+```sh
+cargo run --release -p api --example fog_bench
+```
+
+| Operation | Median | p99 |
+|-----------|-------:|----:|
+| Auto-reveal, 1 viewpoint | 90 us | 152 us |
+| Auto-reveal, 6 viewpoints (a party) | 0.57 ms | 0.84 ms |
+| Auto-reveal, 50 viewpoints (request limit) | 4.3 ms | 4.7 ms |
+| `runs()` / `from_runs()`, any fog | 20-110 us | under 150 us |
+| JSON round trip, fully revealed (200 runs, 5 KB) | 15 us | 30 us |
+| JSON round trip, 50 viewpoints (3 777 runs, 100 KB) | 0.31 ms | 0.36 ms |
+| JSON round trip, checkerboard (20 000 runs, 527 KB, worst case) | 1.6 ms | 1.7 ms |
+
+Auto-reveal includes the line of sight of each viewpoint, their union and the reveal. Each viewpoint costs roughly 85 us here, and a request is capped at 50. The checkerboard is the worst case for the stored size, but a fog drawn from sight or rectangles stays close to the first two lines.
+
+The routes were also timed end to end (HTTP layer, authentication and Postgres included) on the same map with 20 requests each, in a release build:
+
+```sh
+cargo test --release -p api --test fog_perf -- --ignored --nocapture
+```
+
+| Request | Median in this run |
+|---------|-------------------:|
+| `reveal-from-sight`, 6 viewpoints | 24-56 ms |
+| `reveal-from-sight`, 50 viewpoints | 22-65 ms |
+| `GET .../fog` | 7-9 ms |
+| `reveal`, one 100 x 100 rectangle | 11-16 ms |
+
+The spread between runs is large (the same request moved between 22 and 56 ms from one run to the next on a 2-core container, with Postgres on the same machine). The geometry is a small part of it: 50 viewpoints cost at most 5 ms of computing, the rest is loading the map, locking and saving the fog row and the JSON. Everything stays far under the 100 ms that feels instant for a click, and the test fails only above a 2 s budget. Measure again on the target machine before quoting these numbers.
+
+Fog tests: `cargo test -p api fog` runs the unit tests (runs are canonical: sorted, disjoint and never touching; reveal and hide twice change nothing more; auto-reveal counts exactly the new cells; the JSON format round trips) and the integration tests in `crates/api/tests/fog.rs`.
+
 ## Access and visibility
 
 | Action | Who |
@@ -152,10 +195,3 @@ cargo test -p api vision
 | Create, update and delete maps | The game master |
 
 A map is always looked up **within** the campaign of the URL: asking for a map through another campaign's URL returns `404`, even if the map id is valid.
-
-## Planned
-
-- **Hexagonal grids.** Offset coordinates would keep `width` x `height` rectangular, with a grid type stored in `maps.data` (defaulting to square) so existing maps stay valid.
-- **Pawns**, so that `reveal-from-sight` can use the party's positions instead of explicit viewpoints.
-- **Distances and area-of-effect templates**, which depend on the grid type.
-- **Server-side filtering** of map data per role.
