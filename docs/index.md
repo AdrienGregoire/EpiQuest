@@ -4,6 +4,15 @@ This project is a virtual tabletop for role-playing games. It aims to help a gam
 
 This site documents the **current state of the project**, not only its target vision. The Rust backend, the PostgreSQL schema, the React/TypeScript web client (`web/`) and the Kotlin Multiplatform mobile client (`mobile/`) are all in this repository. Some database entities and product capabilities are still foundations or planned work rather than complete user-facing features.
 
+## User guide
+
+- [Player's guide](user/player-guide.md)
+- [Game master's guide](user/gm-guide.md)
+- [Character creation tutorial](user/character-creation-tutorial.md)
+- [Game session tutorial](user/game-session-tutorial.md)
+- [Dice notation reference](user/dice-notation.md)
+- [FAQ](user/faq.md)
+
 ## Project
 
 - [Project overview](project/introduction.md)
