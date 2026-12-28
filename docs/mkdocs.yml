@@ -42,6 +42,7 @@ nav:
       - Character creation: project/character-creation.md
       - Derived stats: project/derived-stats.md
       - Level up: project/level-up.md
+      - Character life: project/character-life.md
       - Generic effect format: project/effects.md
       - Decisions:
         - 0001 Generic effect format: project/decisions/0001-generic-effect-format.md
