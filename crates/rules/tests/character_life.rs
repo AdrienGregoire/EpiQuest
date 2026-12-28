@@ -5,7 +5,6 @@
  ** character_life.rs
  */
 
-
 use rules::creation::{AbilityScores, Character, LevelOneChoices};
 use rules::life::currency::value_cp;
 use rules::life::{
@@ -245,7 +244,7 @@ fn long_rest_restores_everything() {
 
 #[test]
 fn spell_slots_are_expended_and_recovered() {
-    let l = limits(30); 
+    let l = limits(30);
     let expend = |level| LifeCommand::ExpendSpellSlot { level };
     let s = run(state(30, 30), &l, &[expend(2), expend(2)]);
 

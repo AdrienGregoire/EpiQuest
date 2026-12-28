@@ -5,7 +5,6 @@
  ** currency.rs
  */
 
-
 use crate::stats::Currency;
 
 const COINS: [(Coin, u64); 5] = [

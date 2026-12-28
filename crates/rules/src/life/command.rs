@@ -74,7 +74,7 @@ pub enum LifeCommand {
     },
 }
 
->#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize)]
 pub struct LifeOutcome {
     pub state: CharacterState,
     pub summary: String,
