@@ -7,9 +7,13 @@
 
 pub mod auth;
 pub mod error;
+pub mod fog;
 pub mod grid;
+pub mod measure;
 pub mod models;
+pub mod pdf;
 pub mod routes;
+pub mod template;
 pub mod vision;
 
 use axum::{
@@ -55,6 +59,22 @@ pub fn create_app(pool: PgPool) -> Router {
         )
         .route("/campaigns/{id}/maps", get(routes::maps::list_maps))
         .route("/campaigns/{id}/maps/{map_id}", get(routes::maps::get_map))
+        .route(
+            "/campaigns/{id}/maps/{map_id}/fog",
+            get(routes::fog::get_fog),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/measure",
+            post(routes::measure::measure),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/template",
+            post(routes::measure::template),
+        )
+        .route(
+            "/campaigns/{id}/characters/{character_id}/pdf",
+            get(routes::character_pdf::export_character_pdf),
+        )
         .route_layer(from_fn_with_state(pool.clone(), require_member));
     let game_master = Router::new()
         .route(
@@ -73,6 +93,18 @@ pub fn create_app(pool: PgPool) -> Router {
         .route(
             "/campaigns/{id}/maps/{map_id}",
             patch(routes::maps::update_map).delete(routes::maps::delete_map),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/fog/reveal",
+            post(routes::fog::reveal),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/fog/hide",
+            post(routes::fog::hide),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/fog/reveal-from-sight",
+            post(routes::fog::reveal_from_sight),
         )
         .route_layer(from_fn_with_state(pool.clone(), require_gm));
 

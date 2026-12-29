@@ -5,7 +5,7 @@
 ** HTTP API client
 */
 
-const API_BASE = "/api";
+export const API_BASE = "/api";
 
 export class ApiError extends Error {
   readonly status: number;
@@ -22,7 +22,7 @@ type RequestOptions = {
   body?: unknown;
 };
 
-async function errorMessage(response: Response): Promise<string> {
+export async function errorMessage(response: Response): Promise<string> {
   try {
     const data: unknown = await response.json();
 

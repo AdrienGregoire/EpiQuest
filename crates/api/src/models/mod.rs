@@ -6,6 +6,8 @@
  */
 
 pub mod campaign;
+pub mod character;
+pub mod fog;
 pub mod invite;
 pub mod map;
 pub mod member;

@@ -263,6 +263,116 @@ pub struct MapResponse {
     pub updated_at: DateTime<chrono::Utc>,
 }
 
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FogRun {
+    pub y: i32,
+    pub x1: i32,
+    pub x2: i32,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FogResponse {
+    pub map_id: Uuid,
+    pub width: i32,
+    pub height: i32,
+    pub revealed: Vec<FogRun>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FogCell {
+    pub x: i32,
+    pub y: i32,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FogRect {
+    pub x1: i32,
+    pub y1: i32,
+    pub x2: i32,
+    pub y2: i32,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct FogChangeRequest {
+    #[serde(default)]
+    pub all: bool,
+    #[serde(default)]
+    pub cells: Vec<FogCell>,
+    #[serde(default)]
+    pub rects: Vec<FogRect>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct FogViewpoint {
+    pub x: i32,
+    pub y: i32,
+    #[serde(default)]
+    pub max_distance: Option<u32>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct RevealFromSightRequest {
+    pub viewpoints: Vec<FogViewpoint>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct GridPoint {
+    pub x: i32,
+    pub y: i32,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum DiagonalRule {
+    #[default]
+    Simple,
+    Alternate,
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+pub struct MeasureRequest {
+    pub from: GridPoint,
+    pub to: GridPoint,
+    #[serde(default)]
+    pub diagonals: DiagonalRule,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MeasureResponse {
+    pub squares: u32,
+    pub feet: u32,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "shape", rename_all = "lowercase")]
+pub enum TemplateShape {
+    Sphere { radius_ft: u32 },
+    Cone { length_ft: u32 },
+    Line { length_ft: u32, width_ft: u32 },
+    Cube { size_ft: u32 },
+}
+
+fn default_true() -> bool {
+    true
+}
+
+#[derive(Debug, Clone, Copy, Serialize, Deserialize)]
+pub struct TemplateRequest {
+    #[serde(flatten)]
+    pub shape: TemplateShape,
+    pub origin: GridPoint,
+    #[serde(default)]
+    pub target: Option<GridPoint>,
+    #[serde(default = "default_true")]
+    pub respect_walls: bool,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+pub struct TemplateResponse {
+    pub count: usize,
+    pub runs: Vec<FogRun>,
+}
+
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct ProbabilityRequest {
     pub notation: String,

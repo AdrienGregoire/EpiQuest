@@ -58,6 +58,38 @@ For a focused API integration test, run:
 cargo test -p api --test maps
 ```
 
+### Run the campaign tests
+
+The campaign tests also need PostgreSQL (`docker compose up -d postgres`). To run the campaign tests (create, list, access rules, update, delete):
+
+```sh
+cargo test -p api --test campaigns
+```
+
+To run the invite and membership tests (invites, joining a campaign, members):
+
+```sh
+cargo test -p api --test invites
+```
+
+To run both at once:
+
+```sh
+cargo test -p api --test campaigns --test invites
+```
+
+To run a single test, pass its name as a filter:
+
+```sh
+cargo test -p api --test campaigns test_delete_campaign
+```
+
+To run the web client's campaign page tests, from `web/`:
+
+```sh
+npx vitest run src/pages/campaigns.test.tsx
+```
+
 ## Build and run the web client
 
 The web client lives in `web/`. Start the API first (see above), then:
