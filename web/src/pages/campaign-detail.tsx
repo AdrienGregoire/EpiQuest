@@ -12,6 +12,7 @@ import { useCampaign, useMembers } from "@/api/campaigns";
 import { InvitePanel } from "@/components/campaigns/invite-panel";
 import { PageTitle } from "@/components/layout/page-title";
 import { Alert } from "@/components/ui/alert";
+import { buttonStyles } from "@/components/ui/button";
 import { formatDate } from "@/lib/format";
 
 const ROLE_LABELS = { gm: "Game master", player: "Player" } as const;
@@ -64,6 +65,15 @@ export function CampaignDetailPage() {
         <time dateTime={campaign.data.created_at}>{formatDate(campaign.data.created_at)}</time>.
       </p>
       {campaign.data.description && <p className="mt-4 max-w-prose whitespace-pre-line">{campaign.data.description}</p>}
+
+      <div className="mt-6">
+        <Link
+          to={`/campaigns/${campaign.data.id}/character`}
+          className={buttonStyles({ variant: "secondary", size: "md" })}
+        >
+          Character wizard &amp; sheet
+        </Link>
+      </div>
 
       <section aria-labelledby="members-heading" className="mt-8">
         <h2 id="members-heading" className="text-xl font-semibold">
