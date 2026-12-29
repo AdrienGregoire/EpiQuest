@@ -26,6 +26,12 @@ const VISIBILITY_LABELS: Record<RollVisibility, string> = {
   hidden: "Hidden (GM only)",
 };
 
+type HistoryState = {
+  campaignId: string | null;
+  items: RollResponse[];
+  error: string | null;
+};
+
 export function DiceRoller({ campaignId }: DiceRollerProps) {
   const osReducedMotion = useReducedMotion();
   const [disableAnimations, setDisableAnimations] = useState(false);
@@ -33,39 +39,42 @@ export function DiceRoller({ campaignId }: DiceRollerProps) {
 
   const [notation, setNotation] = useState("1d20");
   const [visibility, setVisibility] = useState<RollVisibility>("public");
-  const [history, setHistory] = useState<RollResponse[]>([]);
+  const [historyState, setHistoryState] = useState<HistoryState>({
+    campaignId: null,
+    items: [],
+    error: null,
+  });
   const [probability, setProbability] = useState<ProbabilityResponse | null>(null);
   const [latestRoll, setLatestRoll] = useState<RollResponse | null>(null);
 
-  const [isLoadingHistory, setIsLoadingHistory] = useState(true);
   const [isRolling, setIsRolling] = useState(false);
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [isPulsing, setIsPulsing] = useState(false);
 
   const [rollError, setRollError] = useState<string | null>(null);
   const [probError, setProbError] = useState<string | null>(null);
-  const [historyError, setHistoryError] = useState<string | null>(null);
   const [announcement, setAnnouncement] = useState("");
+
+  const isLoadingHistory = historyState.campaignId !== campaignId;
+  const history = historyState.items;
+  const historyError = historyState.error;
 
   useEffect(() => {
     let active = true;
-    setIsLoadingHistory(true);
-    setHistoryError(null);
 
     getCampaignRolls(campaignId, { limit: 50 })
       .then((items) => {
         if (active) {
-          setHistory(items);
+          setHistoryState({ campaignId, items, error: null });
         }
       })
       .catch((err) => {
         if (active) {
-          setHistoryError(err instanceof Error ? err.message : "Unable to load roll history.");
-        }
-      })
-      .finally(() => {
-        if (active) {
-          setIsLoadingHistory(false);
+          setHistoryState((prev) => ({
+            campaignId,
+            items: prev.campaignId === campaignId ? prev.items : [],
+            error: err instanceof Error ? err.message : "Unable to load roll history.",
+          }));
         }
       });
 
@@ -89,12 +98,16 @@ export function DiceRoller({ campaignId }: DiceRollerProps) {
     try {
       const response = await rollCampaignDice(campaignId, { notation: trimmed, visibility });
       setLatestRoll(response);
-      setHistory((prev) => [response, ...prev]);
+      setHistoryState((prev) => ({
+        campaignId,
+        items: [response, ...(prev.campaignId === campaignId ? prev.items : [])],
+        error: null,
+      }));
 
       if (response.total !== null) {
         setAnnouncement(`Rolled ${response.notation ?? trimmed}: total ${response.total}.`);
       } else {
-        setAnnouncement(`Hidden roll recorded.`);
+        setAnnouncement("Hidden roll recorded.");
       }
 
       if (!animationsDisabled) {
