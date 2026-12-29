@@ -6,7 +6,7 @@
 */
 
 import { API_BASE, ApiError, errorMessage } from "@/api/client";
-import type { RollRequest, RollResponse } from "@/api/types";
+import type { RollRequest, RollResponse, SkillDefinition, SkillRollEntry } from "@/api/types";
 
 export async function rollCampaignDice(campaignId: string, payload: RollRequest): Promise<RollResponse> {
   let response: Response;
@@ -46,4 +46,44 @@ export function extractFirstD20(result: unknown): number | null {
     }
   }
   return null;
+}
+
+function sampleD20(): number {
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    const maxUnbiased = Math.floor(0x100000000 / 20) * 20;
+    const buffer = new Uint32Array(1);
+    let value = maxUnbiased;
+
+    while (value >= maxUnbiased) {
+      crypto.getRandomValues(buffer);
+      value = buffer[0];
+    }
+    return (value % 20) + 1;
+  }
+  return Math.floor(Math.random() * 20) + 1;
+}
+
+export function createLocalSkillRollFallback(
+  skill: SkillDefinition,
+  notation: string,
+  bonus: number,
+): SkillRollEntry {
+  const d20 = sampleD20();
+  const id =
+    typeof crypto !== "undefined" && typeof crypto.randomUUID === "function"
+      ? crypto.randomUUID()
+      : `${Date.now()}-${skill.id}`;
+
+  return {
+    id,
+    skillId: skill.id,
+    skillName: skill.name,
+    ability: skill.ability,
+    notation,
+    total: d20 + bonus,
+    d20,
+    source: "local-fallback",
+    visibility: "public",
+    createdAt: new Date().toLocaleTimeString(),
+  };
 }

@@ -6,7 +6,7 @@
 */
 
 import { useState } from "react";
-import { extractFirstD20, rollCampaignDice } from "@/api/rolls";
+import { createLocalSkillRollFallback, extractFirstD20, rollCampaignDice } from "@/api/rolls";
 import type { CharacterSheet, SkillDefinition, SkillRollEntry } from "@/api/types";
 import { ExportPdfButton } from "@/components/characters/export-pdf-button";
 import { Alert } from "@/components/ui/alert";
@@ -64,22 +64,9 @@ export function InteractiveCharacterSheet({ character, onEdit, onHpChange }: Int
       setAnnouncement(`${skill.name} roll: ${total} (${notation}).`);
     } catch {
       const bonus = skillBonus(character, skill);
-      const d20 = Math.floor(Math.random() * 20) + 1;
-      const total = d20 + bonus;
-      const entry: SkillRollEntry = {
-        id: crypto.randomUUID(),
-        skillId: skill.id,
-        skillName: skill.name,
-        ability: skill.ability,
-        notation,
-        total,
-        d20,
-        source: "local-fallback",
-        visibility: "public",
-        createdAt: new Date().toLocaleTimeString(),
-      };
+      const entry = createLocalSkillRollFallback(skill, notation, bonus);
       setRolls((prev) => [entry, ...prev]);
-      setAnnouncement(`${skill.name} local roll: ${total} (${notation}).`);
+      setAnnouncement(`${skill.name} local roll: ${entry.total} (${notation}).`);
       setRollError("Server roll unavailable; rolled locally for preview.");
     } finally {
       setRollingSkillId(null);
