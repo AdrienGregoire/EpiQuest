@@ -49,6 +49,11 @@ export type RollRequest = {
   visibility: RollVisibility;
 };
 
+export type RollHistoryQuery = {
+  before?: string;
+  limit?: number;
+};
+
 export type RollResponse = {
   id: string;
   campaign_id: string;
@@ -59,6 +64,23 @@ export type RollResponse = {
   result: unknown;
   total: number | null;
   created_at: string;
+};
+
+export type ProbabilityRequest = {
+  notation: string;
+};
+
+export type ProbabilityPoint = {
+  value: number;
+  probability: number;
+};
+
+export type ProbabilityResponse = {
+  notation: string;
+  min: number;
+  max: number;
+  mean: number;
+  distribution: ProbabilityPoint[];
 };
 
 export type AbilityKey = "str" | "dex" | "con" | "int" | "wis" | "cha";

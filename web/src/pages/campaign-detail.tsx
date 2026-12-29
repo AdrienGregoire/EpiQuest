@@ -66,12 +66,18 @@ export function CampaignDetailPage() {
       </p>
       {campaign.data.description && <p className="mt-4 max-w-prose whitespace-pre-line">{campaign.data.description}</p>}
 
-      <div className="mt-6">
+      <div className="mt-6 flex flex-wrap gap-3">
         <Link
           to={`/campaigns/${campaign.data.id}/character`}
           className={buttonStyles({ variant: "secondary", size: "md" })}
         >
           Character wizard &amp; sheet
+        </Link>
+        <Link
+          to={`/campaigns/${campaign.data.id}/dice`}
+          className={buttonStyles({ variant: "secondary", size: "md" })}
+        >
+          Dice roller
         </Link>
       </div>
 
