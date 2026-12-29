@@ -67,3 +67,9 @@ impl From<sqlx::Error> for AppError {
         AppError::Internal(err.to_string())
     }
 }
+
+impl From<crate::pdf::PdfError> for AppError {
+    fn from(err: crate::pdf::PdfError) -> Self {
+        AppError::Internal(err.to_string())
+    }
+}

@@ -56,6 +56,7 @@ The route examples below use placeholders such as `{campaign_id}` and `{map_id}`
 | `POST` | `/campaigns/{id}/rolls` | Campaign member | Roll dice in a campaign. |
 | `GET` | `/campaigns/{id}/rolls` | Campaign member | Read visible campaign rolls. |
 | `POST` | `/dice/probability` | Authenticated | Calculate a dice notation's probability distribution. |
+| `GET` | `/campaigns/{id}/characters/{character_id}/pdf` | Owner or game master | Export a character sheet as a downloadable A4 PDF (`application/pdf`, `Content-Disposition: attachment`, `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`). |
 
 ## Responses and errors
 

@@ -11,6 +11,7 @@ pub mod fog;
 pub mod grid;
 pub mod measure;
 pub mod models;
+pub mod pdf;
 pub mod routes;
 pub mod template;
 pub mod vision;
@@ -69,6 +70,10 @@ pub fn create_app(pool: PgPool) -> Router {
         .route(
             "/campaigns/{id}/maps/{map_id}/template",
             post(routes::measure::template),
+        )
+        .route(
+            "/campaigns/{id}/characters/{character_id}/pdf",
+            get(routes::character_pdf::export_character_pdf),
         )
         .route_layer(from_fn_with_state(pool.clone(), require_member));
     let game_master = Router::new()
