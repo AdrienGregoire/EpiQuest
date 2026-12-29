@@ -2,31 +2,48 @@
 ** EPITECH PROJECT, 2026
 ** rolls.ts
 ** File description:
-** Campaign dice roll API helper
+** Campaign dice roll and probability API helpers
 */
 
-import { API_BASE, ApiError, errorMessage } from "@/api/client";
-import type { RollRequest, RollResponse, SkillDefinition, SkillRollEntry } from "@/api/types";
+import { api } from "@/api/client";
+import type {
+  ProbabilityResponse,
+  RollHistoryQuery,
+  RollRequest,
+  RollResponse,
+  SkillDefinition,
+  SkillRollEntry,
+} from "@/api/types";
+
+const PROBABILITY_PATH = "/dice/probability";
 
 export async function rollCampaignDice(campaignId: string, payload: RollRequest): Promise<RollResponse> {
-  let response: Response;
+  return api<RollResponse>(`/campaigns/${encodeURIComponent(campaignId)}/rolls`, {
+    method: "POST",
+    body: payload,
+  });
+}
 
-  try {
-    response = await fetch(`${API_BASE}/campaigns/${encodeURIComponent(campaignId)}/rolls`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      credentials: "same-origin",
-      body: JSON.stringify(payload),
-    });
-  } catch {
-    throw new ApiError(0, "Cannot reach the server. Check your connection and try again.");
+export async function getCampaignRolls(
+  campaignId: string,
+  query: RollHistoryQuery = {},
+): Promise<RollResponse[]> {
+  const params = new URLSearchParams();
+  if (query.limit !== undefined) {
+    params.set("limit", String(query.limit));
   }
-
-  if (!response.ok) {
-    throw new ApiError(response.status, await errorMessage(response));
+  if (query.before) {
+    params.set("before", query.before);
   }
+  const suffix = params.toString() ? `?${params.toString()}` : "";
+  return api<RollResponse[]>(`/campaigns/${encodeURIComponent(campaignId)}/rolls${suffix}`);
+}
 
-  return (await response.json()) as RollResponse;
+export async function getDiceProbability(notation: string): Promise<ProbabilityResponse> {
+  return api<ProbabilityResponse>(PROBABILITY_PATH, {
+    method: "POST",
+    body: { notation },
+  });
 }
 
 export function extractFirstD20(result: unknown): number | null {
