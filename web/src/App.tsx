@@ -13,6 +13,7 @@ import { CampaignDetailPage } from "@/pages/campaign-detail";
 import { CampaignsPage } from "@/pages/campaigns";
 import { CharacterSheetPage } from "@/pages/character-sheet";
 import { DesignSystemPage } from "@/pages/design-system";
+import { DicePage } from "@/pages/dice";
 import { LegalPage } from "@/pages/legal";
 import { LoginPage } from "@/pages/login";
 import { NewCampaignPage } from "@/pages/new-campaign";
@@ -38,6 +39,7 @@ export function App() {
           <Route path="campaigns/new" element={<NewCampaignPage />} />
           <Route path="campaigns/:id" element={<CampaignDetailPage />} />
           <Route path="campaigns/:id/character" element={<CharacterSheetPage />} />
+          <Route path="campaigns/:id/dice" element={<DicePage />} />
           <Route path="design-system" element={<DesignSystemPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
