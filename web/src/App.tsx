@@ -11,6 +11,7 @@ import { AuthLayout } from "@/components/layout/auth-layout";
 import { GuestOnly, RequireAuth } from "@/components/layout/route-guards";
 import { CampaignDetailPage } from "@/pages/campaign-detail";
 import { CampaignsPage } from "@/pages/campaigns";
+import { CharacterSheetPage } from "@/pages/character-sheet";
 import { DesignSystemPage } from "@/pages/design-system";
 import { LegalPage } from "@/pages/legal";
 import { LoginPage } from "@/pages/login";
@@ -36,6 +37,7 @@ export function App() {
           <Route path="campaigns" element={<CampaignsPage />} />
           <Route path="campaigns/new" element={<NewCampaignPage />} />
           <Route path="campaigns/:id" element={<CampaignDetailPage />} />
+          <Route path="campaigns/:id/character" element={<CharacterSheetPage />} />
           <Route path="design-system" element={<DesignSystemPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
