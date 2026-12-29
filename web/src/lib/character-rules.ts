@@ -65,6 +65,15 @@ export function skillRollNotation(character: CharacterSheet, skill: SkillDefinit
   return bonus === 0 ? "1d20" : `1d20${formatModifier(bonus)}`;
 }
 
+export function rollD20Fallback(): number {
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    const buffer = new Uint32Array(1);
+    crypto.getRandomValues(buffer);
+    return (buffer[0] % 20) + 1;
+  }
+  return Math.floor(Math.random() * 20) + 1;
+}
+
 export function roll4d6DropLowest(): number {
   const dice = Array.from({ length: 4 }, () => Math.floor(Math.random() * 6) + 1).sort((a, b) => a - b);
   return dice.slice(1).reduce((sum, value) => sum + value, 0);
