@@ -19,7 +19,7 @@ afterEach(() => {
 describe("ExportPdfButton", () => {
   it("downloads the character PDF using the Content-Disposition filename", async () => {
     const fetchMock = vi.fn().mockResolvedValue(
-      new Response(new Blob(["%PDF-1.4\n"], { type: "application/pdf" }), {
+      new Response("%PDF-1.4\n", {
         status: 200,
         headers: {
           "Content-Type": "application/pdf",

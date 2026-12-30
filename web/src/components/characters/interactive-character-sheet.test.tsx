@@ -55,7 +55,7 @@ describe("InteractiveCharacterSheet", () => {
     fireEvent.click(screen.getByRole("button", { name: /Roll Arcana/i }));
 
     await waitFor(() => {
-      expect(screen.getByText(/17/)).toBeInTheDocument();
+      expect(screen.getByText("Arcana roll: 17 (1d20+5).")).toBeInTheDocument();
     });
 
     expect(await a11yViolations(container)).toEqual([]);
