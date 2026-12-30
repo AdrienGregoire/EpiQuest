@@ -72,6 +72,14 @@ pub fn create_app(pool: PgPool) -> Router {
             post(routes::measure::template),
         )
         .route(
+            "/campaigns/{id}/character-options",
+            get(routes::characters::options),
+        )
+        .route(
+            "/campaigns/{id}/characters",
+            get(routes::characters::list_mine).post(routes::characters::create),
+        )
+        .route(
             "/campaigns/{id}/characters/{character_id}/pdf",
             get(routes::character_pdf::export_character_pdf),
         )
