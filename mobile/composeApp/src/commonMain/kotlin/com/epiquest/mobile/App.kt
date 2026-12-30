@@ -22,8 +22,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import com.ironandspell.mobile.api.ApiClient
 import com.ironandspell.mobile.api.AuthRepository
+import com.ironandspell.mobile.api.CharacterRepository
 import com.ironandspell.mobile.auth.AuthController
 import com.ironandspell.mobile.auth.AuthUiState
+import com.ironandspell.mobile.ui.CampaignsScreen
 import com.ironandspell.mobile.ui.HomeScreen
 import com.ironandspell.mobile.ui.LoginScreen
 import com.ironandspell.mobile.ui.RegisterScreen
@@ -31,13 +33,15 @@ import com.ironandspell.mobile.ui.RegisterScreen
 @Composable
 fun App() {
     val scope = rememberCoroutineScope()
+    val client = remember { ApiClient() }
+    val characterRepo = remember(client) { CharacterRepository(client) }
     val controller = remember(scope) {
-        val client = ApiClient()
         val repo = AuthRepository(client)
         AuthController(repo, scope)
     }
 
     var showRegister by remember { mutableStateOf(false) }
+    var showCampaigns by remember { mutableStateOf(false) }
 
     LaunchedEffect(controller) {
         controller.checkSession()
@@ -74,11 +78,16 @@ fun App() {
                 }
             }
             is AuthUiState.Authenticated -> {
-                HomeScreen(
-                    user = state.user,
-                    isSubmitting = controller.isSubmitting,
-                    onLogout = controller::logout,
-                )
+                if (showCampaigns) {
+                    CampaignsScreen(repo = characterRepo, onExit = { showCampaigns = false })
+                } else {
+                    HomeScreen(
+                        user = state.user,
+                        isSubmitting = controller.isSubmitting,
+                        onOpenCampaigns = { showCampaigns = true },
+                        onLogout = controller::logout,
+                    )
+                }
             }
         }
     }
