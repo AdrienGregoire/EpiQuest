@@ -14,5 +14,6 @@ pub mod map;
 pub mod member;
 pub mod pawn;
 pub mod roll;
+pub mod rules_data;
 pub mod session;
 pub mod user;

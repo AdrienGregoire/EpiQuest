@@ -448,6 +448,17 @@ pub struct UpdatePawnRequest {
     pub visible_to_players: Option<bool>,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CharacterSummary {
+    pub id: Uuid,
+    pub name: String,
+    pub class_name: String,
+    pub species_name: String,
+    pub level: i16,
+    pub max_hp: i32,
+    pub armor_class: i32,
+}
+
 // Unit Tests
 #[cfg(test)]
 mod tests {

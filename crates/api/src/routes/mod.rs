@@ -8,6 +8,7 @@
 pub mod auth;
 pub mod campaigns;
 pub mod character_pdf;
+pub mod characters;
 pub mod fog;
 pub mod invites;
 pub mod layers;
