@@ -106,6 +106,22 @@ pub fn create_app(pool: PgPool) -> Router {
             "/campaigns/{id}/maps/{map_id}/fog/reveal-from-sight",
             post(routes::fog::reveal_from_sight),
         )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/layers",
+            get(routes::layers::list_layers).post(routes::layers::create_layer),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/layers/{layer_id}",
+            patch(routes::layers::update_layer).delete(routes::layers::delete_layer),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/pawns",
+            get(routes::pawns::list_pawns).post(routes::pawns::create_pawn),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/pawns/{pawn_id}",
+            patch(routes::pawns::update_pawn).delete(routes::pawns::delete_pawn),
+        )
         .route_layer(from_fn_with_state(pool.clone(), require_gm));
 
     Router::new()

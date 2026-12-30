@@ -123,6 +123,15 @@ JSON.
 cargo test -p rules --test derived_stats
 ```
 
+Multi-level reference fixtures (levels 1 through 5 for Fighter, Wizard, Rogue,
+Paladin, Warlock, Ranger, Bard and Druid) live in
+`crates/rules/fixtures/characters/*.json` and are checked against every
+computed value and breakdown invariant by `crates/rules/tests/reference_characters.rs`:
+
+```bash
+cargo test -p rules --test reference_characters
+```
+
 ## Not covered yet
 
 - Multiclassing (one class per character, like the `characters` table).

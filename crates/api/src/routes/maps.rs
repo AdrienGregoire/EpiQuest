@@ -24,7 +24,7 @@ use crate::{
 const MAX_NAME_LEN: usize = 100;
 const MAX_URL_LEN: usize = 2048;
 
-fn validate_name(name: &str) -> Result<String, AppError> {
+pub(super) fn validate_name(name: &str) -> Result<String, AppError> {
     let name = name.trim();
 
     if name.is_empty() {
