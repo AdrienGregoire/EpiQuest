@@ -27,6 +27,7 @@ import com.ironandspell.mobile.api.UserResponse
 fun HomeScreen(
     user: UserResponse,
     isSubmitting: Boolean,
+    onOpenCampaigns: () -> Unit,
     onLogout: (allDevices: Boolean) -> Unit,
 ) {
     Column(
@@ -41,7 +42,13 @@ fun HomeScreen(
 
         Spacer(Modifier.height(24.dp))
 
-        Button(
+        Button(onClick = onOpenCampaigns, modifier = Modifier.fillMaxWidth()) {
+            Text("My campaigns")
+        }
+
+        Spacer(Modifier.height(8.dp))
+
+        OutlinedButton(
             onClick = { onLogout(false) },
             enabled = !isSubmitting,
             modifier = Modifier.fillMaxWidth(),
