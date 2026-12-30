@@ -13,23 +13,49 @@ pub mod measure;
 pub mod models;
 pub mod pdf;
 pub mod routes;
+pub mod security;
 pub mod template;
 pub mod vision;
 
 use axum::{
     Router,
-    middleware::from_fn_with_state,
+    extract::DefaultBodyLimit,
+    http::{HeaderValue, Method, header},
+    middleware::{from_fn, from_fn_with_state},
     routing::{delete, get, patch, post},
 };
 use sqlx::PgPool;
+use tower_http::cors::CorsLayer;
 
-use crate::auth::permissions::{require_auth, require_gm, require_member};
+use crate::{
+    auth::permissions::{require_auth, require_gm, require_member},
+    security::{
+        attach_security_config, csrf_origin_check, rate_limit_auth, rate_limit_heavy,
+        rate_limit_join, security_headers,
+    },
+};
+
+fn build_cors_layer() -> CorsLayer {
+    let origins: Vec<HeaderValue> = std::env::var("ALLOWED_ORIGINS")
+        .unwrap_or_else(|_| "http://localhost:5173,http://127.0.0.1:5173".to_string())
+        .split(',')
+        .filter_map(|origin| origin.trim().parse::<HeaderValue>().ok())
+        .collect();
+
+    CorsLayer::new()
+        .allow_origin(origins)
+        .allow_methods([Method::GET, Method::POST, Method::PATCH, Method::DELETE])
+        .allow_headers([header::CONTENT_TYPE, header::AUTHORIZATION])
+        .allow_credentials(true)
+}
 
 pub fn create_app(pool: PgPool) -> Router {
-    let public = Router::new()
+    let auth_rate_limited = Router::new()
         .route("/auth/register", post(routes::auth::register))
-        .route("/auth/login", post(routes::auth::login));
-    let authenticated = Router::new()
+        .route("/auth/login", post(routes::auth::login))
+        .route_layer(from_fn(rate_limit_auth));
+
+    let authenticated_base = Router::new()
         .route("/auth/me", get(routes::auth::me))
         .route("/auth/logout", post(routes::auth::logout))
         .route("/auth/logout-all", post(routes::auth::logout_all))
@@ -37,17 +63,28 @@ pub fn create_app(pool: PgPool) -> Router {
             "/campaigns",
             post(routes::campaigns::create_campaign).get(routes::campaigns::list_campaigns),
         )
-        .route("/campaigns/join", post(routes::invites::join_campaign))
         .route(
             "/campaigns/joined",
             get(routes::campaigns::list_joined_campaigns),
-        )
+        );
+
+    let authenticated_join = Router::new()
+        .route("/campaigns/join", post(routes::invites::join_campaign))
+        .route_layer(from_fn(rate_limit_join));
+
+    let authenticated_probability = Router::new()
         .route(
             "/dice/probability",
             post(routes::probability::get_probability),
         )
+        .route_layer(from_fn(rate_limit_heavy));
+
+    let authenticated = authenticated_base
+        .merge(authenticated_join)
+        .merge(authenticated_probability)
         .route_layer(from_fn_with_state(pool.clone(), require_auth));
-    let members = Router::new()
+
+    let members_base = Router::new()
         .route("/campaigns/{id}", get(routes::campaigns::get_campaign))
         .route(
             "/campaigns/{id}/members",
@@ -78,12 +115,19 @@ pub fn create_app(pool: PgPool) -> Router {
         .route(
             "/campaigns/{id}/characters",
             get(routes::characters::list_mine).post(routes::characters::create),
-        )
+        );
+
+    let members_pdf = Router::new()
         .route(
             "/campaigns/{id}/characters/{character_id}/pdf",
             get(routes::character_pdf::export_character_pdf),
         )
+        .route_layer(from_fn(rate_limit_heavy));
+
+    let members = members_base
+        .merge(members_pdf)
         .route_layer(from_fn_with_state(pool.clone(), require_member));
+
     let game_master = Router::new()
         .route(
             "/campaigns/{id}",
@@ -133,9 +177,14 @@ pub fn create_app(pool: PgPool) -> Router {
         .route_layer(from_fn_with_state(pool.clone(), require_gm));
 
     Router::new()
-        .merge(public)
+        .merge(auth_rate_limited)
         .merge(authenticated)
         .merge(members)
         .merge(game_master)
+        .layer(from_fn(security_headers))
+        .layer(from_fn(csrf_origin_check))
+        .layer(build_cors_layer())
+        .layer(from_fn(attach_security_config))
+        .layer(DefaultBodyLimit::max(1024 * 1024))
         .with_state(pool)
 }
