@@ -16,6 +16,8 @@ import { DesignSystemPage } from "@/pages/design-system";
 import { DicePage } from "@/pages/dice";
 import { LegalPage } from "@/pages/legal";
 import { LoginPage } from "@/pages/login";
+import { MapEditorPage } from "@/pages/map-editor";
+import { MapsPage } from "@/pages/maps";
 import { NewCampaignPage } from "@/pages/new-campaign";
 import { NotFoundPage } from "@/pages/not-found";
 import { RegisterPage } from "@/pages/register";
@@ -40,6 +42,8 @@ export function App() {
           <Route path="campaigns/:id" element={<CampaignDetailPage />} />
           <Route path="campaigns/:id/character" element={<CharacterSheetPage />} />
           <Route path="campaigns/:id/dice" element={<DicePage />} />
+          <Route path="campaigns/:id/maps" element={<MapsPage />} />
+          <Route path="campaigns/:id/maps/:mapId" element={<MapEditorPage />} />
           <Route path="design-system" element={<DesignSystemPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

@@ -79,6 +79,11 @@ export function CampaignDetailPage() {
         >
           Dice roller
         </Link>
+        {isGm && (
+          <Link to={`/campaigns/${campaign.data.id}/maps`} className={buttonStyles({ variant: "secondary", size: "md" })}>
+            Map editor
+          </Link>
+        )}
       </div>
 
       <section aria-labelledby="members-heading" className="mt-8">
