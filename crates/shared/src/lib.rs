@@ -393,6 +393,61 @@ pub struct ProbabilityResponse {
     pub distribution: Vec<ProbabilityPoint>,
 }
 
+// Map editor: layers and pawns
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct LayerResponse {
+    pub id: Uuid,
+    pub map_id: Uuid,
+    pub name: String,
+    pub z_index: i32,
+    pub visible: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CreateLayerRequest {
+    pub name: String,
+    pub z_index: Option<i32>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct UpdateLayerRequest {
+    pub name: Option<String>,
+    pub z_index: Option<i32>,
+    pub visible: Option<bool>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PawnResponse {
+    pub id: Uuid,
+    pub map_id: Uuid,
+    pub layer_id: Option<Uuid>,
+    pub name: String,
+    pub x: i32,
+    pub y: i32,
+    pub size: i16,
+    pub visible_to_players: bool,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CreatePawnRequest {
+    pub name: String,
+    pub x: i32,
+    pub y: i32,
+    pub size: Option<i16>,
+    pub layer_id: Option<Uuid>,
+    pub visible_to_players: Option<bool>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct UpdatePawnRequest {
+    pub name: Option<String>,
+    pub x: Option<i32>,
+    pub y: Option<i32>,
+    pub size: Option<i16>,
+    pub layer_id: Option<Uuid>,
+    pub visible_to_players: Option<bool>,
+}
+
 // Unit Tests
 #[cfg(test)]
 mod tests {
@@ -511,59 +566,4 @@ mod tests {
         assert!(closed_door.blocks_movement());
         assert!(closed_door.blocks_sight());
     }
-}
-
-// Map editor: layers and pawns
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct LayerResponse {
-    pub id: Uuid,
-    pub map_id: Uuid,
-    pub name: String,
-    pub z_index: i32,
-    pub visible: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct CreateLayerRequest {
-    pub name: String,
-    pub z_index: Option<i32>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct UpdateLayerRequest {
-    pub name: Option<String>,
-    pub z_index: Option<i32>,
-    pub visible: Option<bool>,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct PawnResponse {
-    pub id: Uuid,
-    pub map_id: Uuid,
-    pub layer_id: Option<Uuid>,
-    pub name: String,
-    pub x: i32,
-    pub y: i32,
-    pub size: i16,
-    pub visible_to_players: bool,
-}
-
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct CreatePawnRequest {
-    pub name: String,
-    pub x: i32,
-    pub y: i32,
-    pub size: Option<i16>,
-    pub layer_id: Option<Uuid>,
-    pub visible_to_players: Option<bool>,
-}
-
-#[derive(Debug, Clone, Default, Serialize, Deserialize)]
-pub struct UpdatePawnRequest {
-    pub name: Option<String>,
-    pub x: Option<i32>,
-    pub y: Option<i32>,
-    pub size: Option<i16>,
-    pub layer_id: Option<Uuid>,
-    pub visible_to_players: Option<bool>,
 }
