@@ -114,7 +114,6 @@ async fn authorize_campaign(
     Ok(next.run(Request::from_parts(parts, body)).await)
 }
 
-// Unit Tests
 #[cfg(test)]
 mod tests {
     use super::*;

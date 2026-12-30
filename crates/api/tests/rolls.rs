@@ -97,6 +97,7 @@ async fn test_roll_requires_valid_notation() {
                 .uri("/campaigns")
                 .header("Content-Type", "application/json")
                 .header("Cookie", &cookie)
+                .header("Origin", "http://localhost:5173")
                 .body(Body::from(
                     json!({"name": "Test Campaign", "description": "test"}).to_string(),
                 ))
@@ -120,6 +121,7 @@ async fn test_roll_requires_valid_notation() {
                 .uri(format!("/campaigns/{campaign_id}/rolls"))
                 .header("Content-Type", "application/json")
                 .header("Cookie", &cookie)
+                .header("Origin", "http://localhost:5173")
                 .body(Body::from(json!({"notation": ""}).to_string()))
                 .unwrap(),
         )
@@ -135,6 +137,7 @@ async fn test_roll_requires_valid_notation() {
                 .uri(format!("/campaigns/{campaign_id}/rolls"))
                 .header("Content-Type", "application/json")
                 .header("Cookie", &cookie)
+                .header("Origin", "http://localhost:5173")
                 .body(Body::from(json!({"notation": "xyz"}).to_string()))
                 .unwrap(),
         )
@@ -150,6 +153,7 @@ async fn test_roll_requires_valid_notation() {
                 .uri(format!("/campaigns/{campaign_id}/rolls"))
                 .header("Content-Type", "application/json")
                 .header("Cookie", &cookie)
+                .header("Origin", "http://localhost:5173")
                 .body(Body::from(json!({"notation": "2d6+3"}).to_string()))
                 .unwrap(),
         )
@@ -172,6 +176,7 @@ async fn test_roll_requires_valid_notation() {
                 .method("GET")
                 .uri(format!("/campaigns/{campaign_id}/rolls"))
                 .header("Cookie", &cookie)
+                .header("Origin", "http://localhost:5173")
                 .body(Body::empty())
                 .unwrap(),
         )

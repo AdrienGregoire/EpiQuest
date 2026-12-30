@@ -21,6 +21,8 @@ use crate::{
     models::{session::Session, user::User},
 };
 
+const MAX_PASSWORD_LEN: usize = 128;
+
 static DUMMY_HASH: LazyLock<String> = LazyLock::new(|| {
     crate::auth::password::hash_password("dummy-password").expect("failed to hash dummy password")
 });
@@ -42,7 +44,13 @@ fn session_cookie(token: String, remember: bool) -> Cookie<'static> {
 }
 
 fn removal_cookie() -> Cookie<'static> {
-    Cookie::build((SESSION_COOKIE, "")).path("/").build()
+    Cookie::build((SESSION_COOKIE, ""))
+        .http_only(true)
+        .secure(cookie_secure())
+        .same_site(SameSite::Lax)
+        .path("/")
+        .max_age(time::Duration::ZERO)
+        .build()
 }
 
 pub async fn register(
@@ -54,19 +62,29 @@ pub async fn register(
     if username.is_empty() {
         return Err(AppError::Validation("Username cannot be empty".to_string()));
     }
-    if username.len() > 50 {
+    if username.chars().count() > 50 || username.chars().any(char::is_control) {
         return Err(AppError::Validation(
-            "Username cannot exceed 50 characters".to_string(),
+            "Username must be at most 50 characters without control characters".to_string(),
         ));
     }
     let email = payload.email.trim().to_lowercase();
-    if email.is_empty() || !email.contains('@') || !email.contains('.') {
+    if email.is_empty()
+        || email.len() > 254
+        || email.chars().any(char::is_control)
+        || !email.contains('@')
+        || !email.contains('.')
+    {
         return Err(AppError::Validation("Invalid email address".to_string()));
     }
     if payload.password.len() < 8 {
         return Err(AppError::Validation(
             "Password must be at least 8 characters".to_string(),
         ));
+    }
+    if payload.password.len() > MAX_PASSWORD_LEN {
+        return Err(AppError::Validation(format!(
+            "Password cannot exceed {MAX_PASSWORD_LEN} characters"
+        )));
     }
     let password = payload.password;
     let password_hash =
@@ -91,6 +109,16 @@ pub async fn login(
 ) -> Result<(CookieJar, Json<UserResponse>), AppError> {
     let remember = payload.remember;
     let email = payload.email.trim().to_lowercase();
+    if email.is_empty() || email.len() > 254 || email.chars().any(char::is_control) {
+        return Err(AppError::Unauthorized(
+            "Invalid email or password".to_string(),
+        ));
+    }
+    if payload.password.len() > MAX_PASSWORD_LEN {
+        return Err(AppError::Unauthorized(
+            "Invalid email or password".to_string(),
+        ));
+    }
     let user = User::find_by_email(&pool, &email).await?;
     let hash = user
         .as_ref()
@@ -133,4 +161,18 @@ pub async fn logout_all(
 
 pub async fn me(auth: AuthUser) -> Json<UserResponse> {
     Json(auth.user.into())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_removal_cookie_is_hardened() {
+        let cookie = removal_cookie();
+        assert_eq!(cookie.http_only(), Some(true));
+        assert_eq!(cookie.same_site(), Some(SameSite::Lax));
+        assert_eq!(cookie.path(), Some("/"));
+        assert_eq!(cookie.max_age(), Some(time::Duration::ZERO));
+    }
 }

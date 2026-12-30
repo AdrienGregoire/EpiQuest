@@ -24,6 +24,8 @@ use crate::{
     },
 };
 
+const MAX_INVITE_CODE_LEN: usize = 64;
+
 pub async fn create_invite(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,
@@ -61,6 +63,14 @@ pub async fn join_campaign(
     Json(payload): Json<JoinCampaignRequest>,
 ) -> Result<(StatusCode, Json<CampaignResponse>), AppError> {
     let code = payload.code.trim().to_uppercase();
+    if code.len() > MAX_INVITE_CODE_LEN || code.chars().any(char::is_control) {
+        return Err(AppError::Validation("Invalid invite code".to_string()));
+    }
+    if code.is_empty() {
+        return Err(AppError::NotFound(
+            "Invalid or expired invite code".to_string(),
+        ));
+    }
     let invite = Invite::find_active_by_code(&pool, &code)
         .await?
         .ok_or_else(|| AppError::NotFound("Invalid or expired invite code".to_string()))?;

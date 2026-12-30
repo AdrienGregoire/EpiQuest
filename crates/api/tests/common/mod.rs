@@ -48,7 +48,9 @@ pub async fn call(
     let mut builder = Request::builder().method(method).uri(uri);
 
     if let Some(token) = token {
-        builder = builder.header("Cookie", format!("{SESSION_COOKIE}={token}"));
+        builder = builder
+            .header("Cookie", format!("{SESSION_COOKIE}={token}"))
+            .header("Origin", "http://localhost:5173");
     }
     let body = match body {
         Some(value) => {

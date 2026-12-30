@@ -30,20 +30,25 @@ pub(super) fn validate_name(name: &str) -> Result<String, AppError> {
     if name.is_empty() {
         return Err(AppError::Validation("Name cannot be empty".to_string()));
     }
-    if name.chars().count() > MAX_NAME_LEN {
+    if name.chars().count() > MAX_NAME_LEN || name.chars().any(char::is_control) {
         return Err(AppError::Validation(format!(
-            "Name cannot exceed {MAX_NAME_LEN} characters"
+            "Name must be at most {MAX_NAME_LEN} characters without control characters"
         )));
     }
     Ok(name.to_string())
 }
 
-fn validate_background_url(url: &str) -> Result<String, AppError> {
-    let url = url.trim();
+fn validate_background_url(raw: &str) -> Result<String, AppError> {
+    if raw.chars().any(char::is_control) {
+        return Err(AppError::Validation(format!(
+            "Background URL must be at most {MAX_URL_LEN} characters without control characters"
+        )));
+    }
+    let url = raw.trim();
 
     if url.chars().count() > MAX_URL_LEN {
         return Err(AppError::Validation(format!(
-            "Background URL cannot exceed {MAX_URL_LEN} characters"
+            "Background URL must be at most {MAX_URL_LEN} characters without control characters"
         )));
     }
     if !url.is_empty() && !url.starts_with("https://") && !url.starts_with("http://") {
@@ -185,7 +190,6 @@ pub async fn delete_map(
     Ok(StatusCode::NO_CONTENT)
 }
 
-// Unit Tests
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -194,6 +198,7 @@ mod tests {
     fn test_name_is_trimmed_and_bounded() {
         assert_eq!(validate_name("  Crypt ").unwrap(), "Crypt");
         assert!(validate_name("   ").is_err());
+        assert!(validate_name("Crypt\0").is_err());
         assert!(validate_name(&"a".repeat(MAX_NAME_LEN + 1)).is_err());
     }
 
@@ -202,6 +207,7 @@ mod tests {
         assert!(validate_background_url("https://cdn.test/map.png").is_ok());
         assert!(validate_background_url("javascript:alert(1)").is_err());
         assert!(validate_background_url("//cdn.test/map.png").is_err());
+        assert!(validate_background_url("https://cdn.test/map.png\r\n").is_err());
         assert_eq!(validate_background_url("").unwrap(), "");
     }
 

@@ -194,7 +194,6 @@ pub async fn reveal_from_sight(
     Ok(Json(response(&map, &fog)))
 }
 
-// Unit Tests
 #[cfg(test)]
 mod tests {
     use super::*;
