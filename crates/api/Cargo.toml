@@ -26,6 +26,7 @@ sqlx.workspace = true
 thiserror.workspace = true
 time.workspace = true
 tokio.workspace = true
+tower-http = { version = "0.6", features = ["cors", "limit", "set-header", "trace"] }
 tracing.workspace = true
 tracing-subscriber.workspace = true
 uuid.workspace = true
