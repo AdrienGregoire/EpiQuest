@@ -90,6 +90,16 @@ imported data, with the same rules for every class:
 cargo test -p rules --test level_up
 ```
 
+End-to-end integration tests in `crates/rules/tests/level_up_integration.rs`
+also verify consistency across `creation`, `level_up` (1 to 5 for all 12 SRD
+classes), `stats::compute` (including rolled hit points with retroactive
+Constitution increases and half-caster slot progression) and `life` (`Limits`,
+`CharacterState::clamp`, Short and Long Rests):
+
+```bash
+cargo test -p rules --test level_up_integration
+```
+
 ## Not covered yet
 
 - Choices inside features: Fighting Style, Expertise, Weapon Mastery,
