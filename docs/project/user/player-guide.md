@@ -41,7 +41,7 @@ Even though the screens are not there yet, the server already enforces these rul
 
 ## Not in the app yet
 
-Rolling dice on screen, viewing a map, the character sheet and the character wizard. Rolls and maps already work through the [API](../developer/api.md) for the curious or for testing. Your character is built with the rules in the [character creation tutorial](character-creation-tutorial.md).
+Rolling dice on screen, viewing a map, the character sheet and the character wizard. Rolls and maps already work through the [API](../../developer/api.md) for the curious or for testing. Your character is built with the rules in the [character creation tutorial](character-creation-tutorial.md).
 
 ## Good manners at the table
 

@@ -43,7 +43,7 @@ No. The GM of a campaign cannot join it as a player.
 ## Dice
 
 **Can I roll dice in the app?**
-Not on screen yet. Rolls work through the [API](../developer/api.md); the [dice reference](dice-notation.md) has the syntax and an example.
+Not on screen yet. Rolls work through the [API](../../developer/api.md); the [dice reference](dice-notation.md) has the syntax and an example.
 
 **Is the roll really random? Can the GM or a player cheat?**
 Dice are rolled on the server, not in the browser, and the result is stored. The person who rolls only sends the notation.
@@ -105,7 +105,7 @@ On the project's GitHub page, in the issues. See [Contributing](../../CONTRIBUTI
 ## About the project
 
 **Is it free?**
-The code is under the MIT license, and the game content comes from the SRD 5.2 under a Creative Commons license. See the [attribution](../ATTRIBUTION.md).
+The code is under the MIT license, and the game content comes from the SRD 5.2 under a Creative Commons license. See the [attribution](../../ATTRIBUTION.md).
 
 **Can I help?**
 Yes: read [Contributing](../../CONTRIBUTING.md) and the [developer introduction](../../developer/introduction.md).
