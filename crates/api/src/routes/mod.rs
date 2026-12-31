@@ -15,6 +15,7 @@ pub mod layers;
 pub mod maps;
 pub mod measure;
 pub mod pawns;
+pub mod player_view;
 pub mod probability;
 pub mod rolls;
 pub mod ws;
