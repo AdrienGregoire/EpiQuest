@@ -34,6 +34,7 @@ The route examples below use placeholders such as `{campaign_id}` and `{map_id}`
 | `PATCH` | `/campaigns/{id}` | Game master | Update a campaign. |
 | `DELETE` | `/campaigns/{id}` | Game master | Delete a campaign. |
 | `GET` | `/campaigns/{id}/members` | Campaign member | List campaign members. |
+| `GET` | `/campaigns/{id}/ws` | Campaign member | Open the real-time WebSocket (see [Real-time connection](../project/realtime.md)). |
 | `POST` | `/campaigns/{id}/invites` | Game master | Create an invite. |
 | `GET` | `/campaigns/{id}/invites` | Game master | List campaign invites. |
 | `DELETE` | `/campaigns/{id}/invites/{invite_id}` | Game master | Revoke an invite. |

@@ -17,3 +17,4 @@ pub mod measure;
 pub mod pawns;
 pub mod probability;
 pub mod rolls;
+pub mod ws;

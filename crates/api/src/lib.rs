@@ -12,13 +12,14 @@ pub mod grid;
 pub mod measure;
 pub mod models;
 pub mod pdf;
+pub mod realtime;
 pub mod routes;
 pub mod security;
 pub mod template;
 pub mod vision;
 
 use axum::{
-    Router,
+    Extension, Router,
     extract::DefaultBodyLimit,
     http::{HeaderValue, Method, header},
     middleware::{from_fn, from_fn_with_state},
@@ -29,6 +30,7 @@ use tower_http::cors::CorsLayer;
 
 use crate::{
     auth::permissions::{require_auth, require_gm, require_member},
+    realtime::Hub,
     security::{
         attach_security_config, csrf_origin_check, rate_limit_auth, rate_limit_heavy,
         rate_limit_join, security_headers,
@@ -50,6 +52,12 @@ fn build_cors_layer() -> CorsLayer {
 }
 
 pub fn create_app(pool: PgPool) -> Router {
+    create_app_with_hub(pool, Hub::new())
+}
+
+/// Same as `create_app`, with a hub the caller keeps a handle on (used by the tests
+/// and by the routes that will broadcast game updates).
+pub fn create_app_with_hub(pool: PgPool, hub: Hub) -> Router {
     let auth_rate_limited = Router::new()
         .route("/auth/register", post(routes::auth::register))
         .route("/auth/login", post(routes::auth::login))
@@ -90,6 +98,7 @@ pub fn create_app(pool: PgPool) -> Router {
             "/campaigns/{id}/members",
             get(routes::campaigns::list_members),
         )
+        .route("/campaigns/{id}/ws", get(routes::ws::connect))
         .route(
             "/campaigns/{id}/rolls",
             post(routes::rolls::roll_dice).get(routes::rolls::get_rolls),
@@ -186,5 +195,6 @@ pub fn create_app(pool: PgPool) -> Router {
         .layer(build_cors_layer())
         .layer(from_fn(attach_security_config))
         .layer(DefaultBodyLimit::max(1024 * 1024))
+        .layer(Extension(hub))
         .with_state(pool)
 }

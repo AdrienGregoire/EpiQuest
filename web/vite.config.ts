@@ -25,6 +25,7 @@ export default defineConfig({
     proxy: {
       "/api": {
         target: apiTarget,
+        ws: true,
         rewrite: (url) => url.replace(/^\/api/, ""),
       },
     },
