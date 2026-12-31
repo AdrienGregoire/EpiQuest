@@ -6,12 +6,12 @@ This site documents the **current state of the project**, not only its target vi
 
 ## User guide
 
-- [Player's guide](user/player-guide.md)
-- [Game master's guide](user/gm-guide.md)
-- [Character creation tutorial](user/character-creation-tutorial.md)
-- [Game session tutorial](user/game-session-tutorial.md)
-- [Dice notation reference](user/dice-notation.md)
-- [FAQ](user/faq.md)
+- [Player's guide](project/user/player-guide.md)
+- [Game master's guide](project/user/gm-guide.md)
+- [Character creation tutorial](project/user/character-creation-tutorial.md)
+- [Game session tutorial](project/user/game-session-tutorial.md)
+- [Dice notation reference](project/user/dice-notation.md)
+- [FAQ](project/user/faq.md)
 
 ## Project
 

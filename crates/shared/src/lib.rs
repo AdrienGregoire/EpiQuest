@@ -459,6 +459,22 @@ pub struct CharacterSummary {
     pub armor_class: i32,
 }
 
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PlayerPawn {
+    pub id: Uuid,
+    pub name: String,
+    pub x: i32,
+    pub y: i32,
+    pub size: i16,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct PlayerMapView {
+    pub map: MapResponse,
+    pub fog: FogResponse,
+    pub pawns: Vec<PlayerPawn>,
+}
+
 // Unit Tests
 #[cfg(test)]
 mod tests {

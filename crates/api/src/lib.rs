@@ -12,6 +12,7 @@ pub mod grid;
 pub mod measure;
 pub mod models;
 pub mod pdf;
+pub mod projection;
 pub mod realtime;
 pub mod routes;
 pub mod security;
@@ -55,8 +56,6 @@ pub fn create_app(pool: PgPool) -> Router {
     create_app_with_hub(pool, Hub::new())
 }
 
-/// Same as `create_app`, with a hub the caller keeps a handle on (used by the tests
-/// and by the routes that will broadcast game updates).
 pub fn create_app_with_hub(pool: PgPool, hub: Hub) -> Router {
     let auth_rate_limited = Router::new()
         .route("/auth/register", post(routes::auth::register))
@@ -108,6 +107,10 @@ pub fn create_app_with_hub(pool: PgPool, hub: Hub) -> Router {
         .route(
             "/campaigns/{id}/maps/{map_id}/fog",
             get(routes::fog::get_fog),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/player-view",
+            get(routes::player_view::get_player_view),
         )
         .route(
             "/campaigns/{id}/maps/{map_id}/measure",

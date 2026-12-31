@@ -38,12 +38,19 @@ impl Roll {
         sqlx::query_as::<_, Roll>(
             r#"
             WITH inserted AS (
-                INSERT INTO rolls (campaign_id, user_id, formula, total, roll_type, visibility, data)
+                INSERT INTO rolls (
+                    campaign_id, user_id, formula, total,
+                    roll_type, visibility, data
+                )
                 VALUES ($1, $2, $3, $4, 'manual', $5, $6)
-                RETURNING id, campaign_id, user_id, formula, data, total, visibility, created_at
+                RETURNING
+                    id, campaign_id, user_id, formula,
+                    data, total, visibility, created_at
             )
-            SELECT i.id, i.campaign_id, i.user_id, u.username, i.formula AS notation,
-                   i.data AS result, i.total, i.visibility, i.created_at
+            SELECT
+                i.id, i.campaign_id, i.user_id, u.username,
+                i.formula AS notation, i.data AS result,
+                i.total, i.visibility, i.created_at
             FROM inserted i
             JOIN users u ON u.id = i.user_id
             "#,
@@ -68,15 +75,30 @@ impl Roll {
     ) -> Result<Vec<Roll>, sqlx::Error> {
         sqlx::query_as::<_, Roll>(
             r#"
-            SELECT r.id, r.campaign_id, r.user_id, u.username, r.formula AS notation,
-                   r.data AS result, r.total, r.visibility, r.created_at
+            SELECT
+                r.id, r.campaign_id, r.user_id, u.username,
+                r.formula AS notation, r.data AS result,
+                r.total, r.visibility, r.created_at
             FROM rolls r
             JOIN users u ON u.id = r.user_id
             WHERE r.campaign_id = $1
-              AND ($2 OR r.visibility = 'public' OR r.user_id = $3)
-              AND ($4::uuid IS NULL OR (r.created_at, r.id) < (
-                    SELECT b.created_at, b.id FROM rolls b WHERE b.id = $4 AND b.campaign_id = $1
-              ))
+              AND (
+                    $2
+                    OR r.visibility = 'public'
+                    OR (
+                        r.user_id = $3
+                        AND r.visibility IN ('private', 'hidden')
+                    )
+              )
+              AND (
+                    $4::uuid IS NULL
+                    OR (r.created_at, r.id) < (
+                        SELECT b.created_at, b.id
+                        FROM rolls b
+                        WHERE b.id = $4
+                          AND b.campaign_id = $1
+                    )
+              )
             ORDER BY r.created_at DESC, r.id DESC
             LIMIT $5
             "#,
