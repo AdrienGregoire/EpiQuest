@@ -21,6 +21,7 @@ enum Min {
 const CAMPAIGN_ROUTES: &[(&str, &str, Min)] = &[
     ("GET", "/campaigns/{id}", Min::Member),
     ("GET", "/campaigns/{id}/members", Min::Member),
+    ("GET", "/campaigns/{id}/ws", Min::Member),
     ("POST", "/campaigns/{id}/rolls", Min::Member),
     ("GET", "/campaigns/{id}/rolls", Min::Member),
     ("GET", "/campaigns/{id}/maps", Min::Member),
