@@ -15,10 +15,11 @@ use sqlx::PgPool;
 use uuid::Uuid;
 
 use crate::{
-    auth::permissions::CampaignContext,
+    auth::permissions::{CampaignContext, Role},
     error::AppError,
     grid::{DEFAULT_GRID_SIZE, MapGrid, validate_dimensions},
-    models::map::Map,
+    models::{fog::FogLayer, map::Map},
+    projection,
 };
 
 const MAX_NAME_LEN: usize = 100;
@@ -119,7 +120,13 @@ pub async fn get_map(
 ) -> Result<Json<MapResponse>, AppError> {
     let map = find_map(&pool, ctx.campaign.id, &map_id).await?;
 
-    Ok(Json(map.into()))
+    if ctx.role == Role::Gm {
+        return Ok(Json(map.into()));
+    }
+
+    let fog = FogLayer::load(&pool, &map).await?;
+
+    Ok(Json(projection::project_map(map.into(), &fog)))
 }
 
 pub async fn update_map(
