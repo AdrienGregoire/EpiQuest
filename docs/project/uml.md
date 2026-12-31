@@ -8,11 +8,11 @@ They are written in [PlantUML](https://plantuml.com/). The sources (`.puml`) and
 |---------|---------------|
 | [Global architecture](#global-architecture) | Clients, crates, database and external services. |
 | [API layers](#api-layers) | How a request goes through the `api` crate. |
-| [Data model](#data-model) | The main tables and their relations. |
-| [Rules and dice](#rules-and-dice) | The effect format, the derived stats and the dice types they use. |
+
+
 | [SRD import](#srd-import) | From Open5e to the database. |
 | [Clients](#clients) | How the web and mobile apps are organized. |
-| [Request flow](#request-flow-updating-a-map) | What happens when a game master updates a map. |
+
 
 ## Global architecture
 

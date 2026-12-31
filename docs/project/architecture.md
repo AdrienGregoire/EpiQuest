@@ -31,7 +31,7 @@ Routes are grouped by the middleware that protects them (see `crates/api/src/lib
 | Members | `require_member` | The game master and the players of the campaign in the URL. |
 | Game master | `require_gm` | Only the game master of the campaign in the URL. |
 
-The member and game-master middleware load the campaign from the URL, work out the caller's role (`Gm` or `Player`), and pass a `CampaignContext` to the handler. A request from someone outside the campaign gets `403`. See the [layers](uml.md#api-layers) and the [request flow](uml.md#request-flow-updating-a-map) diagrams.
+The member and game-master middleware load the campaign from the URL, work out the caller's role (`Gm` or `Player`), and pass a `CampaignContext` to the handler. A request from someone outside the campaign gets `403`. See the [API layers](uml.md#api-layers) diagram.
 
 ## Clients
 
