@@ -18,7 +18,7 @@ There are two complementary experiences:
 | Rules data | Versioned SRD 5.2 snapshot import and storage (classes, species, backgrounds, spells, items, monsters, conditions, feats, rules), a generic effect format for actions with validation, an SRD-to-effect mapper, and derived stats computation (modifiers, proficiency, Armor Class, hit points, saves, spellcasting, weight). Character creation validation and automated combat are not implemented yet. |
 | Web client | Sign-up, sign-in, campaign list and detail, invites, and joining a campaign. Maps, characters and dice screens are not built yet. |
 | Mobile client | Android and iOS app with sign-up, sign-in and a home screen with logout. |
-| Live play | Real-time synchronization is not built yet; clients use HTTP/JSON. |
+| Live play | A WebSocket connection per campaign exists (who is online); game updates are not synchronized yet, clients still use HTTP/JSON. |
 
 ## Technology
 

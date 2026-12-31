@@ -38,6 +38,7 @@ nav:
       - UML diagrams: project/uml.md
       - Backend API: developer/api.md
       - Maps and vision: developer/maps.md
+      - Real-time connection: project/realtime.md
       - Rules engine: project/rules.md
       - Character creation: project/character-creation.md
       - Derived stats: project/derived-stats.md
