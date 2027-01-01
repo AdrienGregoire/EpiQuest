@@ -9,6 +9,7 @@ All notable changes to the project are listed here, most recent first. The proje
 - **Bestiary:** the game master searches the SRD monsters by name, type, size and challenge rating range, with pagination, reads a monster's full stat block, and gets the values each filter can take (`/campaigns/{id}/monsters`). See [Backend API](developer/api.md#bestiary).
 - **Encounters:** the game master builds encounters from bestiary monsters and gets their difficulty (easy, medium, hard or deadly) for the party, computed from the SRD 5.2 XP budget per character. The party is the campaign's characters unless levels are given, and a preview route rates monsters without saving them. See [Backend API](developer/api.md#encounters).
 - **Encounter placement:** one request drops every monster of an encounter on a map around the clicked square. Pawns take the size of their creature, fill the nearest free squares without crossing walls or overlapping other pawns, and start hidden from players. See [Placing an encounter on a map](developer/api.md#placing-an-encounter-on-a-map).
+- **Game master notes:** private records of the campaign: free notes, NPCs (role, attitude), places (region) and quests (status, reward), with tags, links between records and their backlinks, and filters by kind, text, tag and quest status. Only the game master reaches them. See [Game master notes](developer/api.md#game-master-notes).
 
 ### 30 December 2026
 

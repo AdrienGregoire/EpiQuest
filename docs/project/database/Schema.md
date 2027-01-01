@@ -1,7 +1,7 @@
 # Field dictionary
 
 PostgreSQL schema documentation.
-Migrations: `crates/api/migrations/0001` → `0014`.
+Migrations: `crates/api/migrations/0001` → `0016`.
 
 ## Conventions
 | Rule | Detail |
@@ -23,6 +23,7 @@ Migrations: `crates/api/migrations/0001` → `0014`.
            │     ├── map_layers
            │     └── pawns → characters? / monsters?
            ├── encounters → combats
+           ├── campaign_notes ⇄ campaign_note_links
            └── rolls → combats? / characters?
     Global catalog:
       classes
@@ -228,8 +229,8 @@ Index: `pawns_map_id_idx`
 | campaign_id | UUID | FK → campaigns CASCADE | Campaign |
 | map_id | UUID | FK → maps SET NULL, NULL | Linked map |
 | name | VARCHAR(100) | NOT NULL | Name |
-| status | VARCHAR(20) | NOT NULL DEFAULT 'draft' | draft / ready / active / completed |
-| data | JSONB | NOT NULL DEFAULT '{}' | Composition, GM notes |
+| status | VARCHAR(20) | NOT NULL DEFAULT 'draft' | draft / placed (dropped on `map_id`) / ready / active / completed |
+| data | JSONB | NOT NULL DEFAULT '{}' | `monsters` (`slug`, `count`) and `party_levels` (empty: the campaign's characters) |
 | created_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Created at |
 | updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Updated at |
 Index: `encounters_campaign_id_idx`
@@ -426,6 +427,32 @@ Index: `srd_actions_source_idx (source_kind, source_slug)`
 
 ---
 
+## Campaign notes
+
+Private records of the game master. No player route reads them.
+
+### `campaign_notes` `0016`
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| id | UUID | PK | Identifier |
+| campaign_id | UUID | FK → campaigns CASCADE | Campaign |
+| kind | VARCHAR(10) | NOT NULL, CHECK note / npc / place / quest | What the record describes |
+| title | VARCHAR(150) | NOT NULL | Title |
+| body | TEXT | NOT NULL DEFAULT '' | Free text, up to 20,000 characters |
+| tags | TEXT[] | NOT NULL DEFAULT '{}' | Lowercase tags |
+| data | JSONB | NOT NULL DEFAULT '{}' | Fields of the kind: npc `role`, `attitude`; place `region`; quest `status`, `reward` |
+| created_at / updated_at | TIMESTAMPTZ | NOT NULL DEFAULT NOW() | Timestamps |
+Indexes: `campaign_notes_campaign_kind_idx (campaign_id, kind)`, `campaign_notes_tags_idx` (GIN on `tags`)
+
+### `campaign_note_links` `0016`
+| Field | Type | Constraints | Description |
+|-------|------|-------------|-------------|
+| note_id | UUID | PK, FK → campaign_notes CASCADE | Record holding the link |
+| linked_id | UUID | PK, FK → campaign_notes CASCADE | Record it points to, never itself |
+Index: `campaign_note_links_linked_id_idx`, for the backlinks
+
+---
+
 ## Ticket entity → table mapping
 | Entity | Table |
 |--------|-------|
@@ -448,3 +475,4 @@ Index: `srd_actions_source_idx (source_kind, source_slug)`
 | encounter | `encounters` |
 | combat | `combats` |
 | roll | `rolls` |
+| note, NPC, place, quest | `campaign_notes`, `campaign_note_links` |

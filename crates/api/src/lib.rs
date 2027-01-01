@@ -173,6 +173,16 @@ pub fn create_app_with_hub(pool: PgPool, hub: Hub) -> Router {
             "/campaigns/{id}/encounters/{encounter_id}/place",
             post(routes::encounters::place_encounter),
         )
+        .route(
+            "/campaigns/{id}/notes",
+            get(routes::notes::list_notes).post(routes::notes::create_note),
+        )
+        .route(
+            "/campaigns/{id}/notes/{note_id}",
+            get(routes::notes::get_note)
+                .patch(routes::notes::update_note)
+                .delete(routes::notes::delete_note),
+        )
         .route("/campaigns/{id}/monsters", get(routes::monsters::search))
         .route(
             "/campaigns/{id}/monsters/filters",

@@ -27,6 +27,7 @@ The project is built step by step, and these guides only promise what exists. Ev
 | Bestiary: search monsters and read their stat blocks (game master) | Not yet | Available through the [API](../../developer/api.md#bestiary) |
 | Encounter builder with easy, medium, hard and deadly rating (game master) | Not yet | Available through the [API](../../developer/api.md#encounters) |
 | One-click placement of an encounter on a map (game master) | Not yet | Available through the [API](../../developer/api.md#placing-an-encounter-on-a-map) |
+| Private notes, NPCs, places and quests (game master) | Not yet | Available through the [API](../../developer/api.md#game-master-notes) |
 | Character creation | Not yet | Rules are checked by the rules engine ([details](../character-creation.md)) |
 | Combat tools | Not yet | Planned |
 
