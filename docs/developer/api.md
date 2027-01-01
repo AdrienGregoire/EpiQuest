@@ -59,6 +59,33 @@ The route examples below use placeholders such as `{campaign_id}` and `{map_id}`
 | `POST` | `/dice/probability` | Authenticated | Calculate a dice notation's probability distribution. |
 | `GET` | `/campaigns/{id}/characters/{character_id}/pdf` | Owner or game master | Export a character sheet as a downloadable A4 PDF (`application/pdf`, `Content-Disposition: attachment`, `Cache-Control: no-store`, `X-Content-Type-Options: nosniff`). |
 
+## Bestiary
+
+The bestiary lists the monsters imported from the SRD. Only the game master can read it, so players never see a creature's exact statistics.
+
+| Method | Route | Access | Purpose |
+|---|---|---|---|
+| `GET` | `/campaigns/{id}/monsters` | Game master | Search monsters. Returns `{ monsters, total }`, weakest first, where `total` counts every match regardless of the page. |
+| `GET` | `/campaigns/{id}/monsters/filters` | Game master | Values the filters can take: `monster_types`, `sizes` (smallest first) and `challenge_ratings`. |
+| `GET` | `/campaigns/{id}/monsters/{slug}` | Game master | Full stat block of a monster: its summary plus `hit_dice`, `source_document` and the imported SRD `data` (actions, traits, senses…). |
+
+Search parameters, all optional:
+
+| Parameter | Meaning |
+|---|---|
+| `q` | Part of the name, case ignored. `%` and `_` match literally. |
+| `monster_type` | Exact type, case ignored, such as `Dragon`. |
+| `size` | `Tiny`, `Small`, `Medium`, `Large`, `Huge` or `Gargantuan`, case ignored. |
+| `cr_min`, `cr_max` | Challenge rating range, both included, from `0` to `30`. Fractions are decimals: `0.125`, `0.25`, `0.5`. |
+| `limit`, `offset` | Page size (1 to 100, default 50) and number of matches to skip (default 0). |
+
+```bash
+curl -b session-cookies.txt \
+  "http://127.0.0.1:8080/campaigns/{campaign_id}/monsters?monster_type=humanoid&cr_max=1&limit=20"
+```
+
+An invalid filter returns `422 Unprocessable Entity`; a value that is not a number, such as `cr_min=abc`, returns `400 Bad Request`.
+
 ## Responses and errors
 
 Successful requests return JSON when a response object or collection is expected. Creates generally return `201 Created`; deletes return `204 No Content`. Error responses use a JSON object with an `error` field.
