@@ -7,7 +7,7 @@
 
 use chrono::{DateTime, Utc};
 use serde::{Deserialize, Serialize};
-use sqlx::{FromRow, PgPool, types::Json};
+use sqlx::{FromRow, PgExecutor, PgPool, types::Json};
 use uuid::Uuid;
 
 /// One line of an encounter: a monster and how many of it.
@@ -31,6 +31,7 @@ pub struct EncounterData {
 pub struct Encounter {
     pub id: Uuid,
     pub campaign_id: Uuid,
+    pub map_id: Option<Uuid>,
     pub name: String,
     pub status: String,
     pub data: Json<EncounterData>,
@@ -47,7 +48,7 @@ impl Encounter {
     ) -> Result<Encounter, sqlx::Error> {
         sqlx::query_as::<_, Encounter>(
             "INSERT INTO encounters (campaign_id, name, data) VALUES ($1, $2, $3)
-             RETURNING id, campaign_id, name, status, data, created_at, updated_at",
+             RETURNING id, campaign_id, map_id, name, status, data, created_at, updated_at",
         )
         .bind(campaign_id)
         .bind(name)
@@ -58,7 +59,7 @@ impl Encounter {
 
     pub async fn list(pool: &PgPool, campaign_id: Uuid) -> Result<Vec<Encounter>, sqlx::Error> {
         sqlx::query_as::<_, Encounter>(
-            "SELECT id, campaign_id, name, status, data, created_at, updated_at
+            "SELECT id, campaign_id, map_id, name, status, data, created_at, updated_at
              FROM encounters WHERE campaign_id = $1 ORDER BY created_at",
         )
         .bind(campaign_id)
@@ -72,7 +73,7 @@ impl Encounter {
         id: Uuid,
     ) -> Result<Option<Encounter>, sqlx::Error> {
         sqlx::query_as::<_, Encounter>(
-            "SELECT id, campaign_id, name, status, data, created_at, updated_at
+            "SELECT id, campaign_id, map_id, name, status, data, created_at, updated_at
              FROM encounters WHERE campaign_id = $1 AND id = $2",
         )
         .bind(campaign_id)
@@ -91,7 +92,7 @@ impl Encounter {
         sqlx::query_as::<_, Encounter>(
             "UPDATE encounters SET name = $3, data = $4, updated_at = NOW()
              WHERE campaign_id = $1 AND id = $2
-             RETURNING id, campaign_id, name, status, data, created_at, updated_at",
+             RETURNING id, campaign_id, map_id, name, status, data, created_at, updated_at",
         )
         .bind(campaign_id)
         .bind(id)
@@ -99,6 +100,22 @@ impl Encounter {
         .bind(Json(data))
         .fetch_optional(pool)
         .await
+    }
+
+    /// Records that the encounter was dropped on `map_id`.
+    pub async fn mark_placed<'e, E: PgExecutor<'e>>(
+        executor: E,
+        id: Uuid,
+        map_id: Uuid,
+    ) -> Result<(), sqlx::Error> {
+        sqlx::query(
+            "UPDATE encounters SET map_id = $2, status = 'placed', updated_at = NOW() WHERE id = $1",
+        )
+        .bind(id)
+        .bind(map_id)
+        .execute(executor)
+        .await?;
+        Ok(())
     }
 
     pub async fn delete(pool: &PgPool, campaign_id: Uuid, id: Uuid) -> Result<bool, sqlx::Error> {

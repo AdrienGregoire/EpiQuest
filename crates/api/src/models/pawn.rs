@@ -6,7 +6,7 @@
  */
 
 use shared::PawnResponse;
-use sqlx::{FromRow, PgPool};
+use sqlx::{FromRow, PgExecutor, PgPool};
 use uuid::Uuid;
 
 #[derive(Debug, Clone, FromRow)]
@@ -58,6 +58,29 @@ impl Pawn {
         .bind(p.size)
         .bind(p.visible_to_players)
         .fetch_one(pool)
+        .await
+    }
+
+    /// Inserts a pawn standing for a bestiary monster and returns the stored row.
+    pub async fn insert_monster<'e, E: PgExecutor<'e>>(
+        executor: E,
+        p: &Pawn,
+        monster_id: Uuid,
+    ) -> Result<Pawn, sqlx::Error> {
+        sqlx::query_as::<_, Pawn>(
+            "INSERT INTO pawns (map_id, layer_id, monster_id, name, x, y, size, visible_to_players)
+             VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
+             RETURNING id, map_id, layer_id, name, x, y, size, visible_to_players",
+        )
+        .bind(p.map_id)
+        .bind(p.layer_id)
+        .bind(monster_id)
+        .bind(&p.name)
+        .bind(p.x)
+        .bind(p.y)
+        .bind(p.size)
+        .bind(p.visible_to_players)
+        .fetch_one(executor)
         .await
     }
 
