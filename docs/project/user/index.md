@@ -24,6 +24,7 @@ The project is built step by step, and these guides only promise what exists. Ev
 | Dice rolls with public, private and hidden results | Not yet | Available through the [API](../../developer/api.md) |
 | Maps with walls and doors | Not yet | Available through the API |
 | Fog of war, distances and area templates | Not yet | Available through the API |
+| Bestiary: search monsters and read their stat blocks (game master) | Not yet | Available through the [API](../../developer/api.md#bestiary) |
 | Character creation | Not yet | Rules are checked by the rules engine ([details](../character-creation.md)) |
 | Combat tools | Not yet | Planned |
 
