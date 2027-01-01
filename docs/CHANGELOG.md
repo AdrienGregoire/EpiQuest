@@ -7,6 +7,7 @@ All notable changes to the project are listed here, most recent first. The proje
 ### 1 January 2027
 
 - **Bestiary:** the game master searches the SRD monsters by name, type, size and challenge rating range, with pagination, reads a monster's full stat block, and gets the values each filter can take (`/campaigns/{id}/monsters`). See [Backend API](developer/api.md#bestiary).
+- **Encounters:** the game master builds encounters from bestiary monsters and gets their difficulty (easy, medium, hard or deadly) for the party, computed from the SRD 5.2 XP budget per character. The party is the campaign's characters unless levels are given, and a preview route rates monsters without saving them. See [Backend API](developer/api.md#encounters).
 
 ### 30 December 2026
 
