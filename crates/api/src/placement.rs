@@ -90,7 +90,7 @@ pub fn place(
     origin: Point,
     sizes: &[i16],
 ) -> Result<Vec<Point>, PlacementError> {
-    if !grid.cell(origin).is_some_and(|cell| !cell.blocks_movement) {
+    if grid.cell(origin).is_none_or(|cell| cell.blocks_movement) {
         return Err(PlacementError::BlockedOrigin(origin.x, origin.y));
     }
     let order = reachable(grid, origin);
