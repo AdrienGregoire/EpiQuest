@@ -9,4 +9,4 @@ pub mod hub;
 pub mod message;
 
 pub use hub::{Hub, HubError, Subscription};
-pub use message::{PresenceUser, ServerEvent};
+pub use message::{Audience, PresenceUser, ServerEvent};
