@@ -4,6 +4,10 @@ All notable changes to the project are listed here, most recent first. The proje
 
 ## Unreleased
 
+### 1 January 2027
+
+- **Bestiary:** the game master searches the SRD monsters by name, type, size and challenge rating range, with pagination, reads a monster's full stat block, and gets the values each filter can take (`/campaigns/{id}/monsters`). See [Backend API](developer/api.md#bestiary).
+
 ### 30 December 2026
 
 - **Real time:** WebSocket connection per campaign (`GET /campaigns/{id}/ws`). The server keeps one room per campaign, tells every client who is online, and can broadcast an event to the whole room. The connection is refused for non-members and foreign origins, and it is closed when the session ends. See [Real-time connection](project/realtime.md).

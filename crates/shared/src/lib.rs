@@ -475,6 +475,56 @@ pub struct PlayerMapView {
     pub pawns: Vec<PlayerPawn>,
 }
 
+/// Filters of the bestiary search; every field is optional.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct MonsterQuery {
+    /// Part of the monster name, case ignored.
+    pub q: Option<String>,
+    pub monster_type: Option<String>,
+    pub size: Option<String>,
+    pub cr_min: Option<f64>,
+    pub cr_max: Option<f64>,
+    pub limit: Option<i64>,
+    pub offset: Option<i64>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MonsterSummary {
+    pub id: Uuid,
+    pub slug: String,
+    pub name: String,
+    pub challenge_rating: f64,
+    pub size: String,
+    pub monster_type: String,
+    pub armor_class: i32,
+    pub hit_points: i32,
+    pub experience_points: i32,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MonsterPage {
+    pub monsters: Vec<MonsterSummary>,
+    pub total: i64,
+}
+
+/// Full stat block of a monster: the summary plus the imported SRD data.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MonsterDetail {
+    #[serde(flatten)]
+    pub summary: MonsterSummary,
+    pub hit_dice: String,
+    pub source_document: Option<String>,
+    pub data: serde_json::Value,
+}
+
+/// Values the bestiary filters can take, for the search form.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct MonsterFilters {
+    pub monster_types: Vec<String>,
+    pub sizes: Vec<String>,
+    pub challenge_ratings: Vec<f64>,
+}
+
 // Unit Tests
 #[cfg(test)]
 mod tests {
