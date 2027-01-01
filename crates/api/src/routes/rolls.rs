@@ -20,7 +20,9 @@ use crate::{
         permissions::{CampaignContext, Role},
     },
     error::AppError,
+    live,
     models::roll::Roll,
+    realtime::Hub,
 };
 
 const MAX_NOTATION_LEN: usize = 100;
@@ -38,7 +40,11 @@ fn can_see_result(visibility: RollVisibility, viewer: Role, viewer_is_roller: bo
     }
 }
 
-fn to_response(roll: Roll, viewer: Role, viewer_id: Uuid) -> Result<RollResponse, AppError> {
+pub(crate) fn to_response(
+    roll: Roll,
+    viewer: Role,
+    viewer_id: Uuid,
+) -> Result<RollResponse, AppError> {
     let visibility = roll
         .visibility
         .parse::<RollVisibility>()
@@ -67,6 +73,7 @@ pub async fn roll_dice(
     State(pool): State<PgPool>,
     auth: AuthUser,
     Extension(ctx): Extension<CampaignContext>,
+    Extension(hub): Extension<Hub>,
     Json(payload): Json<RollRequest>,
 ) -> Result<(StatusCode, Json<RollResponse>), AppError> {
     let notation = payload.notation.trim();
@@ -92,6 +99,10 @@ pub async fn roll_dice(
     )
     .await?;
 
+    // The roll is saved: tell the table, best effort (a failure here must not lose the roll).
+    if let Err(err) = live::roll_created(&hub, &roll, ctx.role) {
+        tracing::warn!("live roll event failed: {err}");
+    }
     Ok((
         StatusCode::CREATED,
         Json(to_response(roll, ctx.role, auth.user.id)?),

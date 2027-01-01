@@ -9,6 +9,7 @@ pub mod auth;
 pub mod error;
 pub mod fog;
 pub mod grid;
+pub mod live;
 pub mod measure;
 pub mod models;
 pub mod pdf;
