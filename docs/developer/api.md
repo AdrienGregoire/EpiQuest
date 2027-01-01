@@ -141,6 +141,38 @@ curl -b session-cookies.txt -X POST \
 - The encounter then has `status` `placed` and the map's id in `map_id`. Placing it again adds a new set of pawns.
 - Each new pawn goes to the live room like a pawn created by hand, so players get only the pawns they may see.
 
+## Game master notes
+
+The game master keeps private records of the campaign: free `note`s, `npc`s, `place`s and `quest`s. Every route is for the game master only; players get `403 Forbidden`, and no player route or live event carries these records.
+
+| Method | Route | Access | Purpose |
+|---|---|---|---|
+| `GET` | `/campaigns/{id}/notes` | Game master | List records, most recently changed first, without their body. |
+| `POST` | `/campaigns/{id}/notes` | Game master | Create a record. |
+| `GET` | `/campaigns/{id}/notes/{note_id}` | Game master | Read a record with its `links` and the records pointing to it (`linked_from`). |
+| `PATCH` | `/campaigns/{id}/notes/{note_id}` | Game master | Change any of `title`, `body`, `tags`, `data` and `links`; the others are kept. `tags`, `data` and `links` replace the previous values. The kind never changes. |
+| `DELETE` | `/campaigns/{id}/notes/{note_id}` | Game master | Delete a record and the links to it. |
+
+Fields:
+
+| Field | Meaning |
+|---|---|
+| `kind` | `note`, `npc`, `place` or `quest`. Required on create. |
+| `title` | 1 to 150 characters, trimmed. Required on create. |
+| `body` | Free text, up to 20,000 characters. |
+| `tags` | Up to 20 tags of 1 to 30 characters, stored in lowercase without duplicates. |
+| `data` | Fields of the kind, each optional: an `npc` has a `role` and an `attitude` (`friendly`, `neutral` or `hostile`), a `place` a `region`, a `quest` a `status` (`planned`, `active`, `completed` or `failed`; `planned` when missing) and a `reward`. A free `note` has none, and unknown fields are rejected. |
+| `links` | Up to 50 ids of other records of the same campaign, such as the place where an NPC lives or the NPC giving a quest. |
+
+List filters, all optional: `kind`, `q` (part of the title or the body, case ignored), `tag`, and `status` (quests with that status).
+
+```bash
+curl -b session-cookies.txt -X POST \
+  -H "Content-Type: application/json" -H "Origin: http://localhost:5173" \
+  -d '{"kind":"quest","title":"Stolen relic","data":{"status":"active","reward":"200 gp"},"links":["{npc_id}"]}' \
+  http://127.0.0.1:8080/campaigns/{campaign_id}/notes
+```
+
 ## Responses and errors
 
 Successful requests return JSON when a response object or collection is expected. Creates generally return `201 Created`; deletes return `204 No Content`. Error responses use a JSON object with an `error` field.
