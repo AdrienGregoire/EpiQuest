@@ -7,6 +7,7 @@
 
 pub mod campaign;
 pub mod character;
+pub mod encounter;
 pub mod fog;
 pub mod invite;
 pub mod layer;

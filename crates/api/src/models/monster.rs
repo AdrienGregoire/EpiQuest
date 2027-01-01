@@ -146,6 +146,21 @@ pub async fn find_by_slug(pool: &PgPool, slug: &str) -> Result<Option<MonsterDet
     }))
 }
 
+/// Monsters of the bestiary with one of the given slugs.
+pub async fn find_by_slugs(
+    pool: &PgPool,
+    slugs: &[String],
+) -> Result<Vec<MonsterRow>, sqlx::Error> {
+    sqlx::query_as::<_, MonsterRow>(concat!(
+        "SELECT ",
+        summary_columns!(),
+        " FROM monsters WHERE slug = ANY($1)"
+    ))
+    .bind(slugs)
+    .fetch_all(pool)
+    .await
+}
+
 /// Distinct types, sizes and challenge ratings found in the bestiary.
 pub async fn filters(pool: &PgPool) -> Result<MonsterFilters, sqlx::Error> {
     let monster_types =
