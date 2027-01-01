@@ -14,6 +14,7 @@ pub mod invites;
 pub mod layers;
 pub mod maps;
 pub mod measure;
+pub mod monsters;
 pub mod pawns;
 pub mod player_view;
 pub mod probability;
