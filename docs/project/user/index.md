@@ -25,6 +25,7 @@ The project is built step by step, and these guides only promise what exists. Ev
 | Maps with walls and doors | Not yet | Available through the API |
 | Fog of war, distances and area templates | Not yet | Available through the API |
 | Bestiary: search monsters and read their stat blocks (game master) | Not yet | Available through the [API](../../developer/api.md#bestiary) |
+| Encounter builder with easy, medium, hard and deadly rating (game master) | Not yet | Available through the [API](../../developer/api.md#encounters) |
 | Character creation | Not yet | Rules are checked by the rules engine ([details](../character-creation.md)) |
 | Combat tools | Not yet | Planned |
 
