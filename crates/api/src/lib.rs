@@ -154,6 +154,20 @@ pub fn create_app_with_hub(pool: PgPool, hub: Hub) -> Router {
             "/campaigns/{id}/invites/{invite_id}",
             delete(routes::invites::revoke_invite),
         )
+        .route(
+            "/campaigns/{id}/encounters",
+            get(routes::encounters::list_encounters).post(routes::encounters::create_encounter),
+        )
+        .route(
+            "/campaigns/{id}/encounters/evaluate",
+            post(routes::encounters::evaluate),
+        )
+        .route(
+            "/campaigns/{id}/encounters/{encounter_id}",
+            get(routes::encounters::get_encounter)
+                .patch(routes::encounters::update_encounter)
+                .delete(routes::encounters::delete_encounter),
+        )
         .route("/campaigns/{id}/monsters", get(routes::monsters::search))
         .route(
             "/campaigns/{id}/monsters/filters",
