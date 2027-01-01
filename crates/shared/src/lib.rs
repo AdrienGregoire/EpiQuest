@@ -525,10 +525,132 @@ pub struct MonsterFilters {
     pub challenge_ratings: Vec<f64>,
 }
 
+/// What a private game master record describes.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+#[serde(rename_all = "lowercase")]
+pub enum NoteKind {
+    Note,
+    Npc,
+    Place,
+    Quest,
+}
+
+impl NoteKind {
+    #[must_use]
+    pub fn as_str(self) -> &'static str {
+        match self {
+            NoteKind::Note => "note",
+            NoteKind::Npc => "npc",
+            NoteKind::Place => "place",
+            NoteKind::Quest => "quest",
+        }
+    }
+}
+
+impl FromStr for NoteKind {
+    type Err = String;
+
+    fn from_str(value: &str) -> Result<Self, Self::Err> {
+        match value {
+            "note" => Ok(NoteKind::Note),
+            "npc" => Ok(NoteKind::Npc),
+            "place" => Ok(NoteKind::Place),
+            "quest" => Ok(NoteKind::Quest),
+            other => Err(format!("unknown note kind {other}")),
+        }
+    }
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct CreateNoteRequest {
+    pub kind: NoteKind,
+    pub title: String,
+    #[serde(default)]
+    pub body: String,
+    #[serde(default)]
+    pub tags: Vec<String>,
+    /// Fields of the kind, such as a quest's `status`.
+    #[serde(default)]
+    pub data: Option<serde_json::Value>,
+    /// Records of the campaign this one points to.
+    #[serde(default)]
+    pub links: Vec<Uuid>,
+}
+
+/// Every field is optional; `tags`, `data` and `links` replace the previous values.
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct UpdateNoteRequest {
+    pub title: Option<String>,
+    pub body: Option<String>,
+    pub tags: Option<Vec<String>>,
+    pub data: Option<serde_json::Value>,
+    pub links: Option<Vec<Uuid>>,
+}
+
+#[derive(Debug, Clone, Default, Serialize, Deserialize)]
+pub struct NoteQuery {
+    pub kind: Option<NoteKind>,
+    /// Part of the title or the body, case ignored.
+    pub q: Option<String>,
+    pub tag: Option<String>,
+    /// Quest status; only quests match it.
+    pub status: Option<String>,
+}
+
+/// A record as it appears in lists and links.
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NoteRef {
+    pub id: Uuid,
+    pub kind: NoteKind,
+    pub title: String,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NoteSummary {
+    pub id: Uuid,
+    pub kind: NoteKind,
+    pub title: String,
+    pub tags: Vec<String>,
+    pub data: serde_json::Value,
+    pub updated_at: DateTime<chrono::Utc>,
+}
+
+#[derive(Debug, Clone, Serialize, Deserialize)]
+pub struct NoteResponse {
+    pub id: Uuid,
+    pub kind: NoteKind,
+    pub title: String,
+    pub body: String,
+    pub tags: Vec<String>,
+    pub data: serde_json::Value,
+    pub links: Vec<NoteRef>,
+    /// Records pointing to this one.
+    pub linked_from: Vec<NoteRef>,
+    pub created_at: DateTime<chrono::Utc>,
+    pub updated_at: DateTime<chrono::Utc>,
+}
+
 // Unit Tests
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn test_note_kind_round_trips() {
+        for kind in [
+            NoteKind::Note,
+            NoteKind::Npc,
+            NoteKind::Place,
+            NoteKind::Quest,
+        ] {
+            assert_eq!(kind.as_str().parse::<NoteKind>(), Ok(kind));
+            assert_eq!(
+                serde_json::to_string(&kind).unwrap(),
+                format!("\"{}\"", kind.as_str())
+            );
+        }
+        assert!("monster".parse::<NoteKind>().is_err());
+    }
 
     #[test]
     fn test_visibility_defaults_to_public() {
