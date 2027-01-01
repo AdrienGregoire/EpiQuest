@@ -33,6 +33,7 @@ const CAMPAIGN_ROUTES: &[(&str, &str, Min)] = &[
     ("GET", "/campaigns/{id}/encounters/{map_id}", Min::Gm),
     ("PATCH", "/campaigns/{id}/encounters/{map_id}", Min::Gm),
     ("DELETE", "/campaigns/{id}/encounters/{map_id}", Min::Gm),
+    ("POST", "/campaigns/{id}/encounters/{map_id}/place", Min::Gm),
     ("GET", "/campaigns/{id}/monsters", Min::Gm),
     ("GET", "/campaigns/{id}/monsters/filters", Min::Gm),
     ("GET", "/campaigns/{id}/monsters/goblin", Min::Gm),

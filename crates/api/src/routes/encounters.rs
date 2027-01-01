@@ -15,20 +15,28 @@ use axum::{
 use chrono::{DateTime, Utc};
 use rules::{EncounterRating, encounter::MAX_LEVEL, rate};
 use serde::{Deserialize, Serialize};
-use shared::MonsterSummary;
+use shared::{MonsterSummary, PawnResponse};
 use sqlx::PgPool;
 use uuid::Uuid;
 
 use crate::{
     auth::permissions::CampaignContext,
     error::AppError,
+    grid::Point,
+    live,
     models::{
         encounter::{Encounter, EncounterData, EncounterEntry, campaign_party_levels},
+        layer::Layer,
+        map::Map,
         monster,
+        pawn::Pawn,
     },
+    placement::{self, covered, footprint},
+    realtime::Hub,
 };
 
 const MAX_NAME_LEN: usize = 100;
+const MAX_PAWN_NAME_LEN: usize = 100;
 pub const MAX_ENTRIES: usize = 20;
 pub const MAX_COUNT: u32 = 50;
 pub const MAX_PARTY_SIZE: usize = 10;
@@ -78,6 +86,7 @@ pub struct EncounterEvaluation {
 #[derive(Debug, Serialize)]
 pub struct EncounterResponse {
     pub id: Uuid,
+    pub map_id: Option<Uuid>,
     pub name: String,
     pub status: String,
     pub created_at: DateTime<Utc>,
@@ -185,6 +194,7 @@ async fn respond(pool: &PgPool, encounter: Encounter) -> Result<EncounterRespons
 
     Ok(EncounterResponse {
         id: encounter.id,
+        map_id: encounter.map_id,
         name: encounter.name,
         status: encounter.status,
         created_at: encounter.created_at,
@@ -297,6 +307,123 @@ pub async fn delete_encounter(
     }
 }
 
+#[derive(Debug, Deserialize)]
+pub struct PlaceEncounterRequest {
+    pub map_id: Uuid,
+    /// Square the game master clicked; the pawns gather around it.
+    pub x: i32,
+    pub y: i32,
+    pub layer_id: Option<Uuid>,
+    /// Hidden by default, so players discover the monsters when the GM reveals them.
+    #[serde(default)]
+    pub visible_to_players: bool,
+}
+
+#[derive(Debug, Serialize)]
+pub struct PlacedEncounter {
+    pub encounter_id: Uuid,
+    pub map_id: Uuid,
+    pub pawns: Vec<PawnResponse>,
+}
+
+/// Pawn names: "Goblin" alone, "Goblin 1", "Goblin 2"... when there are several.
+pub fn pawn_name(monster: &str, index: u32, count: u32) -> String {
+    let suffix = if count > 1 {
+        format!(" {index}")
+    } else {
+        String::new()
+    };
+    let room = MAX_PAWN_NAME_LEN - suffix.chars().count();
+    let base: String = monster.chars().take(room).collect();
+
+    format!("{}{suffix}", base.trim_end())
+}
+
+/// Drops every monster of the encounter on a map, around the clicked square, in one go.
+pub async fn place_encounter(
+    State(pool): State<PgPool>,
+    Extension(ctx): Extension<CampaignContext>,
+    Extension(hub): Extension<Hub>,
+    Path((_, encounter_id)): Path<(Uuid, Uuid)>,
+    Json(payload): Json<PlaceEncounterRequest>,
+) -> Result<(StatusCode, Json<PlacedEncounter>), AppError> {
+    let encounter = Encounter::find(&pool, ctx.campaign.id, encounter_id)
+        .await?
+        .ok_or_else(not_found)?;
+    let map = Map::find_in_campaign(&pool, ctx.campaign.id, payload.map_id)
+        .await?
+        .ok_or_else(|| AppError::NotFound("Map not found".to_string()))?;
+
+    if let Some(layer_id) = payload.layer_id
+        && !Layer::exists(&pool, map.id, layer_id).await?
+    {
+        return Err(AppError::Validation("Unknown layer".to_string()));
+    }
+    let evaluation = evaluate_data(&pool, ctx.campaign.id, &encounter.data).await?;
+    if evaluation.monsters.is_empty() {
+        return Err(AppError::Validation(
+            "The encounter has no monsters to place".to_string(),
+        ));
+    }
+    let grid = map
+        .grid()
+        .map_err(|e| AppError::Internal(format!("stored map is invalid: {e}")))?;
+    let occupied = Pawn::list(&pool, map.id)
+        .await?
+        .iter()
+        .flat_map(|p| covered(p.x, p.y, p.size))
+        .collect();
+    let mut pawns = Vec::new();
+
+    for entry in &evaluation.monsters {
+        for index in 1..=entry.count {
+            let pawn = Pawn {
+                id: Uuid::nil(),
+                map_id: map.id,
+                layer_id: payload.layer_id,
+                name: pawn_name(&entry.monster.name, index, entry.count),
+                x: 0,
+                y: 0,
+                size: footprint(&entry.monster.size),
+                visible_to_players: payload.visible_to_players,
+            };
+            pawns.push((pawn, entry.monster.id));
+        }
+    }
+    let sizes: Vec<i16> = pawns.iter().map(|(p, _)| p.size).collect();
+    let origin = Point {
+        x: payload.x,
+        y: payload.y,
+    };
+    let corners = placement::place(&grid, &occupied, origin, &sizes)
+        .map_err(|e| AppError::Validation(e.to_string()))?;
+    let mut tx = pool.begin().await?;
+    let mut saved = Vec::with_capacity(pawns.len());
+
+    for ((mut pawn, monster_id), corner) in pawns.into_iter().zip(corners) {
+        pawn.x = corner.x;
+        pawn.y = corner.y;
+        saved.push(Pawn::insert_monster(&mut *tx, &pawn, monster_id).await?);
+    }
+    Encounter::mark_placed(&mut *tx, encounter.id, map.id).await?;
+    tx.commit().await?;
+    for pawn in &saved {
+        // Live sync is best effort: the pawns are already saved.
+        if let Err(err) = live::pawn_changed(&pool, &hub, &map, None, Some(pawn)).await {
+            tracing::warn!("live pawn event failed: {err}");
+        }
+    }
+
+    Ok((
+        StatusCode::CREATED,
+        Json(PlacedEncounter {
+            encounter_id: encounter.id,
+            map_id: map.id,
+            pawns: saved.into_iter().map(Into::into).collect(),
+        }),
+    ))
+}
+
 // Unit Tests
 #[cfg(test)]
 mod tests {
@@ -307,6 +434,20 @@ mod tests {
             slug: slug.to_string(),
             count,
         }
+    }
+
+    #[test]
+    fn test_pawn_names_are_numbered_only_when_needed() {
+        assert_eq!(pawn_name("Owlbear", 1, 1), "Owlbear");
+        assert_eq!(pawn_name("Goblin", 2, 4), "Goblin 2");
+    }
+
+    #[test]
+    fn test_pawn_names_fit_the_column() {
+        let name = pawn_name(&"a".repeat(150), 12, 20);
+
+        assert_eq!(name.chars().count(), MAX_PAWN_NAME_LEN);
+        assert!(name.ends_with(" 12"));
     }
 
     #[test]

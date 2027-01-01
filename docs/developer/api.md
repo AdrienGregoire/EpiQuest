@@ -98,6 +98,7 @@ An encounter is a list of bestiary monsters the game master prepares for a fight
 | `GET` | `/campaigns/{id}/encounters/{encounter_id}` | Game master | Read an encounter. |
 | `PATCH` | `/campaigns/{id}/encounters/{encounter_id}` | Game master | Change any of `name`, `monsters` and `party_levels`; the others are kept. |
 | `DELETE` | `/campaigns/{id}/encounters/{encounter_id}` | Game master | Delete an encounter. |
+| `POST` | `/campaigns/{id}/encounters/{encounter_id}/place` | Game master | Drop every monster of the encounter on a map around a square, in one request. Returns `201 Created` with `{ encounter_id, map_id, pawns }`. |
 
 Request fields:
 
@@ -121,6 +122,24 @@ Every answer carries the monsters with their bestiary summary and `count`, the `
 ```
 
 `rating` is `null` while the party is empty. The difficulty comes from the SRD 5.2 XP budget per character: each character adds its low, moderate and high budget for its level. An encounter worth up to the low budget is `easy`, up to the moderate one `medium`, up to the high one `hard`, and `deadly` beyond it. Saved encounters are rated when read, so they follow the party as it levels up.
+
+### Placing an encounter on a map
+
+The placement body holds the `map_id`, the square the game master clicked (`x`, `y`), and optionally a `layer_id` and `visible_to_players` (default `false`, so players only see the monsters once the game master reveals them).
+
+```bash
+curl -b session-cookies.txt -X POST \
+  -H "Content-Type: application/json" -H "Origin: http://localhost:5173" \
+  -d '{"map_id":"{map_id}","x":12,"y":8}' \
+  http://127.0.0.1:8080/campaigns/{campaign_id}/encounters/{encounter_id}/place
+```
+
+- One pawn is created per monster, named after it and numbered when there are several (`Goblin 1`, `Goblin 2`…), and linked to its bestiary entry.
+- A pawn covers 1 square for a Tiny, Small or Medium creature, 2 x 2 for Large, 3 x 3 for Huge and 4 x 4 for Gargantuan.
+- The pawns fill the nearest free squares the clicked square leads to, biggest creatures first. They never cross a wall, a closed door or a blocking cell, never overlap a pawn already on the map, and a wall never runs through a large creature.
+- Placement is all or nothing: if the squares reachable from the click cannot hold every pawn, or the clicked square is outside the map or blocked, the request returns `422 Unprocessable Entity` and nothing is created.
+- The encounter then has `status` `placed` and the map's id in `map_id`. Placing it again adds a new set of pawns.
+- Each new pawn goes to the live room like a pawn created by hand, so players get only the pawns they may see.
 
 ## Responses and errors
 

@@ -13,6 +13,7 @@ pub mod live;
 pub mod measure;
 pub mod models;
 pub mod pdf;
+pub mod placement;
 pub mod projection;
 pub mod realtime;
 pub mod routes;
@@ -167,6 +168,10 @@ pub fn create_app_with_hub(pool: PgPool, hub: Hub) -> Router {
             get(routes::encounters::get_encounter)
                 .patch(routes::encounters::update_encounter)
                 .delete(routes::encounters::delete_encounter),
+        )
+        .route(
+            "/campaigns/{id}/encounters/{encounter_id}/place",
+            post(routes::encounters::place_encounter),
         )
         .route("/campaigns/{id}/monsters", get(routes::monsters::search))
         .route(
