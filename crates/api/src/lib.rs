@@ -169,6 +169,10 @@ pub fn create_app_with_hub(pool: PgPool, hub: Hub) -> Router {
                 .patch(routes::encounters::update_encounter)
                 .delete(routes::encounters::delete_encounter),
         )
+        .route(
+            "/campaigns/{id}/encounters/{encounter_id}/place",
+            post(routes::encounters::place_encounter),
+        )
         .route("/campaigns/{id}/monsters", get(routes::monsters::search))
         .route(
             "/campaigns/{id}/monsters/filters",
