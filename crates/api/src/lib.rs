@@ -154,6 +154,15 @@ pub fn create_app_with_hub(pool: PgPool, hub: Hub) -> Router {
             "/campaigns/{id}/invites/{invite_id}",
             delete(routes::invites::revoke_invite),
         )
+        .route("/campaigns/{id}/monsters", get(routes::monsters::search))
+        .route(
+            "/campaigns/{id}/monsters/filters",
+            get(routes::monsters::filters),
+        )
+        .route(
+            "/campaigns/{id}/monsters/{slug}",
+            get(routes::monsters::get_monster),
+        )
         .route("/campaigns/{id}/maps", post(routes::maps::create_map))
         .route(
             "/campaigns/{id}/maps/{map_id}",
