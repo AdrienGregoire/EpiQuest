@@ -18,8 +18,10 @@ use crate::{
     auth::permissions::{CampaignContext, Role},
     error::AppError,
     grid::{DEFAULT_GRID_SIZE, MapGrid, validate_dimensions},
+    live,
     models::{fog::FogLayer, map::Map},
     projection,
+    realtime::Hub,
 };
 
 const MAX_NAME_LEN: usize = 100;
@@ -132,6 +134,7 @@ pub async fn get_map(
 pub async fn update_map(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,
+    Extension(hub): Extension<Hub>,
     Path((_, map_id)): Path<(String, String)>,
     Json(payload): Json<UpdateMapRequest>,
 ) -> Result<Json<MapResponse>, AppError> {
@@ -183,6 +186,9 @@ pub async fn update_map(
     .await?
     .ok_or_else(|| AppError::NotFound("Map not found".to_string()))?;
 
+    if let Err(err) = live::map_changed(&pool, &hub, &updated).await {
+        tracing::warn!("live map event failed: {err}");
+    }
     Ok(Json(updated.into()))
 }
 

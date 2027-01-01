@@ -17,7 +17,9 @@ use uuid::Uuid;
 use crate::{
     auth::permissions::CampaignContext,
     error::AppError,
-    models::layer::Layer,
+    live,
+    models::{layer::Layer, map::Map},
+    realtime::Hub,
     routes::maps::{find_map, validate_name},
 };
 
@@ -27,6 +29,13 @@ fn not_found() -> AppError {
 
 fn parse_id(raw: &str) -> Result<Uuid, AppError> {
     Uuid::parse_str(raw).map_err(|_| not_found())
+}
+
+/// A layer can hide pawns from the players: tell the table once it is saved.
+async fn announce(pool: &PgPool, hub: &Hub, map: &Map) {
+    if let Err(err) = live::map_changed(pool, hub, map).await {
+        tracing::warn!("live layer event failed: {err}");
+    }
 }
 
 pub async fn list_layers(
@@ -56,6 +65,7 @@ pub async fn create_layer(
 pub async fn update_layer(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,
+    Extension(hub): Extension<Hub>,
     Path((_, map_id, layer_id)): Path<(String, String, String)>,
     Json(payload): Json<UpdateLayerRequest>,
 ) -> Result<Json<LayerResponse>, AppError> {
@@ -72,12 +82,14 @@ pub async fn update_layer(
     .await?
     .ok_or_else(not_found)?;
 
+    announce(&pool, &hub, &map).await;
     Ok(Json(layer.into()))
 }
 
 pub async fn delete_layer(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,
+    Extension(hub): Extension<Hub>,
     Path((_, map_id, layer_id)): Path<(String, String, String)>,
 ) -> Result<StatusCode, AppError> {
     let map = find_map(&pool, ctx.campaign.id, &map_id).await?;
@@ -85,5 +97,6 @@ pub async fn delete_layer(
     if !Layer::delete(&pool, map.id, parse_id(&layer_id)?).await? {
         return Err(not_found());
     }
+    announce(&pool, &hub, &map).await;
     Ok(StatusCode::NO_CONTENT)
 }

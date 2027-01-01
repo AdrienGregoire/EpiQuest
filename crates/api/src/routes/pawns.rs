@@ -17,7 +17,9 @@ use uuid::Uuid;
 use crate::{
     auth::permissions::CampaignContext,
     error::AppError,
+    live,
     models::{layer::Layer, map::Map, pawn::Pawn},
+    realtime::Hub,
     routes::maps::{find_map, validate_name},
 };
 
@@ -58,6 +60,19 @@ async fn check_pawn(pool: &PgPool, map: &Map, pawn: &Pawn) -> Result<(), AppErro
     Ok(())
 }
 
+/// Live sync is best effort: the change is already saved, so a failure is only logged.
+async fn announce(
+    pool: &PgPool,
+    hub: &Hub,
+    map: &Map,
+    before: Option<&Pawn>,
+    after: Option<&Pawn>,
+) {
+    if let Err(err) = live::pawn_changed(pool, hub, map, before, after).await {
+        tracing::warn!("live pawn event failed: {err}");
+    }
+}
+
 pub async fn list_pawns(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,
@@ -72,6 +87,7 @@ pub async fn list_pawns(
 pub async fn create_pawn(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,
+    Extension(hub): Extension<Hub>,
     Path((_, map_id)): Path<(String, String)>,
     Json(payload): Json<CreatePawnRequest>,
 ) -> Result<(StatusCode, Json<PawnResponse>), AppError> {
@@ -90,12 +106,15 @@ pub async fn create_pawn(
     check_pawn(&pool, &map, &pawn).await?;
     let pawn = Pawn::insert(&pool, &pawn).await?;
 
+    announce(&pool, &hub, &map, None, Some(&pawn)).await;
+
     Ok((StatusCode::CREATED, Json(pawn.into())))
 }
 
 pub async fn update_pawn(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,
+    Extension(hub): Extension<Hub>,
     Path((_, map_id, pawn_id)): Path<(String, String, String)>,
     Json(payload): Json<UpdatePawnRequest>,
 ) -> Result<Json<PawnResponse>, AppError> {
@@ -103,6 +122,7 @@ pub async fn update_pawn(
     let mut pawn = Pawn::find(&pool, map.id, parse_id(&pawn_id)?)
         .await?
         .ok_or_else(not_found)?;
+    let before = pawn.clone();
 
     if let Some(name) = payload.name {
         pawn.name = validate_name(&name)?;
@@ -117,19 +137,25 @@ pub async fn update_pawn(
     check_pawn(&pool, &map, &pawn).await?;
     let saved = Pawn::save(&pool, &pawn).await?.ok_or_else(not_found)?;
 
+    announce(&pool, &hub, &map, Some(&before), Some(&saved)).await;
+
     Ok(Json(saved.into()))
 }
 
 pub async fn delete_pawn(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,
+    Extension(hub): Extension<Hub>,
     Path((_, map_id, pawn_id)): Path<(String, String, String)>,
 ) -> Result<StatusCode, AppError> {
     let map = find_map(&pool, ctx.campaign.id, &map_id).await?;
+    let id = parse_id(&pawn_id)?;
+    let before = Pawn::find(&pool, map.id, id).await?.ok_or_else(not_found)?;
 
-    if !Pawn::delete(&pool, map.id, parse_id(&pawn_id)?).await? {
+    if !Pawn::delete(&pool, map.id, id).await? {
         return Err(not_found());
     }
+    announce(&pool, &hub, &map, Some(&before), None).await;
     Ok(StatusCode::NO_CONTENT)
 }
 

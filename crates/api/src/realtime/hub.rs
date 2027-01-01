@@ -16,7 +16,7 @@ use uuid::Uuid;
 
 use crate::{
     auth::permissions::Role,
-    realtime::message::{PresenceUser, ServerEvent, role_name},
+    realtime::message::{Audience, PresenceUser, ServerEvent, role_name},
 };
 
 /// Events buffered per room before a slow client starts missing some.
@@ -33,8 +33,16 @@ struct Connection {
     user: PresenceUser,
 }
 
+/// What travels in a room: the event and who may receive it. Each connection
+/// drops what is not meant for it before anything reaches its socket.
+#[derive(Clone)]
+struct Routed {
+    audience: Audience,
+    event: ServerEvent,
+}
+
 struct Room {
-    sender: broadcast::Sender<ServerEvent>,
+    sender: broadcast::Sender<Routed>,
     connections: HashMap<Uuid, Connection>,
 }
 
@@ -123,8 +131,11 @@ impl Hub {
 
         if is_new_user {
             // Sent before `subscribe`: the new client gets the list in its welcome frame.
-            let _ = room.sender.send(ServerEvent::Presence {
-                users: users.clone(),
+            let _ = room.sender.send(Routed {
+                audience: Audience::Everyone,
+                event: ServerEvent::Presence {
+                    users: users.clone(),
+                },
             });
         }
         let receiver = room.sender.subscribe();
@@ -139,6 +150,8 @@ impl Hub {
             campaign_id,
             connection_id,
             receiver,
+            user_id,
+            role,
             welcome: Some(welcome),
         })
     }
@@ -157,20 +170,30 @@ impl Hub {
             return;
         }
         if !room.has_user(connection.user.user_id) {
-            let _ = room.sender.send(ServerEvent::Presence {
-                users: room.users(),
+            let _ = room.sender.send(Routed {
+                audience: Audience::Everyone,
+                event: ServerEvent::Presence {
+                    users: room.users(),
+                },
             });
         }
     }
 
     /// Sends an event to everybody in the campaign room. Returns how many
-    /// connections will receive it (0 when nobody is connected).
+    /// connections are in the room when it is sent (0 when nobody is connected).
     pub fn broadcast(&self, campaign_id: Uuid, event: ServerEvent) -> usize {
+        self.publish(campaign_id, Audience::Everyone, event)
+    }
+
+    /// Sends an event to the part of the room it is meant for. The filter runs
+    /// on the server side of each connection: a client never sees what is not
+    /// addressed to it, not even to ignore it.
+    pub fn publish(&self, campaign_id: Uuid, audience: Audience, event: ServerEvent) -> usize {
         let rooms = self.lock();
 
         rooms
             .get(&campaign_id)
-            .map(|room| room.sender.send(event).unwrap_or(0))
+            .map(|room| room.sender.send(Routed { audience, event }).unwrap_or(0))
             .unwrap_or(0)
     }
 
@@ -190,7 +213,9 @@ pub struct Subscription {
     hub: Hub,
     campaign_id: Uuid,
     connection_id: Uuid,
-    receiver: broadcast::Receiver<ServerEvent>,
+    receiver: broadcast::Receiver<Routed>,
+    user_id: Uuid,
+    role: Role,
     welcome: Option<ServerEvent>,
 }
 
@@ -200,8 +225,15 @@ impl Subscription {
         self.welcome.take()
     }
 
+    /// The next event addressed to this connection.
     pub async fn recv(&mut self) -> Result<ServerEvent, RecvError> {
-        self.receiver.recv().await
+        loop {
+            let routed = self.receiver.recv().await?;
+
+            if routed.audience.includes(self.user_id, self.role) {
+                return Ok(routed.event);
+            }
+        }
     }
 }
 
@@ -341,5 +373,55 @@ mod tests {
         }
 
         assert!(matches!(slow.recv().await, Err(RecvError::Lagged(_))));
+    }
+
+    fn join_as(hub: &Hub, campaign: Uuid, name: &str, role: Role) -> (Uuid, Subscription) {
+        let user_id = Uuid::new_v4();
+        let sub = hub.join(campaign, user_id, name, role).unwrap();
+
+        (user_id, sub)
+    }
+
+    #[tokio::test]
+    async fn an_event_only_reaches_its_audience() {
+        let hub = Hub::new();
+        let campaign = Uuid::new_v4();
+        let (_, mut gm) = join_as(&hub, campaign, "gm", Role::Gm);
+        let (alice_id, mut alice) = join_as(&hub, campaign, "alice", Role::Player);
+        let (_, mut bob) = join_as(&hub, campaign, "bob", Role::Player);
+
+        hub.publish(campaign, Audience::Gm, event("for-gm"));
+        hub.publish(campaign, Audience::Players, event("for-players"));
+        hub.publish(campaign, Audience::User(alice_id), event("for-alice"));
+        hub.broadcast(campaign, event("for-all"));
+
+        let seen = |sub: &mut Subscription| {
+            let mut kinds = Vec::new();
+
+            while let Ok(routed) = sub.receiver.try_recv() {
+                if routed.audience.includes(sub.user_id, sub.role)
+                    && let ServerEvent::Event { kind, .. } = routed.event
+                {
+                    kinds.push(kind);
+                }
+            }
+            kinds
+        };
+
+        assert_eq!(seen(&mut gm), ["for-gm", "for-all"]);
+        assert_eq!(seen(&mut alice), ["for-players", "for-alice", "for-all"]);
+        assert_eq!(seen(&mut bob), ["for-players", "for-all"]);
+    }
+
+    #[tokio::test]
+    async fn recv_skips_what_is_not_addressed_to_the_connection() {
+        let hub = Hub::new();
+        let campaign = Uuid::new_v4();
+        let (_, mut player) = join_as(&hub, campaign, "p", Role::Player);
+
+        hub.publish(campaign, Audience::Gm, event("secret"));
+        hub.broadcast(campaign, event("public"));
+
+        assert_eq!(player.recv().await.unwrap(), event("public"));
     }
 }
