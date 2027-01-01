@@ -8,6 +8,7 @@
 pub mod ability;
 pub mod creation;
 pub mod effect;
+pub mod encounter;
 pub mod levelup;
 pub mod life;
 pub mod stats;
@@ -22,6 +23,7 @@ pub use creation::{
 pub use effect::{
     Action, EFFECT_FORMAT_VERSION, Effect, EffectError, ValidationError, validate_manual_effect,
 };
+pub use encounter::{Difficulty, EncounterError, EncounterRating, PartyBudget, rate};
 pub use levelup::{LevelUpChoices, LevelUpError, level_up};
 pub use life::{CharacterState, LifeCommand, LifeError};
 pub use stats::{CharacterInput, DerivedStats, compute};
