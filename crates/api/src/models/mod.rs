@@ -14,6 +14,7 @@ pub mod layer;
 pub mod map;
 pub mod member;
 pub mod monster;
+pub mod note;
 pub mod pawn;
 pub mod roll;
 pub mod rules_data;
