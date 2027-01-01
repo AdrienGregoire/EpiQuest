@@ -17,7 +17,9 @@ use crate::{
     error::AppError,
     fog::{Fog, FogError},
     grid::Point,
+    live,
     models::{fog::FogLayer, map::Map},
+    realtime::Hub,
     routes::maps::find_map,
     vision::{SightMap, Visibility},
 };
@@ -127,6 +129,7 @@ fn combined_view(sight: &SightMap, viewpoints: &[FogViewpoint]) -> Result<Visibi
 
 async fn change(
     pool: &PgPool,
+    hub: &Hub,
     ctx: &CampaignContext,
     map_id: &str,
     payload: &FogChangeRequest,
@@ -139,7 +142,15 @@ async fn change(
     apply_change(&mut fog, payload, reveal).map_err(|e| AppError::Validation(e.to_string()))?;
     FogLayer::save(&mut tx, map.id, &fog).await?;
     tx.commit().await?;
+    announce(pool, hub, &map).await;
     Ok(Json(response(&map, &fog)))
+}
+
+/// Live sync is best effort: the fog is already saved, so a failure is only logged.
+async fn announce(pool: &PgPool, hub: &Hub, map: &Map) {
+    if let Err(err) = live::fog_changed(pool, hub, map).await {
+        tracing::warn!("live fog event failed: {err}");
+    }
 }
 
 pub async fn get_fog(
@@ -156,24 +167,27 @@ pub async fn get_fog(
 pub async fn reveal(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,
+    Extension(hub): Extension<Hub>,
     Path((_, map_id)): Path<(String, String)>,
     Json(payload): Json<FogChangeRequest>,
 ) -> Result<Json<FogResponse>, AppError> {
-    change(&pool, &ctx, &map_id, &payload, true).await
+    change(&pool, &hub, &ctx, &map_id, &payload, true).await
 }
 
 pub async fn hide(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,
+    Extension(hub): Extension<Hub>,
     Path((_, map_id)): Path<(String, String)>,
     Json(payload): Json<FogChangeRequest>,
 ) -> Result<Json<FogResponse>, AppError> {
-    change(&pool, &ctx, &map_id, &payload, false).await
+    change(&pool, &hub, &ctx, &map_id, &payload, false).await
 }
 
 pub async fn reveal_from_sight(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,
+    Extension(hub): Extension<Hub>,
     Path((_, map_id)): Path<(String, String)>,
     Json(payload): Json<RevealFromSightRequest>,
 ) -> Result<Json<FogResponse>, AppError> {
@@ -191,6 +205,7 @@ pub async fn reveal_from_sight(
         .map_err(|e| AppError::Internal(e.to_string()))?;
     FogLayer::save(&mut tx, map.id, &fog).await?;
     tx.commit().await?;
+    announce(&pool, &hub, &map).await;
     Ok(Json(response(&map, &fog)))
 }
 
