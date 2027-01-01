@@ -11,7 +11,7 @@ use thiserror::Error;
 pub const MAX_LEVEL: u8 = 20;
 
 /// SRD 5.2 "XP Budget per Character": low, moderate and high budgets for levels 1 to 20.
-const XP_BUDGET_PER_CHARACTER: [[u32; 3]; MAX_LEVEL as usize] = [
+pub const XP_BUDGET_PER_CHARACTER: [[u32; 3]; MAX_LEVEL as usize] = [
     [50, 75, 100],
     [100, 150, 200],
     [150, 225, 400],
