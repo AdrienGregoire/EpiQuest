@@ -86,6 +86,42 @@ curl -b session-cookies.txt \
 
 An invalid filter returns `422 Unprocessable Entity`; a value that is not a number, such as `cr_min=abc`, returns `400 Bad Request`.
 
+## Encounters
+
+An encounter is a list of bestiary monsters the game master prepares for a fight, rated against the party. Only the game master can read or change encounters.
+
+| Method | Route | Access | Purpose |
+|---|---|---|---|
+| `POST` | `/campaigns/{id}/encounters/evaluate` | Game master | Rate `monsters` against `party_levels` without saving anything, for a live preview while building. |
+| `GET` | `/campaigns/{id}/encounters` | Game master | List the campaign's encounters, oldest first. |
+| `POST` | `/campaigns/{id}/encounters` | Game master | Create an encounter from a `name`, `monsters` and `party_levels`. |
+| `GET` | `/campaigns/{id}/encounters/{encounter_id}` | Game master | Read an encounter. |
+| `PATCH` | `/campaigns/{id}/encounters/{encounter_id}` | Game master | Change any of `name`, `monsters` and `party_levels`; the others are kept. |
+| `DELETE` | `/campaigns/{id}/encounters/{encounter_id}` | Game master | Delete an encounter. |
+
+Request fields:
+
+| Field | Meaning |
+|---|---|
+| `name` | 1 to 100 characters, trimmed. Required on create. |
+| `monsters` | Up to 20 `{ "slug": "goblin", "count": 4 }` entries, a count from 1 to 50, each monster listed once. Unknown slugs are rejected. |
+| `party_levels` | Up to 10 levels from 1 to 20, such as `[3, 3, 4]`. Leave it empty to use the levels of the characters created in the campaign. |
+
+```bash
+curl -b session-cookies.txt -X POST \
+  -H "Content-Type: application/json" -H "Origin: http://localhost:5173" \
+  -d '{"monsters":[{"slug":"goblin","count":4}],"party_levels":[1,1,1,1]}' \
+  http://127.0.0.1:8080/campaigns/{campaign_id}/encounters/evaluate
+```
+
+Every answer carries the monsters with their bestiary summary and `count`, the `party_levels` used, `party_from_campaign`, and a `rating`:
+
+```json
+{ "total_xp": 200, "budget": { "easy": 200, "medium": 300, "hard": 400 }, "difficulty": "easy" }
+```
+
+`rating` is `null` while the party is empty. The difficulty comes from the SRD 5.2 XP budget per character: each character adds its low, moderate and high budget for its level. An encounter worth up to the low budget is `easy`, up to the moderate one `medium`, up to the high one `hard`, and `deadly` beyond it. Saved encounters are rated when read, so they follow the party as it levels up.
+
 ## Responses and errors
 
 Successful requests return JSON when a response object or collection is expected. Creates generally return `201 Created`; deletes return `204 No Content`. Error responses use a JSON object with an `error` field.
