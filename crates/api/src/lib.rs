@@ -13,6 +13,7 @@ pub mod live;
 pub mod measure;
 pub mod models;
 pub mod pdf;
+pub mod placement;
 pub mod projection;
 pub mod realtime;
 pub mod routes;
