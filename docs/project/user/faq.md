@@ -72,7 +72,7 @@ One cell is 5 ft. By default every step costs 5 ft, diagonals included. A varian
 Sphere, cone, line and cube. The area stops at walls and closed doors unless the request says otherwise. A sphere includes its centre; the other shapes start next to the caster.
 
 **Will the fog really hide the map from players?**
-It is the base of it: the map starts hidden and only the GM reveals cells. Filtering the rest of the map data (walls, doors) by role is planned, so it is not a secret from someone who reads the API directly.
+Yes for the data: the map starts hidden, only the GM reveals cells, and the server only sends players the revealed cells, walls and doors, and the pawns they can see. Pawns under the fog, hidden pawns and the GM notes are never sent to players. The background image is hidden too when the GM uploads it: players receive it with the cells under the fog painted black. A background given only as a web address is never shown to players, because the server cannot hide it.
 
 ## Characters
 

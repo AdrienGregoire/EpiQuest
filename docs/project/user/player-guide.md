@@ -36,7 +36,7 @@ Even though the screens are not there yet, the server already enforces these rul
 
 - **You see what the GM lets you see.** A player reads the campaign, its members and its maps. Only the GM changes a campaign, creates invites, edits maps, and reveals or hides the fog of war.
 - **Dice are rolled by the server**, so nobody can choose their result. Each roll has a visibility: **public** (everyone reads it), **private** (only you and the GM) or **hidden** (only the GM, you will not see the result of your own hidden roll). See the [dice reference](dice-notation.md).
-- **The fog of war** is kept by the server: the map starts fully hidden and only the GM reveals or hides cells. The list of revealed cells is what a map screen will draw. Hiding the other data of the map from players (walls, doors) is planned and not done yet.
+- **The fog of war** is kept by the server: the map starts fully hidden and only the GM reveals or hides cells. The server only sends you what is revealed: cells, walls, doors and the pawns you can see. Anything under the fog, and the GM notes, are never sent to you. The background image of a map comes with the fogged cells painted black.
 - **You can measure** distances and area-of-effect shapes on a map, since these answers reveal nothing secret. Use the [FAQ](faq.md) for the details.
 
 ## Not in the app yet

@@ -10,7 +10,7 @@ A map belongs to one campaign and is described by:
 |-------|---------|
 | `width`, `height` | Size in **cells**. Each side must be between 1 and 200. |
 | `grid_size` | Pixels per cell on the background image. Between 10 and 500, default 70. |
-| `background_url` | Optional `http://` or `https://` image URL. |
+| `background_url` | Optional. Either an `http://` or `https://` image URL set by hand (the game master only sees it), or the server route of an [uploaded background](#background-image). |
 | `cells` | The non-empty cells of the map (see below). |
 | `walls` | Sparse wall and door entries on cell edges. |
 
@@ -148,7 +148,7 @@ cargo test -p api vision
 - A request is applied entirely or not at all: a cell outside the map answers `422` and changes nothing.
 - Limits per request: 1000 cells, 100 rectangles, 50 viewpoints.
 - The fog lives in the `fog` layer of `map_layers` (one per map, enforced by migration `0015`) and is created on the first change. Changes lock that row, so two simultaneous reveals are both kept.
-- Players only receive what is revealed. Filtering the rest of the map data by role is still planned below.
+- Players only receive what is revealed: see [Player view](#player-view).
 
 ### Performance
 
@@ -187,11 +187,42 @@ The spread between runs is large (the same request moved between 22 and 56 ms fr
 
 Fog tests: `cargo test -p api fog` runs the unit tests (runs are canonical: sorted, disjoint and never touching; reveal and hide twice change nothing more; auto-reveal counts exactly the new cells; the JSON format round trips) and the integration tests in `crates/api/tests/fog.rs`.
 
+## Player view
+
+What a player may know of a map is decided on the server, in `crates/api/src/projection.rs`. Nothing hidden is sent and then masked by the client.
+
+| Data | What a player receives |
+|------|------------------------|
+| Cells (`cells`) | Only the revealed ones |
+| Walls and doors | An edge is sent if at least one of its two sides is revealed |
+| Fog | The revealed runs |
+| Pawns | Only pawns with `visible_to_players`, on a visible layer, with at least one cell not under the fog. They come as `PlayerPawn` (`id`, `name`, `x`, `y`, `size`), without layer or visibility fields |
+| `background_url` | Only the route of an [uploaded background](#background-image), with a `?v=` version. An external URL is never sent to players |
+| Game master notes, NPCs, places, quests | Never: the notes routes are game master only |
+
+`GET /campaigns/{id}/maps/{map_id}/player-view` returns the whole projection (`{ map, fog, pawns }`) in one call. `GET /campaigns/{id}/maps/{map_id}` applies the same filter to players; the game master always gets everything. The same projection is pushed over the WebSocket, see [Real-time connection](../project/realtime.md).
+
+### Background image
+
+The server cannot hide an image it does not own, so an external `background_url` stays a game master tool: players are never told about it. To show a background to players, the game master uploads it.
+
+| Method | Route | Access | Purpose |
+|---|---|---|---|
+| `PUT` | `/campaigns/{id}/maps/{map_id}/background` | Game master | Upload the raw bytes of a PNG or JPEG (at most 8 MiB and 4096 x 4096 px, recognized by content, not by `Content-Type`). Sets `background_url` to the route below and returns the map. |
+| `GET` | `/campaigns/{id}/maps/{map_id}/background` | Campaign member | The game master gets the image as uploaded. A player gets a PNG where every cell still under the fog is painted black, so no pixel of a hidden area leaves the server. `404` without a background. |
+| `DELETE` | `/campaigns/{id}/maps/{map_id}/background` | Game master | Remove the image and clear `background_url`. |
+
+- The image is stretched over the grid, each cell covering the same share of it. Pixels are cut per cell, so the mask follows the fog exactly.
+- The image is stored in `map_backgrounds` (migration `0017`). Setting `background_url` by `PATCH` replaces an uploaded image.
+- The players' `background_url` ends with `?v=<fog version>`. It changes whenever a cell is revealed or hidden, so a client knows when to download the image again. It is sent in the `map_view` event after each fog, door, layer or background change.
+- The answer is `Cache-Control: private, no-store`. Masking a 4096 x 4096 image takes about 0.2 s (release build), and the route is rate limited like the PDF export.
+- The logic (validation, masking, version) is in `crates/api/src/background.rs`, without database access.
+
 ## Access and visibility
 
 | Action | Who |
 |--------|-----|
-| List and read maps | Any member of the campaign |
+| List and read maps | Any member of the campaign (players get the [player view](#player-view) of a map) |
 | Create, update and delete maps | The game master |
 
 A map is always looked up **within** the campaign of the URL: asking for a map through another campaign's URL returns `404`, even if the map id is valid.
