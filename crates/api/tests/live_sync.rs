@@ -149,7 +149,6 @@ async fn gm(t: &Table, method: &str, uri: &str, body: Option<Value>) -> Value {
     send(t, method, uri, body, &t.gm).await
 }
 
-/// Frames that arrive within a short quiet period.
 async fn drain(client: &mut Client) -> Vec<Value> {
     let mut frames = Vec::new();
 
@@ -178,7 +177,6 @@ struct Live {
     base: String,
 }
 
-/// A 10 x 10 map with the top-left 5 x 5 corner revealed, and everybody connected.
 async fn live() -> Live {
     let t = table().await;
     let uri = format!("/campaigns/{}/maps", t.campaign_id);
@@ -234,7 +232,6 @@ impl Live {
         .await;
     }
 
-    /// Everything both screens received since the last call.
     async fn frames(&mut self) -> (Vec<Value>, Vec<Value>) {
         (drain(&mut self.gm).await, drain(&mut self.player).await)
     }
@@ -254,7 +251,6 @@ async fn a_visible_pawn_is_announced_to_everybody() {
     assert_eq!(player_events.len(), 1);
     assert_eq!(player_events[0].0, "pawn_upserted");
     assert_eq!(player_events[0].1["pawn"]["name"], "Thorin");
-    // The player's version has no GM-only field.
     assert!(
         player_events[0].1["pawn"]
             .get("visible_to_players")
@@ -292,7 +288,6 @@ async fn a_pawn_appears_and_disappears_as_it_crosses_the_fog() {
 
     assert_eq!(kinds(&leaving), ["pawn_removed"]);
     assert_eq!(events(&leaving)[0].1["pawn_id"], ogre.as_str());
-    // The removal says nothing about where the pawn went.
     assert!(!serde_json::to_string(&leaving).unwrap().contains("\"x\""));
 }
 
@@ -374,7 +369,6 @@ async fn opening_a_door_reaches_the_players_only_where_they_can_see_it() {
 
     assert_eq!(kinds(&gm_frames), ["map_changed"]);
     assert_eq!(kinds(&player_frames), ["map_view"]);
-    // Only the door in the revealed corner is in the view.
     assert_eq!(
         events(&player_frames)[0].1["map"]["walls"]
             .as_array()
@@ -483,7 +477,6 @@ async fn a_private_roll_is_read_by_its_roller_and_the_gm_only() {
     roll(&l, &l.t.player.clone(), "private").await;
     let (gm_frames, player_frames) = l.frames().await;
 
-    // The second tab of the same player is the same user: it reads it too.
     assert_eq!(events(&gm_frames)[0].1["total"], 5);
     assert_eq!(events(&player_frames)[0].1["total"], 5);
     assert_eq!(kinds(&drain(&mut other).await), ["roll"]);
@@ -542,6 +535,38 @@ async fn a_hidden_roll_of_the_gm_stays_with_the_gm() {
 
     assert_eq!(kinds(&gm_frames), ["roll"]);
     assert!(player_frames.is_empty());
+}
+
+#[tokio::test]
+async fn a_new_background_reaches_the_players_as_a_fresh_view() {
+    use axum::{body::Body, http::Request};
+    use tower::ServiceExt;
+
+    let mut l = live().await;
+    let mut image = Vec::new();
+
+    image::RgbImage::new(20, 20)
+        .write_with_encoder(image::codecs::png::PngEncoder::new(&mut image))
+        .unwrap();
+    l.frames().await;
+    let request = Request::builder()
+        .method("PUT")
+        .uri(format!("{}/background", l.base))
+        .header("Cookie", format!("{SESSION_COOKIE}={}", l.t.gm))
+        .header("Origin", ORIGIN)
+        .body(Body::from(image))
+        .unwrap();
+    let status = l.t.app.clone().oneshot(request).await.unwrap().status();
+    let (gm_frames, player_frames) = l.frames().await;
+
+    assert_eq!(status, StatusCode::OK);
+    assert_eq!(kinds(&gm_frames), ["map_changed"]);
+    assert_eq!(kinds(&player_frames), ["map_view"]);
+    let url = events(&player_frames)[0].1["map"]["background_url"]
+        .as_str()
+        .unwrap();
+
+    assert!(url.contains("/background?v="));
 }
 
 #[tokio::test]
