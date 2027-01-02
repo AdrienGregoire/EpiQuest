@@ -10,7 +10,7 @@ use std::collections::HashSet;
 use shared::{MapCellEntry, MapEdgeEntry, MapEdgeOrientation, MapResponse, PlayerPawn};
 use uuid::Uuid;
 
-use crate::{fog::Fog, grid::Point, models::pawn::Pawn};
+use crate::{background, fog::Fog, grid::Point, models::pawn::Pawn};
 
 fn revealed(fog: &Fog, x: i32, y: i32) -> bool {
     fog.is_revealed(Point { x, y })
@@ -43,6 +43,10 @@ pub fn visible_walls(walls: &[MapEdgeEntry], fog: &Fog) -> Vec<MapEdgeEntry> {
 
 #[must_use]
 pub fn project_map(mut map: MapResponse, fog: &Fog) -> MapResponse {
+    map.background_url = background::player_url(
+        map.background_url.as_deref(),
+        Some(&background::fog_version(fog)),
+    );
     map.cells = visible_cells(&map.cells, fog);
     map.walls = visible_walls(&map.walls, fog);
     map

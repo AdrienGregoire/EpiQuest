@@ -6,6 +6,7 @@
  */
 
 pub mod auth;
+pub mod background;
 pub mod error;
 pub mod fog;
 pub mod grid;
@@ -26,7 +27,7 @@ use axum::{
     extract::DefaultBodyLimit,
     http::{HeaderValue, Method, header},
     middleware::{from_fn, from_fn_with_state},
-    routing::{delete, get, patch, post},
+    routing::{delete, get, patch, post, put},
 };
 use sqlx::PgPool;
 use tower_http::cors::CorsLayer;
@@ -138,8 +139,16 @@ pub fn create_app_with_hub(pool: PgPool, hub: Hub) -> Router {
         )
         .route_layer(from_fn(rate_limit_heavy));
 
+    let members_background = Router::new()
+        .route(
+            "/campaigns/{id}/maps/{map_id}/background",
+            get(routes::background::get_background),
+        )
+        .route_layer(from_fn(rate_limit_heavy));
+
     let members = members_base
         .merge(members_pdf)
+        .merge(members_background)
         .route_layer(from_fn_with_state(pool.clone(), require_member));
 
     let game_master = Router::new()
@@ -196,6 +205,12 @@ pub fn create_app_with_hub(pool: PgPool, hub: Hub) -> Router {
         .route(
             "/campaigns/{id}/maps/{map_id}",
             patch(routes::maps::update_map).delete(routes::maps::delete_map),
+        )
+        .route(
+            "/campaigns/{id}/maps/{map_id}/background",
+            put(routes::background::put_background)
+                .delete(routes::background::delete_background)
+                .layer(DefaultBodyLimit::max(background::MAX_BYTES + 1024)),
         )
         .route(
             "/campaigns/{id}/maps/{map_id}/fog/reveal",
