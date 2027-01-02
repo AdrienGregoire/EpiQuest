@@ -146,7 +146,6 @@ async fn change(
     Ok(Json(response(&map, &fog)))
 }
 
-/// Live sync is best effort: the fog is already saved, so a failure is only logged.
 async fn announce(pool: &PgPool, hub: &Hub, map: &Map) {
     if let Err(err) = live::fog_changed(pool, hub, map).await {
         tracing::warn!("live fog event failed: {err}");

@@ -60,7 +60,6 @@ async fn check_pawn(pool: &PgPool, map: &Map, pawn: &Pawn) -> Result<(), AppErro
     Ok(())
 }
 
-/// Live sync is best effort: the change is already saved, so a failure is only logged.
 async fn announce(
     pool: &PgPool,
     hub: &Hub,

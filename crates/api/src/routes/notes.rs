@@ -82,7 +82,6 @@ pub fn validate_body(body: &str) -> Result<String, AppError> {
     Ok(body.to_string())
 }
 
-/// Tags are trimmed and lowercased; duplicates are dropped, first one kept.
 pub fn validate_tags(tags: &[String]) -> Result<Vec<String>, AppError> {
     let mut seen = HashSet::new();
     let mut clean = Vec::new();
@@ -137,8 +136,6 @@ fn parse<T: for<'de> Deserialize<'de>>(data: Value, kind: NoteKind) -> Result<T,
         .map_err(|e| invalid(format!("invalid data for a {}: {e}", kind.as_str())))
 }
 
-/// Checks the fields of the kind and returns them without empty values.
-/// A quest always has a status, `planned` unless told otherwise.
 pub fn validate_data(kind: NoteKind, data: Option<Value>) -> Result<Value, AppError> {
     let data = data.unwrap_or_else(|| json!({}));
 
@@ -183,7 +180,6 @@ pub fn validate_data(kind: NoteKind, data: Option<Value>) -> Result<Value, AppEr
     Ok(Value::Object(fields))
 }
 
-/// Links must point to other notes of the same campaign; duplicates are dropped.
 async fn validate_links(
     pool: &PgPool,
     campaign_id: Uuid,

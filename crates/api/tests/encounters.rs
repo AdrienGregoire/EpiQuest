@@ -99,7 +99,6 @@ impl Builder {
         )
     }
 
-    /// Adds a character of `level` to the campaign.
     async fn add_character(&self, level: i16) {
         let suffix = Uuid::new_v4();
         let class_id: Uuid = sqlx::query_scalar(

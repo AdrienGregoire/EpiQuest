@@ -32,7 +32,6 @@ fn decode(map: &Map, data: &FogData) -> Result<Fog, sqlx::Error> {
 }
 
 impl FogLayer {
-    /// The fog of a map. A map without a fog layer is fully hidden.
     pub async fn load(pool: &PgPool, map: &Map) -> Result<Fog, sqlx::Error> {
         let row = sqlx::query_as::<_, (Json<FogData>,)>(
             "SELECT data FROM map_layers WHERE map_id = $1 AND layer_type = 'fog'",
@@ -47,9 +46,6 @@ impl FogLayer {
         }
     }
 
-    /// Starts a change: creates the fog layer if needed, then locks it until
-    /// the transaction ends, so two game masters revealing at once never
-    /// overwrite each other. Commit the transaction after [`FogLayer::save`].
     pub async fn begin_edit(
         pool: &PgPool,
         map: &Map,

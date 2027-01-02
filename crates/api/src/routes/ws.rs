@@ -26,13 +26,8 @@ use crate::{
     security::SecurityConfig,
 };
 
-/// Clients do not send anything yet: anything bigger than this closes the socket.
 const MAX_INCOMING_BYTES: usize = 4 * 1024;
 
-/// Browsers always send `Origin` on a WebSocket handshake, and the CSRF middleware
-/// only looks at POST/PUT/PATCH/DELETE, so this check lives here. Clients that
-/// are not browsers (the mobile app) send no `Origin` and are accepted: they
-/// still need the session cookie.
 fn origin_allowed(headers: &HeaderMap, security: &SecurityConfig) -> bool {
     match headers.get(header::ORIGIN) {
         None => true,
@@ -80,8 +75,6 @@ struct LiveSession {
 }
 
 impl LiveSession {
-    /// A socket outlives the HTTP request that opened it: logout, an expired
-    /// session or a removed member must also end the connection.
     async fn still_allowed(&self) -> bool {
         let user = match Session::find_user_by_token_hash(&self.pool, &self.token_hash).await {
             Ok(user) => user,

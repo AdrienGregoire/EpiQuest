@@ -25,33 +25,29 @@ pub struct PresenceUser {
     pub role: String,
 }
 
-/// Every frame sent by the server is one of these, as JSON with a `type` field.
 #[derive(Debug, Clone, PartialEq, Serialize)]
 #[serde(tag = "type", rename_all = "snake_case")]
 pub enum ServerEvent {
-    /// First frame of a connection, sent to the new client only.
     Welcome {
         campaign_id: Uuid,
         role: String,
         users: Vec<PresenceUser>,
     },
-    /// Somebody joined or left the campaign room.
-    Presence { users: Vec<PresenceUser> },
-    /// Generic carrier for the game updates added by the next tickets.
-    Event { kind: String, data: Value },
-    /// The client was too slow and missed events: it must reload its state over HTTP.
+    Presence {
+        users: Vec<PresenceUser>,
+    },
+    Event {
+        kind: String,
+        data: Value,
+    },
     Resync,
 }
 
-/// Who receives an event. The server decides it, never the client.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Audience {
     Everyone,
-    /// The game master only.
     Gm,
-    /// Every player, not the game master.
     Players,
-    /// One user, on every tab they have open.
     User(Uuid),
 }
 

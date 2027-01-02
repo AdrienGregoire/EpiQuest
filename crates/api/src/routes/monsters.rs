@@ -47,7 +47,6 @@ fn challenge_rating(value: Option<f64>, field: &str) -> Result<Option<f64>, AppE
     }
 }
 
-/// Checks the query string of a bestiary search and turns it into SQL filters.
 pub fn parse_query(query: MonsterQuery) -> Result<MonsterSearch, AppError> {
     let name = text_filter(query.q, "q")?.map(|q| escape_like(&q));
     let monster_type = text_filter(query.monster_type, "monster_type")?;
@@ -93,7 +92,6 @@ pub fn parse_query(query: MonsterQuery) -> Result<MonsterSearch, AppError> {
     })
 }
 
-/// Searches the bestiary, weakest monsters first.
 pub async fn search(
     State(pool): State<PgPool>,
     Query(query): Query<MonsterQuery>,
@@ -104,12 +102,10 @@ pub async fn search(
     Ok(Json(MonsterPage { monsters, total }))
 }
 
-/// Returns the values each bestiary filter can take.
 pub async fn filters(State(pool): State<PgPool>) -> Result<Json<MonsterFilters>, AppError> {
     Ok(Json(monster::filters(&pool).await?))
 }
 
-/// Returns the full stat block of a monster.
 pub async fn get_monster(
     State(pool): State<PgPool>,
     Path((_campaign_id, slug)): Path<(Uuid, String)>,

@@ -19,7 +19,6 @@ use crate::{
     realtime::message::{Audience, PresenceUser, ServerEvent, role_name},
 };
 
-/// Events buffered per room before a slow client starts missing some.
 const ROOM_BUFFER: usize = 64;
 pub const MAX_CONNECTIONS_PER_ROOM: usize = 100;
 pub const DEFAULT_HEARTBEAT: Duration = Duration::from_secs(30);
@@ -33,8 +32,6 @@ struct Connection {
     user: PresenceUser,
 }
 
-/// What travels in a room: the event and who may receive it. Each connection
-/// drops what is not meant for it before anything reaches its socket.
 #[derive(Clone)]
 struct Routed {
     audience: Audience,
@@ -47,7 +44,6 @@ struct Room {
 }
 
 impl Room {
-    /// Connected users, one entry per user even with several tabs open.
     fn users(&self) -> Vec<PresenceUser> {
         let mut users: Vec<PresenceUser> = Vec::new();
 
@@ -97,8 +93,6 @@ impl Hub {
         self.rooms.lock().unwrap_or_else(PoisonError::into_inner)
     }
 
-    /// Registers a connection in the campaign room. Dropping the returned
-    /// `Subscription` removes it again.
     pub fn join(
         &self,
         campaign_id: Uuid,
@@ -179,15 +173,10 @@ impl Hub {
         }
     }
 
-    /// Sends an event to everybody in the campaign room. Returns how many
-    /// connections are in the room when it is sent (0 when nobody is connected).
     pub fn broadcast(&self, campaign_id: Uuid, event: ServerEvent) -> usize {
         self.publish(campaign_id, Audience::Everyone, event)
     }
 
-    /// Sends an event to the part of the room it is meant for. The filter runs
-    /// on the server side of each connection: a client never sees what is not
-    /// addressed to it, not even to ignore it.
     pub fn publish(&self, campaign_id: Uuid, audience: Audience, event: ServerEvent) -> usize {
         let rooms = self.lock();
 
@@ -220,12 +209,10 @@ pub struct Subscription {
 }
 
 impl Subscription {
-    /// The first frame to send to this client. Returns `None` after the first call.
     pub fn take_welcome(&mut self) -> Option<ServerEvent> {
         self.welcome.take()
     }
 
-    /// The next event addressed to this connection.
     pub async fn recv(&mut self) -> Result<ServerEvent, RecvError> {
         loop {
             let routed = self.receiver.recv().await?;

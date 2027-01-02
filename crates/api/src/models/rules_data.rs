@@ -19,7 +19,6 @@ async fn rows(pool: &PgPool, sql: &'static str) -> Result<Value, sqlx::Error> {
     Ok(value.0)
 }
 
-/// Rebuilds the JSON shape of the SRD snapshot from the tables filled by the importer.
 pub async fn load_rules(pool: &PgPool) -> Result<RulesData, sqlx::Error> {
     let classes = rows(
         pool,

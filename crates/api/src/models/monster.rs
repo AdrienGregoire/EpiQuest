@@ -29,10 +29,8 @@ macro_rules! search_conditions {
     };
 }
 
-/// Validated bestiary filters, ready to be bound to the search query.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct MonsterSearch {
-    /// Name fragment, already escaped for `ILIKE`.
     pub name: Option<String>,
     pub monster_type: Option<String>,
     pub size: Option<String>,
@@ -80,7 +78,6 @@ struct MonsterDetailRow {
     data: Json<Value>,
 }
 
-/// Escapes the `ILIKE` wildcards so a search matches them literally.
 pub fn escape_like(text: &str) -> String {
     let mut escaped = String::with_capacity(text.len());
 
@@ -146,7 +143,6 @@ pub async fn find_by_slug(pool: &PgPool, slug: &str) -> Result<Option<MonsterDet
     }))
 }
 
-/// Monsters of the bestiary with one of the given slugs.
 pub async fn find_by_slugs(
     pool: &PgPool,
     slugs: &[String],
@@ -161,7 +157,6 @@ pub async fn find_by_slugs(
     .await
 }
 
-/// Distinct types, sizes and challenge ratings found in the bestiary.
 pub async fn filters(pool: &PgPool) -> Result<MonsterFilters, sqlx::Error> {
     let monster_types =
         sqlx::query_scalar("SELECT DISTINCT monster_type FROM monsters ORDER BY monster_type")

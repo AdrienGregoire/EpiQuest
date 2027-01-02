@@ -34,10 +34,6 @@ pub const XP_BUDGET_PER_CHARACTER: [[u32; 3]; MAX_LEVEL as usize] = [
     [6400, 13200, 22000],
 ];
 
-/// How dangerous an encounter is for a party.
-///
-/// The SRD gives three budgets; an encounter within the low budget is easy, within the
-/// moderate one medium, within the high one hard, and deadly beyond it.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, PartialOrd, Ord, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum Difficulty {
@@ -47,7 +43,6 @@ pub enum Difficulty {
     Deadly,
 }
 
-/// XP thresholds of a whole party: the most XP an encounter can be worth at each difficulty.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub struct PartyBudget {
     pub easy: u32,
@@ -71,7 +66,6 @@ pub enum EncounterError {
 }
 
 impl PartyBudget {
-    /// Adds up the budget of each character of the party.
     pub fn for_party(levels: &[u8]) -> Result<PartyBudget, EncounterError> {
         if levels.is_empty() {
             return Err(EncounterError::EmptyParty);
@@ -92,7 +86,6 @@ impl PartyBudget {
             })
     }
 
-    /// Difficulty of an encounter worth `total_xp` for this party.
     pub fn difficulty(&self, total_xp: u32) -> Difficulty {
         if total_xp <= self.easy {
             Difficulty::Easy
@@ -105,8 +98,6 @@ impl PartyBudget {
         }
     }
 
-    /// XP still available before the encounter goes past `target`, or `None` for deadly,
-    /// which has no upper bound.
     pub fn remaining(&self, total_xp: u32, target: Difficulty) -> Option<u32> {
         let limit = match target {
             Difficulty::Easy => self.easy,
@@ -119,7 +110,6 @@ impl PartyBudget {
     }
 }
 
-/// Rates an encounter made of monsters worth `monster_xp` each against a party of `levels`.
 pub fn rate(levels: &[u8], monster_xp: &[u32]) -> Result<EncounterRating, EncounterError> {
     let budget = PartyBudget::for_party(levels)?;
     let total_xp = monster_xp
