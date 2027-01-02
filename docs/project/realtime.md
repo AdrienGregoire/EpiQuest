@@ -59,8 +59,8 @@ The helpers live in `crates/api/src/live.rs`. The payloads are the same ones the
 | `pawn_removed` | GM | `{ map_id, pawn_id }` |
 | `pawn_removed` | players | `{ map_id, pawn_id }`, only if they could see it before (deleted, hidden, moved under the fog, layer hidden) |
 | `fog_changed` | GM | the fog (as `GET .../fog`) |
-| `map_changed` | GM | `{ map_id }` after a map, wall, door or layer change: reload it |
-| `map_view` | players | the whole player view (`map`, `fog`, `pawns`), sent after a fog, map, door or layer change |
+| `map_changed` | GM | `{ map_id }` after a map, wall, door, layer or background change: reload it |
+| `map_view` | players | the whole player view (`map`, `fog`, `pawns`), sent after a fog, map, door, layer or background change. `map.background_url` changes with the fog: download the image again when it does |
 | `roll` | see below | the roll, as `POST /rolls` returns it |
 
 Rolls follow their visibility: `public` goes to everybody; `private` goes to the GM (full) and to the roller; `hidden` goes to the GM (full) and the roller only gets the redacted trace (no notation, total or result). A GM's own private or hidden roll only goes to the GM.

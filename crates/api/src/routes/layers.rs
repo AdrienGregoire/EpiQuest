@@ -31,7 +31,6 @@ fn parse_id(raw: &str) -> Result<Uuid, AppError> {
     Uuid::parse_str(raw).map_err(|_| not_found())
 }
 
-/// A layer can hide pawns from the players: tell the table once it is saved.
 async fn announce(pool: &PgPool, hub: &Hub, map: &Map) {
     if let Err(err) = live::map_changed(pool, hub, map).await {
         tracing::warn!("live layer event failed: {err}");

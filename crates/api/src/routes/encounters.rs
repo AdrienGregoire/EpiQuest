@@ -72,14 +72,11 @@ pub struct EncounterMonster {
     pub count: u32,
 }
 
-/// The monsters of an encounter and how hard they are for the party.
 #[derive(Debug, Serialize)]
 pub struct EncounterEvaluation {
     pub monsters: Vec<EncounterMonster>,
     pub party_levels: Vec<u8>,
-    /// True when the party is the campaign's characters rather than levels set by the GM.
     pub party_from_campaign: bool,
-    /// `None` while the party is empty.
     pub rating: Option<EncounterRating>,
 }
 
@@ -106,7 +103,6 @@ pub fn validate_name(name: &str) -> Result<String, AppError> {
     Ok(name.to_string())
 }
 
-/// Checks the shape of an encounter; whether its monsters exist is checked against the database.
 pub fn validate_data(monsters: &[EncounterEntry], party_levels: &[u8]) -> Result<(), AppError> {
     let mut slugs = HashSet::new();
 
@@ -145,7 +141,6 @@ pub fn validate_data(monsters: &[EncounterEntry], party_levels: &[u8]) -> Result
     Ok(())
 }
 
-/// Looks the monsters up and rates the encounter; unknown monsters are rejected.
 async fn evaluate_data(
     pool: &PgPool,
     campaign_id: Uuid,
@@ -207,7 +202,6 @@ fn not_found() -> AppError {
     AppError::NotFound("Encounter not found".to_string())
 }
 
-/// Rates monsters against the party without saving anything, for the builder preview.
 pub async fn evaluate(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,
@@ -310,11 +304,9 @@ pub async fn delete_encounter(
 #[derive(Debug, Deserialize)]
 pub struct PlaceEncounterRequest {
     pub map_id: Uuid,
-    /// Square the game master clicked; the pawns gather around it.
     pub x: i32,
     pub y: i32,
     pub layer_id: Option<Uuid>,
-    /// Hidden by default, so players discover the monsters when the GM reveals them.
     #[serde(default)]
     pub visible_to_players: bool,
 }
@@ -326,7 +318,6 @@ pub struct PlacedEncounter {
     pub pawns: Vec<PawnResponse>,
 }
 
-/// Pawn names: "Goblin" alone, "Goblin 1", "Goblin 2"... when there are several.
 pub fn pawn_name(monster: &str, index: u32, count: u32) -> String {
     let suffix = if count > 1 {
         format!(" {index}")
@@ -339,7 +330,6 @@ pub fn pawn_name(monster: &str, index: u32, count: u32) -> String {
     format!("{}{suffix}", base.trim_end())
 }
 
-/// Drops every monster of the encounter on a map, around the clicked square, in one go.
 pub async fn place_encounter(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,

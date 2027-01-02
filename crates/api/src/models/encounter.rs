@@ -10,19 +10,16 @@ use serde::{Deserialize, Serialize};
 use sqlx::{FromRow, PgExecutor, PgPool, types::Json};
 use uuid::Uuid;
 
-/// One line of an encounter: a monster and how many of it.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EncounterEntry {
     pub slug: String,
     pub count: u32,
 }
 
-/// What the `data` column of an encounter holds.
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct EncounterData {
     #[serde(default)]
     pub monsters: Vec<EncounterEntry>,
-    /// Levels the difficulty is computed for; empty means the campaign's characters.
     #[serde(default)]
     pub party_levels: Vec<u8>,
 }
@@ -102,7 +99,6 @@ impl Encounter {
         .await
     }
 
-    /// Records that the encounter was dropped on `map_id`.
     pub async fn mark_placed<'e, E: PgExecutor<'e>>(
         executor: E,
         id: Uuid,
@@ -129,7 +125,6 @@ impl Encounter {
     }
 }
 
-/// Levels of the characters created in the campaign.
 pub async fn campaign_party_levels(
     pool: &PgPool,
     campaign_id: Uuid,

@@ -29,7 +29,6 @@ const MONSTERS: &[(&str, f64, &str, &str, i32)] = &[
     ("Rat", 0.0, "Tiny", "Beast", 1),
 ];
 
-/// Inserts the test monsters, named after a unique tag so the searches only see them.
 async fn seed(pool: &PgPool, tag: &str) {
     for &(name, cr, size, monster_type, hit_points) in MONSTERS {
         let name = format!("{tag} {name}");
@@ -91,7 +90,6 @@ impl Bestiary {
         (status, json_body(response).await)
     }
 
-    /// Searches among the test monsters only, returning their names without the tag.
     async fn names(&self, filters: &str) -> Vec<String> {
         let (status, body) = self.get(&format!("?q={}{filters}", self.tag)).await;
 

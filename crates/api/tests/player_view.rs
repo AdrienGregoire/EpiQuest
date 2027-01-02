@@ -243,3 +243,48 @@ async fn test_a_fully_hidden_map_sends_nothing() {
     assert!(view["map"]["cells"].as_array().unwrap().is_empty());
     assert!(view["fog"]["revealed"].as_array().unwrap().is_empty());
 }
+
+#[tokio::test]
+async fn test_player_view_hides_the_pawns_of_a_hidden_layer() {
+    let t = table().await;
+    let layers = format!("{}/layers", t.base);
+    let (status, layer) = send(
+        &t,
+        "POST",
+        &layers,
+        Some(json!({ "name": "Pièges", "z_index": 1 })),
+        &t.gm,
+    )
+    .await;
+    let layer_id = layer["id"].as_str().unwrap().to_string();
+
+    assert_eq!(status, StatusCode::CREATED);
+    let trap = json!({ "name": "Piège", "x": 1, "y": 1, "layer_id": layer_id });
+    let (status, _) = send(&t, "POST", &format!("{}/pawns", t.base), Some(trap), &t.gm).await;
+
+    assert_eq!(status, StatusCode::CREATED);
+    gm_pawn(&t, "Thorin", 2, 2, true).await;
+    reveal(&t, 0, 0, 4, 4).await;
+    let view_uri = format!("{}/player-view", t.base);
+    let (_, shown) = send(&t, "GET", &view_uri, None, &t.player).await;
+
+    assert_eq!(names(&shown), ["Piège", "Thorin"]);
+    let hide = json!({ "visible": false });
+    let (status, _) = send(
+        &t,
+        "PATCH",
+        &format!("{layers}/{layer_id}"),
+        Some(hide),
+        &t.gm,
+    )
+    .await;
+
+    assert_eq!(status, StatusCode::OK);
+    let (_, hidden) = send(&t, "GET", &view_uri, None, &t.player).await;
+
+    assert_eq!(names(&hidden), ["Thorin"]);
+    assert!(!hidden.to_string().contains("Piège"));
+    let (_, all) = send(&t, "GET", &format!("{}/pawns", t.base), None, &t.gm).await;
+
+    assert_eq!(all.as_array().unwrap().len(), 2);
+}

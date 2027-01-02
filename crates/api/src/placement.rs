@@ -20,7 +20,6 @@ pub enum PlacementError {
     NotEnoughRoom(usize),
 }
 
-/// Side of the square a creature of this SRD size covers, in cells.
 pub fn footprint(size: &str) -> i16 {
     match size.to_ascii_lowercase().as_str() {
         "large" => 2,
@@ -30,8 +29,6 @@ pub fn footprint(size: &str) -> i16 {
     }
 }
 
-/// Cells a creature can reach from `origin`, nearest first, without crossing walls,
-/// closed doors or blocking cells.
 fn reachable(grid: &MapGrid, origin: Point) -> Vec<Point> {
     let mut seen = HashSet::from([origin]);
     let mut queue = VecDeque::from([origin]);
@@ -50,7 +47,6 @@ fn reachable(grid: &MapGrid, origin: Point) -> Vec<Point> {
     order
 }
 
-/// Whether a `size` x `size` square with its top-left corner at `corner` can hold a pawn.
 fn fits(
     grid: &MapGrid,
     reachable: &HashSet<Point>,
@@ -82,8 +78,6 @@ fn fits(
     true
 }
 
-/// Top-left corners for pawns of the given `sizes`, in the same order, as close to `origin`
-/// as the map allows. `occupied` holds the cells already covered by other pawns.
 pub fn place(
     grid: &MapGrid,
     occupied: &HashSet<Point>,
@@ -129,7 +123,6 @@ pub fn place(
     Ok(placed.into_iter().flatten().collect())
 }
 
-/// Cells covered by a pawn of `size` at (`x`, `y`).
 pub fn covered(x: i32, y: i32, size: i16) -> impl Iterator<Item = Point> {
     let size = i32::from(size.max(1));
 

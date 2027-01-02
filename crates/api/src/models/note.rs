@@ -24,7 +24,6 @@ pub struct Note {
     pub updated_at: DateTime<Utc>,
 }
 
-/// Validated content of a note, ready to be written.
 #[derive(Debug, Clone, PartialEq)]
 pub struct NoteFields {
     pub kind: NoteKind,
@@ -34,7 +33,6 @@ pub struct NoteFields {
     pub data: Value,
 }
 
-/// Validated list filters; the name fragment is already escaped for `ILIKE`.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct NoteFilters {
     pub kind: Option<NoteKind>,
@@ -60,7 +58,6 @@ struct SummaryRow {
     updated_at: DateTime<Utc>,
 }
 
-/// The database only holds the kinds of the CHECK constraint, so parsing cannot fail there.
 fn kind(raw: &str) -> NoteKind {
     raw.parse().unwrap_or(NoteKind::Note)
 }
@@ -148,7 +145,6 @@ impl Note {
     }
 }
 
-/// Notes of the campaign matching the filters, most recently changed first.
 pub async fn list(
     pool: &PgPool,
     campaign_id: Uuid,
@@ -184,7 +180,6 @@ pub async fn list(
         .collect())
 }
 
-/// How many of `ids` are notes of the campaign.
 pub async fn count_in_campaign(
     pool: &PgPool,
     campaign_id: Uuid,
@@ -199,7 +194,6 @@ pub async fn count_in_campaign(
     .await
 }
 
-/// Replaces the records `note_id` points to.
 pub async fn set_links(
     tx: &mut Transaction<'_, Postgres>,
     note_id: Uuid,
@@ -220,7 +214,6 @@ pub async fn set_links(
     Ok(())
 }
 
-/// Records `note_id` points to, and records pointing to it.
 pub async fn links_of(
     pool: &PgPool,
     note_id: Uuid,

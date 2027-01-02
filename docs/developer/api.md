@@ -45,7 +45,11 @@ The route examples below use placeholders such as `{campaign_id}` and `{map_id}`
 |---|---|---|---|
 | `GET` | `/campaigns/{id}/maps` | Campaign member | List campaign maps. |
 | `POST` | `/campaigns/{id}/maps` | Game master | Create a map. |
-| `GET` | `/campaigns/{id}/maps/{map_id}` | Campaign member | Read a map. |
+| `GET` | `/campaigns/{id}/maps/{map_id}` | Campaign member | Read a map. Players get it filtered like the player view; the game master gets it whole. |
+| `GET` | `/campaigns/{id}/maps/{map_id}/player-view` | Campaign member | What a player may see of a map: `{ map, fog, pawns }`, with only the revealed cells, walls and doors, and only the visible pawns. Nothing hidden is sent. |
+| `PUT` | `/campaigns/{id}/maps/{map_id}/background` | Game master | Upload the map background (raw PNG or JPEG, at most 8 MiB). |
+| `GET` | `/campaigns/{id}/maps/{map_id}/background` | Campaign member | Read the background. Players get it with the fogged cells painted black. |
+| `DELETE` | `/campaigns/{id}/maps/{map_id}/background` | Game master | Remove the background. |
 | `PATCH` | `/campaigns/{id}/maps/{map_id}` | Game master | Update map details, cells, walls, and door states. |
 | `DELETE` | `/campaigns/{id}/maps/{map_id}` | Game master | Delete a map. |
 | `GET` | `/campaigns/{id}/maps/{map_id}/fog` | Campaign member | Read the revealed cells of a map as `{ map_id, width, height, revealed: [{ y, x1, x2 }] }`. A map is fully hidden until the game master reveals cells. |

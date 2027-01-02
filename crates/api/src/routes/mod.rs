@@ -6,6 +6,7 @@
  */
 
 pub mod auth;
+pub mod background;
 pub mod campaigns;
 pub mod character_pdf;
 pub mod characters;

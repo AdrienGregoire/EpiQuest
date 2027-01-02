@@ -48,7 +48,6 @@ pub async fn options(State(pool): State<PgPool>) -> Result<Json<CharacterOptions
     }))
 }
 
-/// Lists the characters of the current user in the campaign.
 pub async fn list_mine(
     State(pool): State<PgPool>,
     Extension(ctx): Extension<CampaignContext>,

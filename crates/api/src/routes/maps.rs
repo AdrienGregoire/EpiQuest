@@ -16,10 +16,11 @@ use uuid::Uuid;
 
 use crate::{
     auth::permissions::{CampaignContext, Role},
+    background,
     error::AppError,
     grid::{DEFAULT_GRID_SIZE, MapGrid, validate_dimensions},
     live,
-    models::{fog::FogLayer, map::Map},
+    models::{background::MapBackground, fog::FogLayer, map::Map},
     projection,
     realtime::Hub,
 };
@@ -112,7 +113,21 @@ pub async fn list_maps(
 ) -> Result<Json<Vec<MapSummary>>, AppError> {
     let maps = Map::list_by_campaign(&pool, ctx.campaign.id).await?;
 
-    Ok(Json(maps.into_iter().map(MapSummary::from).collect()))
+    let is_gm = ctx.role == Role::Gm;
+
+    Ok(Json(
+        maps.into_iter()
+            .map(|map| {
+                let mut summary = MapSummary::from(map);
+
+                if !is_gm {
+                    summary.background_url =
+                        background::player_url(summary.background_url.as_deref(), None);
+                }
+                summary
+            })
+            .collect(),
+    ))
 }
 
 pub async fn get_map(
@@ -186,6 +201,9 @@ pub async fn update_map(
     .await?
     .ok_or_else(|| AppError::NotFound("Map not found".to_string()))?;
 
+    if background_url.is_some() {
+        MapBackground::discard(&pool, updated.id).await?;
+    }
     if let Err(err) = live::map_changed(&pool, &hub, &updated).await {
         tracing::warn!("live map event failed: {err}");
     }

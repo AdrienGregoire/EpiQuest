@@ -43,7 +43,6 @@ impl Pawn {
         .await
     }
 
-    /// Inserts the pawn (its `id` is ignored) and returns the stored row.
     pub async fn insert(pool: &PgPool, p: &Pawn) -> Result<Pawn, sqlx::Error> {
         sqlx::query_as::<_, Pawn>(
             "INSERT INTO pawns (map_id, layer_id, name, x, y, size, visible_to_players)
@@ -61,7 +60,6 @@ impl Pawn {
         .await
     }
 
-    /// Inserts a pawn standing for a bestiary monster and returns the stored row.
     pub async fn insert_monster<'e, E: PgExecutor<'e>>(
         executor: E,
         p: &Pawn,

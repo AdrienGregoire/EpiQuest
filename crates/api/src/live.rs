@@ -22,28 +22,18 @@ use crate::{
     routes::rolls::to_response,
 };
 
-/// Every event of this module is a `ServerEvent::Event` with one of these `kind`s.
 pub mod kind {
-    /// Players: the whole player view of a map, after a change that touches
-    /// what they may see (fog, walls, doors, layers). Game master: see `MAP_CHANGED`.
     pub const MAP_VIEW: &str = "map_view";
-    /// Game master: `{ map_id }`, the map or one of its layers changed.
     pub const MAP_CHANGED: &str = "map_changed";
-    /// Game master: the fog, as `FogResponse`.
     pub const FOG_CHANGED: &str = "fog_changed";
-    /// `{ map_id, pawn }`: created or moved. Players receive a `PlayerPawn`,
-    /// the game master a `PawnResponse`.
     pub const PAWN_UPSERTED: &str = "pawn_upserted";
-    /// `{ map_id, pawn_id }`: deleted, or no longer visible to the player.
     pub const PAWN_REMOVED: &str = "pawn_removed";
-    /// A `RollResponse`, as its recipient is allowed to read it.
     pub const ROLL: &str = "roll";
 }
 
 fn event(kind: &str, data: impl Serialize) -> ServerEvent {
     ServerEvent::Event {
         kind: kind.to_string(),
-        // Our own types always serialize; `null` would only reach clients after a bug.
         data: serde_json::to_value(data).unwrap_or(serde_json::Value::Null),
     }
 }
@@ -61,7 +51,6 @@ async fn hidden_layers(pool: &PgPool, map: &Map) -> Result<HashSet<Uuid>, AppErr
         .collect())
 }
 
-/// What a player may see of a map right now. Shared by the HTTP route and the live events.
 pub async fn player_view(pool: &PgPool, map: Map) -> Result<PlayerMapView, AppError> {
     let fog = FogLayer::load(pool, &map).await?;
     let hidden = hidden_layers(pool, &map).await?;
@@ -80,7 +69,6 @@ pub async fn player_view(pool: &PgPool, map: Map) -> Result<PlayerMapView, AppEr
     })
 }
 
-/// The map, a wall, a door or a layer changed.
 pub async fn map_changed(pool: &PgPool, hub: &Hub, map: &Map) -> Result<(), AppError> {
     if nobody_listens(hub, map.campaign_id) {
         return Ok(());
@@ -100,8 +88,6 @@ pub async fn map_changed(pool: &PgPool, hub: &Hub, map: &Map) -> Result<(), AppE
     Ok(())
 }
 
-/// The fog changed: players get their new view (terrain and pawns included),
-/// the game master the new fog.
 pub async fn fog_changed(pool: &PgPool, hub: &Hub, map: &Map) -> Result<(), AppError> {
     if nobody_listens(hub, map.campaign_id) {
         return Ok(());
@@ -121,7 +107,6 @@ pub async fn fog_changed(pool: &PgPool, hub: &Hub, map: &Map) -> Result<(), AppE
     Ok(())
 }
 
-/// A pawn was created (`before` is `None`), moved or edited, or deleted (`after` is `None`).
 pub async fn pawn_changed(
     pool: &PgPool,
     hub: &Hub,
@@ -189,22 +174,13 @@ pub async fn pawn_changed(
     Ok(())
 }
 
-/// How one recipient reads a roll.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum RollView {
-    /// The game master: always the full roll.
     Gm,
-    /// The player who rolled.
     Roller,
-    /// Any other player.
     Others,
 }
 
-/// Who is told about a roll, and what they may read in it.
-///
-/// - public: everybody reads it;
-/// - private: the roller and the game master read it, the others are not told;
-/// - hidden: only the game master reads it, the roller only learns it was made.
 pub fn roll_deliveries(
     visibility: RollVisibility,
     roller: Uuid,

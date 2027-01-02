@@ -37,7 +37,8 @@ Maps are created and edited through the API for now ([Maps and vision](../../dev
 | Cell properties | A cell can block movement and/or sight (a pillar, a statue). |
 | Walls and doors | Walls and doors sit on the **edges** between cells. A door is open or closed. Walls and closed doors block movement and sight. |
 | Line of sight | What can be seen from a cell, with an optional maximum distance. |
-| Fog of war | The map starts fully hidden. Reveal cells or rectangles by hand, hide them again, or reveal what a character sees from a position. Players read the list of revealed cells. |
+| Fog of war | The map starts fully hidden. Reveal cells or rectangles by hand, hide them again, or reveal what a character sees from a position. Players only receive the revealed cells, walls and doors, and the pawns that are visible, on a visible layer and not under the fog. Your notes are never sent to them. |
+| Background image | Upload a PNG or JPEG (8 MiB and 4096 x 4096 px at most) with `PUT /campaigns/{id}/maps/{map_id}/background`. Players get it with the fogged cells painted black. A background set only as a web address (`background_url`) is for you alone: players are never sent it. |
 | Distance | The distance between two cells in feet, with the usual rule (every cell costs 5 ft, diagonals included) or the 5-10-5 variant. |
 | Area templates | The cells covered by a sphere, cone, line or cube spell, optionally stopped by walls. |
 

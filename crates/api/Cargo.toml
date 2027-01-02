@@ -17,6 +17,7 @@ axum-extra.workspace = true
 chrono.workspace = true
 dice = { path = "../dice" }
 dotenvy.workspace = true
+image.workspace = true
 rand.workspace = true
 rand_core.workspace = true
 rules = { path = "../rules" }

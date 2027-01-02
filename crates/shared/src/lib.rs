@@ -475,10 +475,8 @@ pub struct PlayerMapView {
     pub pawns: Vec<PlayerPawn>,
 }
 
-/// Filters of the bestiary search; every field is optional.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct MonsterQuery {
-    /// Part of the monster name, case ignored.
     pub q: Option<String>,
     pub monster_type: Option<String>,
     pub size: Option<String>,
@@ -507,7 +505,6 @@ pub struct MonsterPage {
     pub total: i64,
 }
 
-/// Full stat block of a monster: the summary plus the imported SRD data.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MonsterDetail {
     #[serde(flatten)]
@@ -517,7 +514,6 @@ pub struct MonsterDetail {
     pub data: serde_json::Value,
 }
 
-/// Values the bestiary filters can take, for the search form.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct MonsterFilters {
     pub monster_types: Vec<String>,
@@ -525,7 +521,6 @@ pub struct MonsterFilters {
     pub challenge_ratings: Vec<f64>,
 }
 
-/// What a private game master record describes.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 #[serde(rename_all = "lowercase")]
 pub enum NoteKind {
@@ -569,15 +564,12 @@ pub struct CreateNoteRequest {
     pub body: String,
     #[serde(default)]
     pub tags: Vec<String>,
-    /// Fields of the kind, such as a quest's `status`.
     #[serde(default)]
     pub data: Option<serde_json::Value>,
-    /// Records of the campaign this one points to.
     #[serde(default)]
     pub links: Vec<Uuid>,
 }
 
-/// Every field is optional; `tags`, `data` and `links` replace the previous values.
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct UpdateNoteRequest {
     pub title: Option<String>,
@@ -590,14 +582,11 @@ pub struct UpdateNoteRequest {
 #[derive(Debug, Clone, Default, Serialize, Deserialize)]
 pub struct NoteQuery {
     pub kind: Option<NoteKind>,
-    /// Part of the title or the body, case ignored.
     pub q: Option<String>,
     pub tag: Option<String>,
-    /// Quest status; only quests match it.
     pub status: Option<String>,
 }
 
-/// A record as it appears in lists and links.
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct NoteRef {
     pub id: Uuid,
@@ -624,7 +613,6 @@ pub struct NoteResponse {
     pub tags: Vec<String>,
     pub data: serde_json::Value,
     pub links: Vec<NoteRef>,
-    /// Records pointing to this one.
     pub linked_from: Vec<NoteRef>,
     pub created_at: DateTime<chrono::Utc>,
     pub updated_at: DateTime<chrono::Utc>,
